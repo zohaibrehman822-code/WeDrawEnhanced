@@ -1,22 +1,21 @@
 # Active Task
 
 Status: COMPLETE
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Objective
-Remove the obsolete loading panel from Assets/Scenes/SampleScene2.unity in the confirmed WeDrawEnhanced project.
+Write UI-related Markdown references for future work, reflecting current UI conventions and the user's clarification that new designs/sprites may arrive later.
 
 ## Result
-- Removed Canvas/LoadingPanel and 22 objects, including LoadingPanelHeading and LoadingBarManager.
-- Old LoadingPanelManager nextPanel was MainMenuPanel. Saved that menu active for immediate entry after Splash.
-- Cleared GameManager.LoadingPanel; guarded its Start and LoadMainMenu SetActive calls against null. Existing behavior for other scenes with an assigned loading panel retained.
-- Existing per-drawing LoadingDrawing panel retained. Splash UI/controller/build order unchanged.
+- .ai/UI_GUIDELINES.md: reusable preferences, existing-design preservation, future redesign workflow, reference sizing/anchors/aspect, reparenting, animation/sorting and focused verification.
+- .ai/UI_SETUP.md: current scene/Canvas/panel map, migrated main-menu FooterActions/modal constraints, Splash loader configuration, asset/script map and common change starting points.
+- STATE and MAP link both guides for selective retrieval.
+- Existing A-Z/number guides remain the focused lesson references.
 
 ## Verification
-- Actual Splash -> index1 Play check passed: SampleScene2 has no old intro, MainMenuPanel visible, GameManager.LoadMainMenu works with null LoadingPanel.
-- No GameManager-filtered Console errors. Splash scene bytes unchanged.
-- Saved/open SampleScene2, Play stopped, background preference restored.
-- Backup Temp/restore/RemoveMainLoading contains original scene and GameManager script. No device/build test.
+- Checked local Markdown links and concrete referenced asset/script paths.
+- Documentation-only task; no UI, scene or runtime-code changes and no new Unity test run.
+- Prior main-menu/Splash verification is labeled with its original dates in UI_SETUP.
 
 ## Next
-Await review. Startup loading duration is still Canvas Splash / Splash Loading Controller / Loading Seconds in Splash.unity.
+Await next request. Read the relevant UI guide before targeted source inspection; keep these references updated after implementation changes.

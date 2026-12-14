@@ -4,10 +4,12 @@ Last verified: 2026-12-13. Scope: uppercase A–Z guided tracing in `SampleScene
 
 Read `STATE.md` and `TASK.md` first, then this file when changing alphabets. This is a current setup reference, not a changelog. Actual scripts, lesson assets and scene references take precedence if they differ. Update this guide after changing the system. For numbers, use [NUMBERS_GUIDE.md](NUMBERS_GUIDE.md).
 
+Menu migration verified 2026-12-15: MainMenuPanel now shares the 2560x1440 selection Canvas; its original controls/callbacks, footer animations and Settings/Privacy overlays are preserved. Lesson-flow verification below remains from its recorded date.
+
 ## Scene and navigation
 
 - Scene: `Assets/Scenes/SampleScene2.unity`; Unity `6000.5.2f1`; existing uGUI/TMP and DOTween.
-- Main-menu Mode4 button is named `MainMenuPanel/CommingSoonMode`. It hides the menu and shows `Canvas Alphabet Selection/GuidedCategoryPanel`.
+- Main-menu Mode4 button is named `Canvas Alphabet Selection/MainMenuPanel/CommingSoonMode`. It hides the menu and shows `Canvas Alphabet Selection/GuidedCategoryPanel`.
 - Category `Content/AlphabetsButton` hides category and opens `Canvas Alphabet Selection/AlphabetSelectionPanel`.
 - All 26 selection buttons load one board: `Canvas GuideMode Drawing Panel/Mode4DrawingPanel`.
 - Drawing Back returns to alphabet selection. Selection Back returns to the main menu. The final lesson's Choose a letter also returns to alphabet selection.

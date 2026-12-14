@@ -4,10 +4,12 @@ Last verified: 2026-12-13. Scope: guided numbers 1–10 in `SampleScene2`.
 
 Read `STATE.md` and `TASK.md` first, then this file when changing numbers. Actual scripts, assets and saved scene references are authoritative. Update this guide after changing the system. Alphabet-specific flows and artwork are in [ALPHABETS_GUIDE.md](ALPHABETS_GUIDE.md).
 
+Menu migration verified 2026-12-15: MainMenuPanel now shares the 2560x1440 selection Canvas; its original controls/callbacks, footer animations and Settings/Privacy overlays are preserved. Lesson-flow verification below remains from its recorded date.
+
 ## Architecture and navigation
 
 - Scene: `Assets/Scenes/SampleScene2.unity`; Unity `6000.5.2f1`; uGUI/TMP and DOTween.
-- Mode4 entry is `MainMenuPanel/CommingSoonMode` → `Canvas Alphabet Selection/GuidedCategoryPanel`.
+- Mode4 entry is `Canvas Alphabet Selection/MainMenuPanel/CommingSoonMode` → `Canvas Alphabet Selection/GuidedCategoryPanel`.
 - Category `Content/NumbersButton` → `Canvas Alphabet Selection/NumberSelectionPanel`.
 - Ten saved selection buttons `Content/Number1Button` through `Number10Button` load **one** saved board: `Canvas GuideMode Drawing Panel/NumberDrawingPanel`.
 - Drawing Back and final Choose a number return to number selection. Number selection Back returns to category. Category Alphabets still opens the separate existing alphabet selection/board.

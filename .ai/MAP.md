@@ -3,6 +3,8 @@
 ## Agent Entry Points
 - AGENTS.md: shared startup, narrow inspection and memory maintenance instructions.
 - .ai/STATE.md and TASK.md: current state and active task.
+- .ai/UI_GUIDELINES.md: current user UI preferences and reusable implementation/verification workflow, including future redesigns.
+- .ai/UI_SETUP.md: current saved UI hierarchy, assets/scripts, menu animation/modal constraints and Splash settings.
 - .ai/ALPHABETS_GUIDE.md: primary current A-Z implementation reference, flows, data/audio slots, scene paths and change instructions.
 - .ai/NUMBERS_GUIDE.md: primary current 1-10 implementation reference, counting rewards, lift rules, authoring limits and verification.
 - .ai/PROJECT.md and DECISIONS.md: stable context and approved choices.
@@ -67,3 +69,8 @@
 - Assets/Mode4/scripts/SplashLoadingController.cs: minimum-duration async index1 transition, progress fill/percentage. Inspector duration on Canvas Splash.
 - Assets/NewUI/LoadingPage/: separate loading artwork and generated white ProgressFill.png. Native reference Assets/NewUI/LOADING-1.jpg.
 
+
+## Main Menu Canvas
+- SampleScene2.unity: Canvas Alphabet Selection/MainMenuPanel, original nine buttons with responsive center anchors.
+- FooterActions preserves existing social-button animation coordinate space. SettingOpenPanel/PrivacyPanel stay under Canvas with nested sorting overrides101/102.
+- See STATE/TASK and Temp/MainMenuCanvasMigration evidence; no runtime scripts added.

@@ -2,10 +2,25 @@
 
 Memory initialized: YES
 Active project: M:/FunsolUnity/WeDrawEnhanced (user explicitly confirmed this target).
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 ## Current Goal
-- COMPLETE: removed obsolete main-scene intro LoadingPanel. Splash remains the only startup loading screen; SampleScene2 now opens MainMenuPanel immediately.
+- COMPLETE: created UI_GUIDELINES.md and UI_SETUP.md for reusable UI rules and current saved setup. Existing menu migration remains implemented; this task changed documentation only.
+
+## UI References
+- .ai/UI_GUIDELINES.md: approved UI preferences, existing versus future new design workflow, responsive anchors/aspects, animation/layering preservation and native verification.
+- .ai/UI_SETUP.md: current scenes/Canvases/panels, MainMenu FooterActions/modal special cases, Splash settings, assets/scripts and task entry points.
+- Read the relevant UI reference after STATE/TASK for UI work; update it after changing saved implementation.
+
+## Main Menu Canvas Migration
+- Canonical menu: Canvas Alphabet Selection/MainMenuPanel in SampleScene2.unity; no MainMenuPanel remains under old Canvas. Original objects/serialized references retained; source/destination scalers unchanged.
+- Target Canvas stays 2560x1440 Expand/sort100. Direct controls use fixed center anchors in reference units; original nine centers/IDs/persistent calls verified. Asset art uses Preserve Aspect.
+- Existing background Image moved directly under menu with EnvelopeParent aspect cover and original overscan. BackgroundYellowSplash now fills viewport; top/corner paint edge-anchored. No runtime layout builder or script/asset changes.
+- FooterActions is a fixed legacy reference frame (~829.29x466.48 at uniform scale3.086972), holding RateUs/MoreGamesButton/PrivacyPolicy. Preserve its normalized anchors: existing Animator clips write anchoredPosition.y=0 and would move footer buttons to center if flattened to center anchors. Animation assets unchanged.
+- SettingOpenPanel and PrivacyPanel remain under old Canvas, with nested Canvas/GraphicRaycaster, overrideSorting=true and orders101/102. Sorting override was explicitly persisted while active; both save inactive. This keeps modals visible above migrated menu.
+- Native renders at2560x1440,1280x720,2340x1080 passed center/identity/callback/bounds/aspect checks. Eight active top-hit centers, animated footer, Settings/Privacy open-close and all four mode entry/return flows passed in Play.
+- SampleScene2 saved with menu active, Play stopped, background preference restored and temporary cameras removed. No MainMenu-filtered Console errors; device/notch untested.
+- Backup Temp/restore/MainMenuCanvasMigration; before/after captures and runtime-results in Temp/MainMenuCanvasMigration.
 
 ## Main Scene Startup
 - Canvas/LoadingPanel and its 22-object hierarchy (including heading/LoadingBarManager) removed from SampleScene2.unity; MainMenuPanel saved active, matching the old intro manager nextPanel target.
