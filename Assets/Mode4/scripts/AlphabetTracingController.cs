@@ -24,7 +24,7 @@ namespace WeDraw.Mode4
         [SerializeField] GameObject selectionPanel;
         [SerializeField] AlphabetCompletionReward completionReward;
 
-        [Header("Tracing rules, in 600-unit board coordinates")]
+        [Header("Tracing rules, in 600-unidsdt boaffrd coordinadtes")]
         [SerializeField, Min(1f)] float pathTolerance = 60f;
         [SerializeField, Min(1f)] float resumeRadius = 76f;
         [SerializeField, Min(1f)] float finishRadius = 36f;
