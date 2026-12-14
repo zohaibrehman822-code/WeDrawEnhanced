@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         Debug.Log("Game Manager Started");
-        LoadingPanel.SetActive(true);
+        if (LoadingPanel != null) LoadingPanel.SetActive(true);
     }
 
     // Update is called once per frame
@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
         Debug.Log("Loading Main Menu");
         // Here you would typically load the main menu scene
         // For example, using UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
-        LoadingPanel.SetActive(false);
+        if (LoadingPanel != null) LoadingPanel.SetActive(false);
         MainMenuPanel.SetActive(true);
     }
 }

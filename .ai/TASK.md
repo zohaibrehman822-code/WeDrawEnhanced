@@ -1,21 +1,22 @@
 # Active Task
 
 Status: COMPLETE
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 ## Objective
-Write two Markdown references in .ai so future changes can resume from an alphabet guide or a number guide.
+Remove the obsolete loading panel from Assets/Scenes/SampleScene2.unity in the confirmed WeDrawEnhanced project.
 
 ## Result
-- ALPHABETS_GUIDE.md: A-Z navigation/board/data/flow, approved writing and reward table, Inspector/audio slots, script map, masks/artwork exceptions, responsive constraints and change workflow.
-- NUMBERS_GUIDE.md: 1-10 setup/paths/counts, reused alphabet classes, ten saved reward slots, mask coordinates/padded 10, editor builders/caps and extension workflow.
-- Both distinguish actual data from historical notes and preserve user audio/art assignments. C's blank Reward Word/fallback recorded rather than changed.
-- STATE and MAP point to both guides. Stale alphabet-selection layout statements in MAP corrected.
+- Removed Canvas/LoadingPanel and 22 objects, including LoadingPanelHeading and LoadingBarManager.
+- Old LoadingPanelManager nextPanel was MainMenuPanel. Saved that menu active for immediate entry after Splash.
+- Cleared GameManager.LoadingPanel; guarded its Start and LoadMainMenu SetActive calls against null. Existing behavior for other scenes with an assigned loading panel retained.
+- Existing per-drawing LoadingDrawing panel retained. Splash UI/controller/build order unchanged.
 
 ## Verification
-- Cross-checked data schema/loader/reward/authoring code and all 26 letter asset instruction/lift/reward summaries against current state.
-- Checked guide links and referenced script paths. Documentation-only task; no new Unity tests or code/asset changes.
-- Previous implementation test status retained in STATE and guides.
+- Actual Splash -> index1 Play check passed: SampleScene2 has no old intro, MainMenuPanel visible, GameManager.LoadMainMenu works with null LoadingPanel.
+- No GameManager-filtered Console errors. Splash scene bytes unchanged.
+- Saved/open SampleScene2, Play stopped, background preference restored.
+- Backup Temp/restore/RemoveMainLoading contains original scene and GameManager script. No device/build test.
 
 ## Next
-Await next request. Read the relevant guide before targeted source inspection; keep guides current after implementation changes.
+Await review. Startup loading duration is still Canvas Splash / Splash Loading Controller / Loading Seconds in Splash.unity.

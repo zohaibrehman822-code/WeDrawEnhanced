@@ -60,3 +60,10 @@
 
 - .ai/STUVWXYZ_LESSONS.md: final S-Z flows/rewards, padded W/full Whale sprite,26-button selection and verification; Mode4ExtendedAlphabetSetup.BuildSTUVWXYZ authors missing8 assets.
 
+
+## Splash Loading
+- Active project root: M:/FunsolUnity/WeDrawEnhanced.
+- Assets/Scenes/Splash.unity: Canvas Splash/LoadingScreen, saved loading UI. Enabled index0; SampleScene2 index1.
+- Assets/Mode4/scripts/SplashLoadingController.cs: minimum-duration async index1 transition, progress fill/percentage. Inspector duration on Canvas Splash.
+- Assets/NewUI/LoadingPage/: separate loading artwork and generated white ProgressFill.png. Native reference Assets/NewUI/LOADING-1.jpg.
+

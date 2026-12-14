@@ -1,10 +1,28 @@
 # Current Project State
 
 Memory initialized: YES
-Last updated: 2026-12-13
+Active project: M:/FunsolUnity/WeDrawEnhanced (user explicitly confirmed this target).
+Last updated: 2026-12-14
 
 ## Current Goal
-- COMPLETE: added ALPHABETS_GUIDE.md and NUMBERS_GUIDE.md as current implementation references. Alphabets A-Z and numbers 1-10 remain implemented; this documentation task changed no gameplay.
+- COMPLETE: removed obsolete main-scene intro LoadingPanel. Splash remains the only startup loading screen; SampleScene2 now opens MainMenuPanel immediately.
+
+## Main Scene Startup
+- Canvas/LoadingPanel and its 22-object hierarchy (including heading/LoadingBarManager) removed from SampleScene2.unity; MainMenuPanel saved active, matching the old intro manager nextPanel target.
+- Assets/Scripts/UI/GameManager.cs now guards both LoadingPanel SetActive calls, so its intentional null reference is safe. Existing legacy loading behavior remains available to other scenes with a panel assigned.
+- LoadingDrawing remains a separate drawing-mode transition; not part of the removed startup intro. BackgroundMusic playOnAwake retained.
+- Actual Splash -> build index1 test passed: old intro absent, MainMenuPanel visible, LoadMainMenu null-safe, no GameManager-filtered Console errors. Splash file unchanged.
+- Backup Temp/restore/RemoveMainLoading. Play stopped, SampleScene2 saved/open; preview preferences restored.
+
+## Splash Loading
+- Scene Assets/Scenes/Splash.unity, Canvas Splash/LoadingScreen; saved editable UI recreated from Assets/NewUI/LOADING-1.jpg using separate LoadingPage sprites (not the full mockup).
+- Canvas reference 2560x1440, Expand; fixed centered reference content, aspect-covered background/rainbow, edge-anchored corner paint. Logo/clouds/stars retain aspect.
+- Assets/Mode4/scripts/SplashLoadingController.cs attached to Canvas Splash. Loading Seconds defaults 3; progressFill and percentageText reference saved UI. No runtime-created UI.
+- Async preloads build index 1, displays the lower of timer and real preparation progress, waits for both, shows 100% for a frame then activates. Unscaled time; duration is a minimum.
+- Enabled build order: Splash=0, SampleScene2=1. Assets/NewUI/LoadingPage/ProgressFill.png is a new 2x2 white primitive tinted blue; original artwork/importers preserved.
+- Native layout checks passed 2560x1440, 1280x720, 2340x1080 for aspects/text/bounds/center. Actual runtime 1.5s test activated index1 at 1.69s with monotonic matched UI and no runtime UI creation. Splash-filtered Console errors: none. Device/build untested.
+- Restored Loading Seconds=3, progress=0/0%, Play stopped, SampleScene2 open/saved, temporary cameras removed, background preference restored. Earlier DOTweenSettings edit retained.
+- Backup Temp/restore/SplashLoading; previews/runtime-results Temp/SplashLoading. Chat workspace was WeDraw2.0 but user chose the connected WeDrawEnhanced; do not target the older workspace by mistake.
 
 ## Focused References
 - For alphabet changes read .ai/ALPHABETS_GUIDE.md: canonical panels, approved flows/rewards, scripts, Inspector slots, artwork exceptions and change workflow.
@@ -54,7 +72,7 @@ Last updated: 2026-12-13
 - Assets/Mode4/scripts/AlphabetCompletionReward.cs
 - Assets/Mode4/scripts/AlphabetTracingController.cs, AlphabetTraceGraphic.cs, AlphabetLessonPanel.cs
 
-## Latest Verification
+## Latest Guided-Mode Verification (prior task)
 - Actual Play pointers passed all 6-10 tutorials without ink/reward/audio, required continuous touch/lifts, closed-loop shortcut guards, completion/shared celebration, exact picture counts/taps, sequential Next and final Choose.
 - 10 actual recompletion/Rewrite reset/audio cancellation passed. All ten button bindings/count resets passed, including restoring the single apple for 1; original A entry/title and Back routes passed.
 - Eleven native selection control-center raycasts passed at 2560x1440. Selection and ten-Egg reward text/control bounds passed native Canvas/camera checks at 1280x720 and 2340x1080. 8 partial, 10 full reward and selection screenshots inspected.
@@ -64,4 +82,3 @@ Last updated: 2026-12-13
 - Latest backup Temp/restore/Numbers6to10; evidence/results Temp/Numbers6to10. Earlier 2-5 evidence Temp/Numbers2345.
 ## Resume
 - Await next request. Read TASK and the relevant guide, then only necessary source. Preserve user audio/art assignments and existing project changes.
-
