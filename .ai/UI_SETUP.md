@@ -16,9 +16,12 @@ This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for th
 | Canvas Alphabet Selection/NumberSelectionPanel | Simple 1-10 selection, 5 columns x 2 rows. |
 | Canvas GuideMode Drawing Panel/Mode4DrawingPanel | One shared A-Z tracing/reward board. |
 | Canvas GuideMode Drawing Panel/NumberDrawingPanel | Separate shared 1-10 tracing/counting-reward board. |
+| Canvas GuideMode Drawing Panel/DrawingModeFruitsPanel | Paint picture selection; original 44 Buttons and four category pages. |
+| Canvas GuideMode Drawing Panel/ImageFillModeMainPanel | Color Fill picture selection; original 44 Buttons and four category pages. |
+| Canvas GuideMode Drawing Panel/Mode3FruitsPanel | Drawing picture selection; original 44 Buttons and four category pages. |
 | Canvas/SettingOpenPanel | Existing Settings popup; nested Canvas sorting override 101 and GraphicRaycaster. |
 | Canvas/PrivacyPanel | Existing Privacy popup; nested Canvas sorting override 102 and GraphicRaycaster. |
-| Canvas | Retains other existing panels, including GameStartPanel and classic-mode selection/transitions. Its legacy scaler was not globally changed. |
+| Canvas | Retains other existing panels, including GameStartPanel and classic-mode drawing/transitions; selection roots now live under GuideMode Canvas. Its legacy scaler was not globally changed. |
 
 Canvas Alphabet Selection retains 2560x1440 Expand and sorting order 100. GuideMode Canvas also uses 2560x1440; AlphabetBoardLayout uniformly fits centered 1600x900 board content and separately covers the background. Selection/category/drawing panels remain inactive until their route opens them.
 
@@ -57,8 +60,21 @@ Flattening those animated children into ordinary center anchors while keeping th
 
 ### Modal behavior
 
-SettingButton opens SettingOpenPanel; its Close returns to the unchanged menu. FooterActions/PrivacyPolicy opens PrivacyPanel; CloseButton/GotItButton hide it. Three classic-mode buttons hide MainMenuPanel and show their existing old-Canvas panels; their Back actions retain the same menu reference. Mode4 enters the category/alphabet route and returns via the existing selection Back.
+SettingButton opens SettingOpenPanel; its Close returns to the unchanged menu. FooterActions/PrivacyPolicy opens PrivacyPanel; CloseButton/GotItButton hide it. Three classic-mode buttons hide MainMenuPanel and show the original selection objects now under GuideMode Canvas; their Back actions retain the same menu reference. Mode4 enters the category/alphabet route and returns via the existing selection Back.
 
+## Classic picture selection
+
+All three original selection roots now live directly under Canvas GuideMode Drawing Panel. Main-menu DrawingModeButton opens DrawingModeFruitsPanel (Paint); FillModeButton opens ImageFillModeMainPanel (Color Fill); PaintButton opens Mode3FruitsPanel (Drawing). Preserve these existing internal names and references.
+
+- Each root has the existing AlphabetBoardLayout: uniformly fitted 1600x900 composition with a viewport-covering background. GuideMode Canvas retains 2560x1440, MatchWidthOrHeight/width0, sorting100.
+- Core board/header/arrows/Drawings use fixed centered reference positions. Top and corner paint use viewport-edge anchors. The board uses Boardd-1-Responsive.png with nine-slice borders to match the user screenshot; illustrated icons use Preserve Aspect. Original Boardd-1.png/importer remain unchanged.
+- Four ObjectSwitcher groups remain FruitsButtons, VegsButtons, SeaCreatureButtons and AnimalsButtons; each contains ten picture buttons. Previous/Next wrap categories. No ScrollRect/layout group/Animator was introduced.
+- Reference placement revision: board1035x665 centered at(0,-31), cross centered at(497,273) with native114x109.22 bounds, in1600x900 units. Existing 4-4-2 picture grid retained. Responsive board border(80,45,60,45), Sliced type, PPU multiplier1400/1035; keep its corner border uniform rather than stretching the whole sprite.
+- Latest placement verification: all three panels at2560x1440 and2340x1080, Paint additionally1280x720; 392 control/category hit/bounds/uniform-scale checks passed, center drift under0.5 reference unit. Exact132 Button IDs/callbacks retained after reload. No additional Play test for this placement-only revision. Backup Temp/restore/PictureSelectionPlacement; placement-* captures under Temp/PictureSelectionCanvas.
+- All 44 Button components per root retain IDs/persistent calls; existing Close/Back return actions preserved. The SettingButton name on two panels is legacy: its cross artwork/action closes selection to menu.
+- Existing drawing destination panels/managers remain where they were. No new gameplay, asset import changes or runtime UI creation. All selection roots save inactive and main menu saves active.
+- 2026-12-15 verification: native 2560x1440,1280x720,2340x1080 previews; 504 category/control center hit, viewport and uniform-scale checks passed. Play entry, Next/Previous, Back and Close passed all three; IDs/callbacks persisted after reload. Full drawing gameplay/device safe areas were not tested. Existing unrelated ReferenceFillImageManager error remains.
+- Backup Temp/restore/PictureSelectionCanvas; captures and play-results.txt under Temp/PictureSelectionCanvas. Serialized scope checked against original scene: only migrated roots/descendants and parent child lists changed, three layout components added, no deletions.
 ## Artwork and scripts
 
 | Location | Purpose |
@@ -98,3 +114,5 @@ The menu migration changed the scene only; no sprite importer, animation clip, r
 - Physical device, notch/inset and build testing remain unperformed.
 
 Backups/captures may be available under Temp/restore/MainMenuCanvasMigration, Temp/MainMenuCanvasMigration, Temp/restore/SplashLoading and Temp/SplashLoading. Temp is disposable. Save durable setup changes in these guides and STATE/TASK rather than relying on captures alone.
+
+

@@ -5,8 +5,19 @@ Active project: M:/FunsolUnity/WeDrawEnhanced (user explicitly confirmed this ta
 Last updated: 2026-12-15
 
 ## Current Goal
-- COMPLETE: created UI_GUIDELINES.md and UI_SETUP.md for reusable UI rules and current saved setup. Existing menu migration remains implemented; this task changed documentation only.
+- COMPLETE: refined all three picture-selection board/cross placements to the supplied screenshot; migration and original actions retained.
 
+## Picture Selection Migration
+- Canonical roots under Canvas GuideMode Drawing Panel: DrawingModeFruitsPanel (Paint), ImageFillModeMainPanel (Color Fill), Mode3FruitsPanel (Drawing). Removed from old Canvas by reparenting the original objects.
+- Each retains 44 original Buttons, four ObjectSwitcher category pages and exact persistent callbacks/IDs. All three save inactive; menu saves active.
+- Existing AlphabetBoardLayout uniformly fits 1600x900 composition. Direct core controls use fixed center anchors; top/corner paint is viewport-edge anchored and background covers viewport. Illustrated icons preserve aspect; board now uses a separate nine-slice sprite to match the narrower/taller reference without distorting corners.
+- Destination stays reference2560x1440, width-match0, sorting100. Source legacy scaler and existing main menu/guided boards unchanged. No new runtime script/UI creation, assets/importers or animation edits.
+- Native 2560x1440,1280x720,2340x1080 renders and 504 category/control center-raycast/bounds/uniform-scale checks passed. Play entry, Next/Previous, Back and Close passed for all three. Exact callbacks verified again after scene reload.
+- Scene comparison: 492 changed serialized blocks all in migrated hierarchies/source-destination child lists; three added layout components, no deleted objects. Scene saved/clean, Play stopped; no temporary preview objects.
+- Known existing ReferenceFillImageManager missing ImageFillManager error remains outside scope. Full drawing gameplay/device/notch tests not performed in this UI task.
+- Latest placement: board size1035x665 at(0,-31), cross center(497,273), native aspect114x109.22; original 4-4-2 picture grid retained. Separate Boardd-1-Responsive.png uses border(80,45,60,45) and Image Sliced/PPU multiplier1400/1035; source board unchanged. All three share this setup.
+- Placement checks: all three at2560x1440/2340x1080 plus Paint at1280x720 passed bounds, aspect-scale and center-raycast checks (392); center alignment within0.5 reference unit. Exact132 Button IDs/callbacks verified after reload. No new Play run needed for placement-only edits; previous route checks still apply.
+- Placement backup Temp/restore/PictureSelectionPlacement; migration backup Temp/restore/PictureSelectionCanvas; captures/play-results in Temp/PictureSelectionCanvas.
 ## UI References
 - .ai/UI_GUIDELINES.md: approved UI preferences, existing versus future new design workflow, responsive anchors/aspects, animation/layering preservation and native verification.
 - .ai/UI_SETUP.md: current scenes/Canvases/panels, MainMenu FooterActions/modal special cases, Splash settings, assets/scripts and task entry points.
@@ -97,3 +108,5 @@ Last updated: 2026-12-15
 - Latest backup Temp/restore/Numbers6to10; evidence/results Temp/Numbers6to10. Earlier 2-5 evidence Temp/Numbers2345.
 ## Resume
 - Await next request. Read TASK and the relevant guide, then only necessary source. Preserve user audio/art assignments and existing project changes.
+
+
