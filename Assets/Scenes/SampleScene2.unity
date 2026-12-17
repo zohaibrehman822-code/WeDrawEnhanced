@@ -2342,10 +2342,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 7a966e0ac5a98504cba8ca1785bb1321, type: 2}
+  picture: {fileID: 11400000, guid: 38615a8322f203d4abf199aede5f5cbc, type: 2}
   ink: {fileID: 802399677}
   originalOutline: {fileID: 1343810438}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 802399679}
 --- !u!1 &36707974
 GameObject:
   m_ObjectHideFlags: 0
@@ -4773,6 +4775,7 @@ GameObject:
   - component: {fileID: 65912795}
   - component: {fileID: 65912794}
   - component: {fileID: 65912796}
+  - component: {fileID: 65912797}
   m_Layer: 6
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -4939,6 +4942,24 @@ PolygonCollider2D:
       - {x: -63.89965, y: 103.76503}
       - {x: -69.40754, y: 99.4495}
   m_UseDelaunayMesh: 0
+--- !u!114 &65912797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 65912791}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.1511327
+    y: 0.03999996
+    width: 0.6977346
+    height: 0.9200001
 --- !u!1 &69719477
 GameObject:
   m_ObjectHideFlags: 0
@@ -5257,10 +5278,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 591335548}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.026123933, y: 0.00709384}
-  m_AnchorMax: {x: 1.0308158, y: 1.0117855}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 328.61353, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &72088937
 MonoBehaviour:
@@ -6247,10 +6268,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 99f7225542a994e4685159e4b9a17733, type: 2}
+  picture: {fileID: 11400000, guid: 1ea450a27b51f7841864d50997d7462b, type: 2}
   ink: {fileID: 1587385525}
   originalOutline: {fileID: 568039087}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1587385528}
 --- !u!1 &85445849
 GameObject:
   m_ObjectHideFlags: 0
@@ -10024,6 +10047,7 @@ GameObject:
   - component: {fileID: 134104596}
   - component: {fileID: 134104599}
   - component: {fileID: 134104598}
+  - component: {fileID: 134104600}
   m_Layer: 5
   m_Name: BananaRaw
   m_TagString: Untagged
@@ -10085,6 +10109,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 134104595}
   m_CullTransparentMesh: 1
+--- !u!114 &134104600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 134104595}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.121887475
+    y: 0.03999996
+    width: 0.75622505
+    height: 0.9200001
 --- !u!1 &134412530
 GameObject:
   m_ObjectHideFlags: 0
@@ -14974,6 +15016,7 @@ GameObject:
   - component: {fileID: 196615418}
   - component: {fileID: 196615417}
   - component: {fileID: 196615416}
+  - component: {fileID: 196615419}
   m_Layer: 6
   m_Name: BananaRaw
   m_TagString: Untagged
@@ -15163,6 +15206,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 196615414}
   m_CullTransparentMesh: 1
+--- !u!114 &196615419
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 196615414}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.121887475
+    y: 0.03999996
+    width: 0.75622505
+    height: 0.9200001
 --- !u!1 &196692624
 GameObject:
   m_ObjectHideFlags: 0
@@ -20084,6 +20145,8 @@ MonoBehaviour:
   ink: {fileID: 1995701644}
   originalOutline: {fileID: 1887580517}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &273197610
 GameObject:
   m_ObjectHideFlags: 0
@@ -21373,6 +21436,8 @@ MonoBehaviour:
   ink: {fileID: 1123491228}
   originalOutline: {fileID: 595177799}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &288625501
 GameObject:
   m_ObjectHideFlags: 0
@@ -21797,6 +21862,7 @@ GameObject:
   - component: {fileID: 293420935}
   - component: {fileID: 293420937}
   - component: {fileID: 293420936}
+  - component: {fileID: 293420938}
   m_Layer: 5
   m_Name: AppleRaw
   m_TagString: Untagged
@@ -21858,6 +21924,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 293420934}
   m_CullTransparentMesh: 1
+--- !u!114 &293420938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 293420934}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.15263775
+    y: 0.03999996
+    width: 0.6947245
+    height: 0.9200001
 --- !u!1 &296157261
 GameObject:
   m_ObjectHideFlags: 0
@@ -22189,6 +22273,7 @@ GameObject:
   - component: {fileID: 297160585}
   - component: {fileID: 297160588}
   - component: {fileID: 297160587}
+  - component: {fileID: 297160589}
   m_Layer: 5
   m_Name: CheryRaw
   m_TagString: Untagged
@@ -22250,6 +22335,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 297160584}
   m_CullTransparentMesh: 1
+--- !u!114 &297160589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 297160584}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.13698697
+    y: 0.03999996
+    width: 0.72602606
+    height: 0.9200001
 --- !u!1 &300525231
 GameObject:
   m_ObjectHideFlags: 0
@@ -26265,6 +26368,8 @@ MonoBehaviour:
   ink: {fileID: 1870149203}
   originalOutline: {fileID: 88836099}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &343552956
 GameObject:
   m_ObjectHideFlags: 0
@@ -26544,10 +26649,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: f616d51d7a748514099f637774bd6d65, type: 2}
+  picture: {fileID: 11400000, guid: 7d984ddfb82bf58428559a1084d5474e, type: 2}
   ink: {fileID: 505126177}
   originalOutline: {fileID: 1163976722}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 505126179}
 --- !u!1 &346290046
 GameObject:
   m_ObjectHideFlags: 0
@@ -28530,10 +28637,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 35490afe094d0f948b85fe05f74ea8ac, type: 2}
+  picture: {fileID: 11400000, guid: 16b1ed182273ef64080209c65b1f58f1, type: 2}
   ink: {fileID: 196615417}
   originalOutline: {fileID: 2111747897}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 196615419}
 --- !u!1 &380565175
 GameObject:
   m_ObjectHideFlags: 0
@@ -32657,6 +32766,7 @@ GameObject:
   - component: {fileID: 423782482}
   - component: {fileID: 423782485}
   - component: {fileID: 423782484}
+  - component: {fileID: 423782486}
   m_Layer: 5
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -32718,6 +32828,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 423782481}
   m_CullTransparentMesh: 1
+--- !u!114 &423782486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 423782481}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.1511327
+    y: 0.03999996
+    width: 0.6977346
+    height: 0.9200001
 --- !u!1 &427129192
 GameObject:
   m_ObjectHideFlags: 0
@@ -32897,10 +33025,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2120060466}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.015874438, y: -0.03905672}
-  m_AnchorMax: {x: 1.0305159, y: 1.0073335}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 342.88272, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &428224449
 MonoBehaviour:
@@ -34062,6 +34190,7 @@ GameObject:
   - component: {fileID: 446243814}
   - component: {fileID: 446243816}
   - component: {fileID: 446243813}
+  - component: {fileID: 446243817}
   m_Layer: 6
   m_Name: GrappesRaw
   m_TagString: Untagged
@@ -34310,6 +34439,24 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &446243817
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 446243812}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.22364375
+    y: 0.03999996
+    width: 0.5527125
+    height: 0.9200001
 --- !u!1 &447308612
 GameObject:
   m_ObjectHideFlags: 0
@@ -38305,6 +38452,7 @@ GameObject:
   - component: {fileID: 499532573}
   - component: {fileID: 499532575}
   - component: {fileID: 499532574}
+  - component: {fileID: 499532576}
   m_Layer: 5
   m_Name: BananaRaw
   m_TagString: Untagged
@@ -38366,6 +38514,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 499532572}
   m_CullTransparentMesh: 1
+--- !u!114 &499532576
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 499532572}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.22364375
+    y: 0.03999996
+    width: 0.5527125
+    height: 0.9200001
 --- !u!1 &504145019
 GameObject:
   m_ObjectHideFlags: 0
@@ -38456,6 +38622,7 @@ GameObject:
   - component: {fileID: 505126175}
   - component: {fileID: 505126178}
   - component: {fileID: 505126177}
+  - component: {fileID: 505126179}
   m_Layer: 5
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -38517,6 +38684,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 505126174}
   m_CullTransparentMesh: 1
+--- !u!114 &505126179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 505126174}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.23792109
+    y: 0.03999996
+    width: 0.5241578
+    height: 0.9200001
 --- !u!1 &506550392
 GameObject:
   m_ObjectHideFlags: 0
@@ -41782,10 +41967,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: c45c3b4eb1d56654aaec576ef2bdba6a, type: 2}
+  picture: {fileID: 11400000, guid: 35b34de72a45a2b47a676e578664f9ea, type: 2}
   ink: {fileID: 499532574}
   originalOutline: {fileID: 1860411433}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 499532576}
 --- !u!1 &553805222
 GameObject:
   m_ObjectHideFlags: 0
@@ -43807,10 +43994,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 82576667}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.05044016, y: -0.043771878}
-  m_AnchorMax: {x: 0.93210566, y: 1.0499067}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 256.45465, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &568039087
 MonoBehaviour:
@@ -44464,6 +44651,8 @@ MonoBehaviour:
   ink: {fileID: 216021506}
   originalOutline: {fileID: 1437771978}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &579150776
 GameObject:
   m_ObjectHideFlags: 0
@@ -45435,10 +45624,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 9e639a5d426d48c4a8a074bf04ce2f93, type: 2}
+  picture: {fileID: 11400000, guid: e871e802be5317e4bbe8a35cc18e0d59, type: 2}
   ink: {fileID: 423782484}
   originalOutline: {fileID: 72088937}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 423782486}
 --- !u!1 &592581308
 GameObject:
   m_ObjectHideFlags: 0
@@ -46454,6 +46645,8 @@ MonoBehaviour:
   ink: {fileID: 1026214572}
   originalOutline: {fileID: 1140372164}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &601246884
 GameObject:
   m_ObjectHideFlags: 0
@@ -46708,10 +46901,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 7bbe3a8c355e7084d8abb0e7ea0376a4, type: 2}
+  picture: {fileID: 11400000, guid: 0e5b4f6e85ec94b4b83764e792091cef, type: 2}
   ink: {fileID: 293420936}
   originalOutline: {fileID: 1951449261}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 293420938}
 --- !u!1 &603573629
 GameObject:
   m_ObjectHideFlags: 0
@@ -46919,10 +47114,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 35490afe094d0f948b85fe05f74ea8ac, type: 2}
+  picture: {fileID: 11400000, guid: 16b1ed182273ef64080209c65b1f58f1, type: 2}
   ink: {fileID: 134104598}
   originalOutline: {fileID: 1191467408}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 134104600}
 --- !u!1 &607362119
 GameObject:
   m_ObjectHideFlags: 0
@@ -52132,6 +52329,8 @@ MonoBehaviour:
   ink: {fileID: 1575043888}
   originalOutline: {fileID: 177359849}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &682444983
 GameObject:
   m_ObjectHideFlags: 0
@@ -53939,6 +54138,8 @@ MonoBehaviour:
   ink: {fileID: 1854281643}
   originalOutline: {fileID: 183021791}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &697833901
 GameObject:
   m_ObjectHideFlags: 0
@@ -54980,10 +55181,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: ab68958e0acf3394685d98e87ca5c89a, type: 2}
+  picture: {fileID: 11400000, guid: 714ec6bb68303664ba061c2da0b5d53d, type: 2}
   ink: {fileID: 1353876659}
   originalOutline: {fileID: 968560518}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1353876662}
 --- !u!1 &717534046
 GameObject:
   m_ObjectHideFlags: 0
@@ -57086,6 +57289,7 @@ GameObject:
   - component: {fileID: 740482223}
   - component: {fileID: 740482226}
   - component: {fileID: 740482225}
+  - component: {fileID: 740482227}
   m_Layer: 5
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -57147,6 +57351,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 740482222}
   m_CullTransparentMesh: 1
+--- !u!114 &740482227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 740482222}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.22848916
+    y: 0.03999996
+    width: 0.5430217
+    height: 0.9200001
 --- !u!1 &741748252
 GameObject:
   m_ObjectHideFlags: 0
@@ -63141,6 +63363,7 @@ GameObject:
   - component: {fileID: 802399675}
   - component: {fileID: 802399678}
   - component: {fileID: 802399677}
+  - component: {fileID: 802399679}
   m_Layer: 5
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -63202,6 +63425,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 802399674}
   m_CullTransparentMesh: 1
+--- !u!114 &802399679
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 802399674}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.22454351
+    y: 0.03999996
+    width: 0.550913
+    height: 0.9200001
 --- !u!1 &802457503
 GameObject:
   m_ObjectHideFlags: 0
@@ -66296,10 +66537,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 9e639a5d426d48c4a8a074bf04ce2f93, type: 2}
+  picture: {fileID: 11400000, guid: e871e802be5317e4bbe8a35cc18e0d59, type: 2}
   ink: {fileID: 65912794}
   originalOutline: {fileID: 2130587741}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 65912797}
 --- !u!1 &837286601
 GameObject:
   m_ObjectHideFlags: 0
@@ -69474,10 +69717,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: f616d51d7a748514099f637774bd6d65, type: 2}
+  picture: {fileID: 11400000, guid: 7d984ddfb82bf58428559a1084d5474e, type: 2}
   ink: {fileID: 1521748711}
   originalOutline: {fileID: 1439143153}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1521748714}
 --- !u!1 &878284579
 GameObject:
   m_ObjectHideFlags: 0
@@ -69548,10 +69793,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 656bb64f2a9defc4bb18361901a6edbb, type: 2}
+  picture: {fileID: 11400000, guid: 1a2afd059007fc04d966f3a07c9407ef, type: 2}
   ink: {fileID: 1049484681}
   originalOutline: {fileID: 1949649539}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 1049484683}
 --- !u!1 &879964436
 GameObject:
   m_ObjectHideFlags: 0
@@ -72513,6 +72760,8 @@ MonoBehaviour:
   ink: {fileID: 1381174509}
   originalOutline: {fileID: 712630819}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &923387723
 GameObject:
   m_ObjectHideFlags: 0
@@ -76368,10 +76617,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 715868009}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.07032204, y: -0.015086662}
-  m_AnchorMax: {x: 1.133032, y: 1.0476232}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 322.7321, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &968560518
 MonoBehaviour:
@@ -79780,6 +80029,8 @@ MonoBehaviour:
   ink: {fileID: 1230416227}
   originalOutline: {fileID: 1376687647}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1020059937
 GameObject:
   m_ObjectHideFlags: 0
@@ -81956,6 +82207,7 @@ GameObject:
   - component: {fileID: 1049484679}
   - component: {fileID: 1049484682}
   - component: {fileID: 1049484681}
+  - component: {fileID: 1049484683}
   m_Layer: 5
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -82017,6 +82269,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1049484678}
   m_CullTransparentMesh: 1
+--- !u!114 &1049484683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1049484678}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.24203098
+    y: 0.03999996
+    width: 0.51593804
+    height: 0.9200001
 --- !u!1 &1049789378
 GameObject:
   m_ObjectHideFlags: 0
@@ -84501,10 +84771,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 7bbe3a8c355e7084d8abb0e7ea0376a4, type: 2}
+  picture: {fileID: 11400000, guid: 0e5b4f6e85ec94b4b83764e792091cef, type: 2}
   ink: {fileID: 1686802040}
   originalOutline: {fileID: 1375943404}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1686802042}
 --- !u!1 &1094467057
 GameObject:
   m_ObjectHideFlags: 0
@@ -85722,6 +85994,7 @@ GameObject:
   - component: {fileID: 1108978953}
   - component: {fileID: 1108978955}
   - component: {fileID: 1108978952}
+  - component: {fileID: 1108978956}
   m_Layer: 6
   m_Name: CheryRaw
   m_TagString: Untagged
@@ -85916,6 +86189,24 @@ MonoBehaviour:
     y: 0
     width: 1
     height: 1
+--- !u!114 &1108978956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1108978951}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.13698697
+    y: 0.03999996
+    width: 0.72602606
+    height: 0.9200001
 --- !u!1 &1111348478
 GameObject:
   m_ObjectHideFlags: 0
@@ -87638,6 +87929,7 @@ GameObject:
   - component: {fileID: 1131102676}
   - component: {fileID: 1131102675}
   - component: {fileID: 1131102674}
+  - component: {fileID: 1131102677}
   m_Layer: 6
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -87838,6 +88130,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1131102672}
   m_CullTransparentMesh: 1
+--- !u!114 &1131102677
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1131102672}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.22454351
+    y: 0.03999996
+    width: 0.550913
+    height: 0.9200001
 --- !u!1 &1132328046
 GameObject:
   m_ObjectHideFlags: 0
@@ -88777,6 +89087,8 @@ MonoBehaviour:
   ink: {fileID: 1316622772}
   originalOutline: {fileID: 248388682}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1139044892
 GameObject:
   m_ObjectHideFlags: 0
@@ -90450,8 +90762,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 5, y: -5.7}
-  m_SizeDelta: {x: 223.1404, y: 272.45}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 246.86371, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1163976722
 MonoBehaviour:
@@ -92613,10 +92925,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 605524844}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.038534626, y: -0.014538854}
-  m_AnchorMax: {x: 1.005998, y: 1.0299937}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 356.1609, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1191467408
 MonoBehaviour:
@@ -103134,10 +103446,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: ab68958e0acf3394685d98e87ca5c89a, type: 2}
+  picture: {fileID: 11400000, guid: 714ec6bb68303664ba061c2da0b5d53d, type: 2}
   ink: {fileID: 2042850590}
   originalOutline: {fileID: 1341528143}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 2042850592}
 --- !u!1 &1332522584
 GameObject:
   m_ObjectHideFlags: 0
@@ -103552,10 +103866,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1898005901}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.015874438, y: -0.03905672}
-  m_AnchorMax: {x: 1.0305159, y: 1.0073335}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 260.1815, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1335581761
 MonoBehaviour:
@@ -103992,10 +104306,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1332059675}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.07032204, y: -0.015086662}
-  m_AnchorMax: {x: 1.133032, y: 1.0476232}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 321.8429, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1341528143
 MonoBehaviour:
@@ -104345,10 +104659,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 35939211}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.0893732, y: -0.08937307}
-  m_AnchorMax: {x: 1.0893731, y: 1.0893731}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 259.46463, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1343810438
 MonoBehaviour:
@@ -105099,6 +105413,7 @@ GameObject:
   - component: {fileID: 1353876660}
   - component: {fileID: 1353876659}
   - component: {fileID: 1353876661}
+  - component: {fileID: 1353876662}
   m_Layer: 6
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -105278,6 +105593,24 @@ PolygonCollider2D:
       - {x: -77.277, y: 108.61896}
       - {x: -84.23896, y: 105.78098}
   m_UseDelaunayMesh: 0
+--- !u!114 &1353876662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1353876656}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.15832064
+    y: 0.03999996
+    width: 0.6833587
+    height: 0.9200001
 --- !u!1 &1355892141
 GameObject:
   m_ObjectHideFlags: 0
@@ -107215,10 +107548,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1092813470}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.071787305, y: -0.12059214}
-  m_AnchorMax: {x: 1.1937996, y: 1.1449946}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 22.991154, y: 12.541264}
+  m_SizeDelta: {x: 750.18994, y: 764.4917}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1375943404
 MonoBehaviour:
@@ -110027,6 +110360,8 @@ MonoBehaviour:
   ink: {fileID: 581629346}
   originalOutline: {fileID: 529077671}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1408131760
 GameObject:
   m_ObjectHideFlags: 0
@@ -111909,10 +112244,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 877204835}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.06657037, y: -0.07722042}
-  m_AnchorMax: {x: 0.9741004, y: 1.0308558}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 247.54572, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1439143153
 MonoBehaviour:
@@ -114022,6 +114357,8 @@ MonoBehaviour:
   ink: {fileID: 752547288}
   originalOutline: {fileID: 1654726433}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1471273549
 GameObject:
   m_ObjectHideFlags: 0
@@ -114553,6 +114890,8 @@ MonoBehaviour:
   ink: {fileID: 1115333052}
   originalOutline: {fileID: 670513038}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1478603168
 GameObject:
   m_ObjectHideFlags: 0
@@ -115275,6 +115614,8 @@ MonoBehaviour:
   ink: {fileID: 264148919}
   originalOutline: {fileID: 392903631}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1486691136
 GameObject:
   m_ObjectHideFlags: 0
@@ -116558,10 +116899,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1949173672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.015874438, y: -0.03905672}
-  m_AnchorMax: {x: 1.0305159, y: 1.0073335}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 261.03134, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1499134939
 MonoBehaviour:
@@ -116670,6 +117011,8 @@ MonoBehaviour:
   ink: {fileID: 1924216967}
   originalOutline: {fileID: 804852629}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1500980697
 GameObject:
   m_ObjectHideFlags: 0
@@ -118025,6 +118368,7 @@ GameObject:
   - component: {fileID: 1521748712}
   - component: {fileID: 1521748711}
   - component: {fileID: 1521748713}
+  - component: {fileID: 1521748714}
   m_Layer: 6
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -118222,6 +118566,24 @@ PolygonCollider2D:
       - {x: -85.257324, y: 123.61324}
       - {x: -95.753494, y: 115.92847}
   m_UseDelaunayMesh: 0
+--- !u!114 &1521748714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521748708}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.23792109
+    y: 0.03999996
+    width: 0.5241578
+    height: 0.9200001
 --- !u!1 &1522075561
 GameObject:
   m_ObjectHideFlags: 0
@@ -119277,10 +119639,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 656bb64f2a9defc4bb18361901a6edbb, type: 2}
+  picture: {fileID: 11400000, guid: 1a2afd059007fc04d966f3a07c9407ef, type: 2}
   ink: {fileID: 1906667997}
   originalOutline: {fileID: 1954641677}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1906668000}
 --- !u!1 &1548985224
 GameObject:
   m_ObjectHideFlags: 0
@@ -120931,6 +121295,7 @@ GameObject:
   - component: {fileID: 1587385526}
   - component: {fileID: 1587385525}
   - component: {fileID: 1587385527}
+  - component: {fileID: 1587385528}
   m_Layer: 6
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -121092,6 +121457,24 @@ PolygonCollider2D:
       - {x: -48.897224, y: -110.884285}
       - {x: -58.271767, y: -98.15285}
   m_UseDelaunayMesh: 0
+--- !u!114 &1587385528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1587385522}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.22848916
+    y: 0.03999996
+    width: 0.5430217
+    height: 0.9200001
 --- !u!1 &1587610976
 GameObject:
   m_ObjectHideFlags: 0
@@ -124184,6 +124567,8 @@ MonoBehaviour:
   ink: {fileID: 1348746332}
   originalOutline: {fileID: 125259064}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1627203297
 GameObject:
   m_ObjectHideFlags: 0
@@ -125866,6 +126251,8 @@ MonoBehaviour:
   ink: {fileID: 607362122}
   originalOutline: {fileID: 1626472787}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1656290491
 GameObject:
   m_ObjectHideFlags: 0
@@ -126197,6 +126584,8 @@ MonoBehaviour:
   ink: {fileID: 259399303}
   originalOutline: {fileID: 1260512398}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1659270149
 GameObject:
   m_ObjectHideFlags: 0
@@ -127770,6 +128159,7 @@ GameObject:
   - component: {fileID: 1686802041}
   - component: {fileID: 1686802040}
   - component: {fileID: 1686802039}
+  - component: {fileID: 1686802042}
   m_Layer: 6
   m_Name: AppleRaw
   m_TagString: Untagged
@@ -127928,6 +128318,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1686802037}
   m_CullTransparentMesh: 1
+--- !u!114 &1686802042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1686802037}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.15263775
+    y: 0.03999996
+    width: 0.6947245
+    height: 0.9200001
 --- !u!1 &1687826700
 GameObject:
   m_ObjectHideFlags: 0
@@ -129407,10 +129815,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1847050259}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.015874438, y: -0.03905672}
-  m_AnchorMax: {x: 1.0305159, y: 1.0073335}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3599892, y: -1.7688327}
+  m_SizeDelta: {x: 341.93802, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1700052418
 MonoBehaviour:
@@ -138279,6 +138687,8 @@ MonoBehaviour:
   ink: {fileID: 778664705}
   originalOutline: {fileID: 1363149810}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1839018300
 GameObject:
   m_ObjectHideFlags: 0
@@ -138575,10 +138985,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: e96866ea2df6f314283385e6e978ffed, type: 2}
+  picture: {fileID: 11400000, guid: 40e21017eb7615a4481c38602bfd770e, type: 2}
   ink: {fileID: 297160587}
   originalOutline: {fileID: 1700052418}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 297160589}
 --- !u!1 &1847153036
 GameObject:
   m_ObjectHideFlags: 0
@@ -139933,10 +140345,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 547036641}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.0081264805, y: 0.033359513}
-  m_AnchorMax: {x: 0.93833673, y: 0.96356964}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 260.31216, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1860411433
 MonoBehaviour:
@@ -143054,10 +143466,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 7a966e0ac5a98504cba8ca1785bb1321, type: 2}
+  picture: {fileID: 11400000, guid: 38615a8322f203d4abf199aede5f5cbc, type: 2}
   ink: {fileID: 1131102675}
   originalOutline: {fileID: 1335581761}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1131102677}
 --- !u!1 &1898485074
 GameObject:
   m_ObjectHideFlags: 0
@@ -143899,6 +144313,7 @@ GameObject:
   - component: {fileID: 1906667998}
   - component: {fileID: 1906667997}
   - component: {fileID: 1906667999}
+  - component: {fileID: 1906668000}
   m_Layer: 6
   m_Name: MangoRaw
   m_TagString: Untagged
@@ -144117,6 +144532,24 @@ PolygonCollider2D:
       - {x: -57.64041, y: -121.48023}
       - {x: -41.278973, y: -126.52862}
   m_UseDelaunayMesh: 0
+--- !u!114 &1906668000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906667994}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.24203098
+    y: 0.03999996
+    width: 0.51593804
+    height: 0.9200001
 --- !u!1 &1907297414
 GameObject:
   m_ObjectHideFlags: 0
@@ -144933,10 +145366,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2090026306}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.05044016, y: -0.043771878}
-  m_AnchorMax: {x: 0.93210566, y: 1.0499067}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 255.74806, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1914560816
 MonoBehaviour:
@@ -146618,10 +147051,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: c45c3b4eb1d56654aaec576ef2bdba6a, type: 2}
+  picture: {fileID: 11400000, guid: 35b34de72a45a2b47a676e578664f9ea, type: 2}
   ink: {fileID: 446243816}
   originalOutline: {fileID: 1499134939}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 446243817}
 --- !u!1 &1949439452
 GameObject:
   m_ObjectHideFlags: 0
@@ -146759,10 +147194,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 878284580}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2225158, y: -0.0020085305}
-  m_AnchorMax: {x: 0.71768254, y: 1.0374645}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 242.99243, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1949649539
 MonoBehaviour:
@@ -147041,10 +147476,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 603231499}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.071787305, y: -0.12059214}
-  m_AnchorMax: {x: 1.1937996, y: 1.1449946}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 2.3600082, y: -1.7688327}
+  m_SizeDelta: {x: 327.19586, y: 333.43356}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1951449261
 MonoBehaviour:
@@ -147313,10 +147748,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1548010898}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.2225158, y: -0.0020085305}
-  m_AnchorMax: {x: 0.71768254, y: 1.0374645}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 243.66376, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1954641677
 MonoBehaviour:
@@ -149291,6 +149726,8 @@ MonoBehaviour:
   ink: {fileID: 114651785}
   originalOutline: {fileID: 1822252385}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 0}
+  boardMesh: {fileID: 0}
 --- !u!1 &1975876963
 GameObject:
   m_ObjectHideFlags: 0
@@ -155680,6 +156117,7 @@ GameObject:
   - component: {fileID: 2042850589}
   - component: {fileID: 2042850591}
   - component: {fileID: 2042850590}
+  - component: {fileID: 2042850592}
   m_Layer: 5
   m_Name: AppleBorderRaw
   m_TagString: Untagged
@@ -155741,6 +156179,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2042850588}
   m_CullTransparentMesh: 1
+--- !u!114 &2042850592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042850588}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4504ed65cb125644ab6e73abcd75a13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringBoardMesh
+  artworkUv:
+    serializedVersion: 2
+    x: 0.15832064
+    y: 0.03999996
+    width: 0.6833587
+    height: 0.9200001
 --- !u!1 &2044205569
 GameObject:
   m_ObjectHideFlags: 0
@@ -159865,10 +160321,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: 99f7225542a994e4685159e4b9a17733, type: 2}
+  picture: {fileID: 11400000, guid: 1ea450a27b51f7841864d50997d7462b, type: 2}
   ink: {fileID: 740482225}
   originalOutline: {fileID: 1914560816}
   owner: {fileID: 988138804}
+  paintBounds: {fileID: 1871360073}
+  boardMesh: {fileID: 740482227}
 --- !u!1 &2092116889
 GameObject:
   m_ObjectHideFlags: 0
@@ -160932,10 +161390,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 377018398}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.038534626, y: -0.014538854}
-  m_AnchorMax: {x: 1.005998, y: 1.0299937}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 357.1449, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2111747897
 MonoBehaviour:
@@ -161744,10 +162202,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26e968a175b6c7c45a0fd1fb1f0104bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPictureInput
-  picture: {fileID: 11400000, guid: e96866ea2df6f314283385e6e978ffed, type: 2}
+  picture: {fileID: 11400000, guid: 40e21017eb7615a4481c38602bfd770e, type: 2}
   ink: {fileID: 1108978955}
   originalOutline: {fileID: 428224449}
   owner: {fileID: 423542119}
+  paintBounds: {fileID: 1377426552}
+  boardMesh: {fileID: 1108978956}
 --- !u!1 &2121010484
 GameObject:
   m_ObjectHideFlags: 0
@@ -162422,10 +162882,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 837260061}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.026123933, y: 0.00709384}
-  m_AnchorMax: {x: 1.0308158, y: 1.0117855}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.61444855, y: 1.7421045}
+  m_SizeDelta: {x: 329.52142, y: 334.35477}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2130587741
 MonoBehaviour:

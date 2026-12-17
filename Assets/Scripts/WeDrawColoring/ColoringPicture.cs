@@ -10,9 +10,18 @@ namespace WeDraw.Coloring
         public Sprite originalSprite;
         public Texture2D regions;
         public Material fillMaterial;
+        public int backgroundRegion;
+        public int[] completionRegions;
+        public Rect artworkUv = new Rect(0, 0, 1, 1);
+        public ColoringPicture previousArtwork;
+        public Texture2D thumbnailInk, blankPreview;
         [System.NonSerialized] int[] labels;
         [System.NonSerialized] int[][] cells;
 
+        public bool CountsForCompletion(int region) => region > 0 && region != backgroundRegion &&
+            (completionRegions == null || completionRegions.Length == 0 || System.Array.IndexOf(completionRegions, region) >= 0);
+        public int CompletionRegionCount => completionRegions != null && completionRegions.Length > 0
+            ? completionRegions.Length : Cells.Length - (backgroundRegion > 0 ? 1 : 0);
         public int Width => regions.width;
         public int Height => regions.height;
         public int[][] Cells { get { Prepare(); return cells; } }

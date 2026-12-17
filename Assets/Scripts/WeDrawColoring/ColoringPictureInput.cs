@@ -12,6 +12,8 @@ namespace WeDraw.Coloring
         public RawImage ink;
         public Image originalOutline;
         public ColoringModeBridge owner;
+        public RectTransform paintBounds;
+        public ColoringBoardMesh boardMesh;
         int pointerId = int.MinValue;
         bool captured;
         Texture originalTexture;
@@ -39,11 +41,49 @@ namespace WeDraw.Coloring
             ink.uvRect = new Rect(0, 0, 1, 1);
             ink.texture = surface.Texture;
             ink.material = surface.Material != null ? surface.Material : originalMaterial;
-            surface.SetDisplaySize(ink.rectTransform.rect.size);
+            if (boardMesh != null) { boardMesh.artworkUv = picture.artworkUv; boardMesh.enabled = true; }
+            SetDisplaySize(surface);
+        }
+
+        void LateUpdate()
+        {
+            if (paintBounds == null || owner == null || owner.ActiveInput != this) return;
+            Align(); SetDisplaySize(owner.Surface);
+        }
+
+        void SetDisplaySize(ColoringSurface surface)
+        {
+            if (surface == null) return;
+            var size = ink.rectTransform.rect.size;
+            if (boardMesh != null)
+                size = Vector2.Scale(ColoringBoardMesh.DisplayArtwork(picture.artworkUv, size,
+                    picture.Width / (float)picture.Height).size / picture.artworkUv.size, size);
+            surface.SetDisplaySize(size);
         }
 
         void Align()
         {
+            if (paintBounds != null)
+            {
+                var full = ink.rectTransform;
+                var center = paintBounds.TransformPoint(paintBounds.rect.center);
+                Rect art = ColoringBoardMesh.DisplayArtwork(picture.artworkUv, paintBounds.rect.size,
+                    picture.Width / (float)picture.Height);
+                var image = originalOutline.rectTransform;
+                var artSize = Vector2.Scale(paintBounds.rect.size, art.size);
+                if ((full.sizeDelta - paintBounds.rect.size).sqrMagnitude < .000001f &&
+                    (full.position - center).sqrMagnitude < .000001f &&
+                    (image.sizeDelta - artSize).sqrMagnitude < .000001f &&
+                    (image.position - center).sqrMagnitude < .000001f) return;
+                full.anchorMin = full.anchorMax = full.pivot = new Vector2(.5f, .5f);
+                full.localPosition = full.parent.InverseTransformPoint(center);
+                full.localRotation = paintBounds.localRotation;
+                full.localScale = paintBounds.localScale;
+                full.sizeDelta = paintBounds.rect.size;
+                image.localPosition = image.parent.InverseTransformPoint(center);
+                image.sizeDelta = artSize;
+                return;
+            }
             var outline = originalOutline.rectTransform;
             Rect drawing = originalOutline.GetPixelAdjustedRect();
             if (originalOutline.preserveAspect && originalOutline.sprite != null)
@@ -66,6 +106,7 @@ namespace WeDraw.Coloring
         public void Restore()
         {
             CancelInput();
+            if (boardMesh != null) boardMesh.enabled = false;
             if (!recorded) return;
             ink.texture = originalTexture; ink.material = originalMaterial; ink.uvRect = uv;
             var rect = ink.rectTransform;
@@ -83,6 +124,7 @@ namespace WeDraw.Coloring
             Rect rect = ink.rectTransform.rect;
             if (!rect.Contains(local)) return false;
             value = new Vector2((local.x - rect.xMin) / rect.width, (local.y - rect.yMin) / rect.height);
+            if (boardMesh != null && boardMesh.enabled) value = boardMesh.PaintUv(value);
             return true;
         }
 

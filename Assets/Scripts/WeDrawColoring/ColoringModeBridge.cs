@@ -63,10 +63,15 @@ namespace WeDraw.Coloring
         void StopStrokeAudio() { paintSound?.StopBrushingSound(); }
         void Filled(int region)
         {
+            if (!surface.Picture.CountsForCompletion(region))
+            {
+                if (!surface.IsErasing) fillSound?.PlayFilledSound();
+                return;
+            }
             if (surface.IsErasing) { visited.Remove(region); return; }
             if (!visited.Add(region)) return;
             fillSound?.PlayFilledSound();
-            if (visited.Count == surface.Picture.Cells.Length) fillSound?.PlayCompletedSound();
+            if (visited.Count == surface.Picture.CompletionRegionCount) fillSound?.PlayCompletedSound();
         }
 
         public void Close()
@@ -126,7 +131,7 @@ namespace WeDraw.Coloring
             visited.Clear();
             if (surface == null || !tapFill) return;
             for (int region = 1; region <= surface.Picture.Cells.Length; region++)
-                if (surface.IsRegionColored(region)) visited.Add(region);
+                if (surface.Picture.CountsForCompletion(region) && surface.IsRegionColored(region)) visited.Add(region);
         }
 
         public void ApplySize()

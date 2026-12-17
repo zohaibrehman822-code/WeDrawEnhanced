@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d27aae21fe39844e834f54bb681f514, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPicture
+  saveId: apple-board-v1
+  originalSprite: {fileID: -9196013367472578396, guid: 2711c9f744c09f441aeb904d7824a04e, type: 3}
+  regions: {fileID: 2800000, guid: 8ae5bead141a8f44da766f47e4836db8, type: 3}
+  fillMaterial: {fileID: 2100000, guid: e084b739035376548aa812134cf2d762, type: 2}
+  backgroundRegion: 4
+  artworkUv:
+    serializedVersion: 2
+    x: 0.19936416
+    y: 0.03999999
+    width: 0.6012717
+    height: 0.92
+  previousArtwork: {fileID: 11400000, guid: 7bbe3a8c355e7084d8abb0e7ea0376a4, type: 2}
+  thumbnailInk: {fileID: 2800000, guid: 2d5be12449c8a444483d81d2ea9cfabf, type: 3}
+  blankPreview: {fileID: 2800000, guid: 08398f12b2c279e429aa5a78755f53de, type: 3}

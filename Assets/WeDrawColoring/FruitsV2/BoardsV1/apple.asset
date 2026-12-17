@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d27aae21fe39844e834f54bb681f514, type: 3}
+  m_Name: apple
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPicture
+  saveId: fruit-board-v1-apple
+  originalSprite: {fileID: -9196013367472578396, guid: 2711c9f744c09f441aeb904d7824a04e, type: 3}
+  regions: {fileID: 2800000, guid: 17b08e665e0ca594a849db04255bde07, type: 3}
+  fillMaterial: {fileID: 2100000, guid: e084b739035376548aa812134cf2d762, type: 2}
+  backgroundRegion: 4
+  completionRegions: 010000000200000003000000
+  artworkUv:
+    serializedVersion: 2
+    x: 0.15263775
+    y: 0.03999996
+    width: 0.6947245
+    height: 0.9200001
+  previousArtwork: {fileID: 11400000, guid: f36a7a8dcec78184a92cae0fe6a90e59, type: 2}
+  thumbnailInk: {fileID: 0}
+  blankPreview: {fileID: 0}

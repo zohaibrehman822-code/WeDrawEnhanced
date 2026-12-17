@@ -73,6 +73,7 @@ public static class WeDrawApprovedFruitSetup
         EditorSceneManager.SaveScene(scene);
         Directory.CreateDirectory("Temp/ApprovedFruitsV2");
         if (Audit.Count > 0) File.WriteAllLines("Temp/ApprovedFruitsV2/mask-audit.txt", Audit);
+        if (File.Exists(WeDrawAppleBoardSetup.Folder + "/apple.asset")) WeDrawAppleBoardSetup.Build();
         return "Applied approved10 fruits in both modes; " + string.Join("; ", Audit);
     }
 
