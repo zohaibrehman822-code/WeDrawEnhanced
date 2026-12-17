@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d27aae21fe39844e834f54bb681f514, type: 3}
+  m_Name: guava
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPicture
+  saveId: fruit-v2-guava
+  originalSprite: {fileID: -3035335022141925427, guid: 3ca82dbb5b2cd7847afc474f6cea9bed, type: 3}
+  regions: {fileID: 2800000, guid: c0b428245ef978d429f20906af5fc339, type: 3}
+  fillMaterial: {fileID: 2100000, guid: e084b739035376548aa812134cf2d762, type: 2}

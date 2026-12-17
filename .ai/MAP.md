@@ -38,6 +38,13 @@
 - Assets/NewUI/GameMainMenu/Back-Button-1.png: Back icon.
 - Assets/Refresh-Button.png: Reset icon.
 
+## Paint / Color Fill First Twenty
+- .ai/PAINT_FILL_GUIDE.md: primary current guide for20 simple pictures, scope, saves, wiring and tests.
+- Assets/Scripts/WeDrawColoring/: shared region engine, scene input/bridge and authoring helper.
+- Assets/WeDrawColoring/FruitsV2/: current approved fruit1-10 sources/data/ink material; Editor/WeDrawApprovedFruitSetup.cs authors these only.
+- Assets/WeDrawColoring/SimpleArt/: current vegetables11-20 and preserved earlier fruit assets; shared fill material/shader in parent folder.
+- Assets/DrawingManager.cs and Assets/Scripts/ImageFill/ImageFillManager.cs: configured-picture delegation; pictures21-40 remain legacy.
+
 ## Other Systems / Configuration
 - Assets/Scripts/DrawingMode/, ImageFill/, Mode3/, UI/, Sounds/, Level/: existing systems.
 - Assets/Scenes/: SampleScene, SampleScene2 and TestScene.

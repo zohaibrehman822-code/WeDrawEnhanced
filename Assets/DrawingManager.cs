@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -6,6 +6,12 @@ using UnityEngine.UI;
 
 public class DrawingManager : MonoBehaviour
 {
+    // Configured pictures use the region engine; other pictures retain the legacy implementation.
+    WeDraw.Coloring.ColoringModeBridge coloringBridge;
+    WeDraw.Coloring.ColoringModeBridge ColoringBridge => coloringBridge != null ? coloringBridge :
+        (coloringBridge = GetComponent<WeDraw.Coloring.ColoringModeBridge>());
+    bool UsesColoringEngine => ColoringBridge != null && ColoringBridge.OwnsDrawing;
+
     public enum BrushType
     {
         None,
@@ -127,6 +133,7 @@ public class DrawingManager : MonoBehaviour
 
     void InitializeDrawing()
     {
+        if (ColoringBridge != null && ColoringBridge.TryOpen(PlayerPrefs.GetInt("DrawingImage", 0))) return;
         if (Application.isMobilePlatform)
         {
             textureScale = 2;
@@ -299,6 +306,7 @@ public class DrawingManager : MonoBehaviour
 
     void Update()
     {
+        if (UsesColoringEngine) return;
         // FIX #5: Don't process drawing until the boundary mask is ready.
         if (!boundaryMaskReady) return;
 
@@ -336,6 +344,7 @@ public class DrawingManager : MonoBehaviour
 
     void LateUpdate()
     {
+        if (UsesColoringEngine) return;
         if (hasDrawnThisFrame)
         {
             drawingTexture.SetPixels(drawingPixels);
@@ -408,6 +417,7 @@ public class DrawingManager : MonoBehaviour
 
     void OnDisable()
     {
+        if (UsesColoringEngine) { ColoringBridge.Close(); return; }
         if (isDrawingStroke) CommitStroke();
         if (soundManager != null) soundManager.StopBrushingSound();
     }
@@ -593,6 +603,7 @@ public class DrawingManager : MonoBehaviour
 
     public void UndoLastStroke()
     {
+        if (UsesColoringEngine) { ColoringBridge.Undo(); return; }
         if (isDrawingStroke) CommitStroke();
 
         if (undoStack.Count == 0)
@@ -624,6 +635,7 @@ public class DrawingManager : MonoBehaviour
 
     private void SaveDrawingState(int imageIndex)
     {
+        if (UsesColoringEngine) { ColoringBridge.Save(); return; }
         if (drawingPixels == null || drawingTexture == null) return;
 
         string path = GetSavePath(imageIndex);
@@ -741,6 +753,7 @@ public class DrawingManager : MonoBehaviour
 
     public void DeleteSavedProgress()
     {
+        if (UsesColoringEngine) { ColoringBridge.Clear(); ColoringBridge.Save(); return; }
         int idx = PlayerPrefs.GetInt("DrawingImage", 0);
         if (idx <= 0) return;
         string path = GetSavePath(idx);
@@ -759,10 +772,15 @@ public class DrawingManager : MonoBehaviour
         return drawingRect.TransformPoint(new Vector2(uiX, uiY));
     }
 
-    public void SetBrushColor(Color color) => brushColor = color;
+    public void SetBrushColor(Color color)
+    {
+        if (UsesColoringEngine) { ColoringBridge.SelectColor(color); return; }
+        brushColor = color;
+    }
 
     public void SetBrushToNone()
     {
+        if (UsesColoringEngine) { ColoringBridge.Suspend(); return; }
         currentBrush = BrushType.None;
         if (soundManager != null)
         {
@@ -776,6 +794,7 @@ public class DrawingManager : MonoBehaviour
     // re-enabled so the eraser always works regardless of prior state.
     public void UseEraser()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectEraser(); return; }
         brushColor = Color.white;
         if (currentBrush == BrushType.None)
             currentBrush = BrushType.Solid;
@@ -785,6 +804,7 @@ public class DrawingManager : MonoBehaviour
 
     public void ClearCanvas()
     {
+        if (UsesColoringEngine) { ColoringBridge.Clear(); return; }
         if (drawingArea == null) return;
 
         // FIX #9: Commit any in-progress stroke first so it doesn't corrupt
@@ -819,6 +839,7 @@ public class DrawingManager : MonoBehaviour
 
     public void OnBrushSizeDragStart()
     {
+        if (UsesColoringEngine) { ColoringBridge.Suspend(); return; }
         if (!isAdjustingBrush)
         {
             // FIX #4: Don't change brushColor — just set the flag. Drawing is
@@ -829,6 +850,7 @@ public class DrawingManager : MonoBehaviour
 
     public void OnBrushSizeDragEnd()
     {
+        if (UsesColoringEngine) { ColoringBridge.ApplySize(); return; }
         if (isAdjustingBrush)
             StartCoroutine(RestoreBrushStateAfterDelay(0.05f));
     }
@@ -896,6 +918,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToSolid()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Solid); return; }
         brushColor = Color.red;
         currentBrush = BrushType.Solid;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -904,6 +927,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToCrayon()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Crayon); return; }
         brushColor = Color.cyan;
         currentBrush = BrushType.Crayon;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -912,6 +936,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToMarker()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Marker); return; }
         brushColor = new Color(1f, 0.4f, 0.7f);
         currentBrush = BrushType.Marker;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -920,6 +945,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToSpray()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Spray); return; }
         brushColor = Color.green;
         currentBrush = BrushType.Spray;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -928,6 +954,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToPencil()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Pencil); return; }
         brushColor = Color.yellow;
         currentBrush = BrushType.Pencil;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -970,6 +997,7 @@ public class DrawingManager : MonoBehaviour
 
     void OnApplicationPause(bool pauseStatus)
     {
+        if (UsesColoringEngine) { if (pauseStatus) ColoringBridge.Save(); return; }
         if (pauseStatus)
         {
             if (isDrawingStroke) CommitStroke();
@@ -979,6 +1007,7 @@ public class DrawingManager : MonoBehaviour
 
     void OnApplicationQuit()
     {
+        if (UsesColoringEngine) { ColoringBridge.Save(); return; }
         if (isDrawingStroke) CommitStroke();
         SaveDrawingState(PlayerPrefs.GetInt("DrawingImage", 0));
     }

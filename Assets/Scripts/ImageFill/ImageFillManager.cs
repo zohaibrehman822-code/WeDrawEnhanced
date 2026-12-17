@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
@@ -26,6 +26,12 @@ using UnityEngine.UI;
 /// </summary>
 public class ImageFillManager : MonoBehaviour
 {
+    // Configured pictures use the region engine; other pictures retain the legacy implementation.
+    WeDraw.Coloring.ColoringModeBridge coloringBridge;
+    WeDraw.Coloring.ColoringModeBridge ColoringBridge => coloringBridge != null ? coloringBridge :
+        (coloringBridge = GetComponent<WeDraw.Coloring.ColoringModeBridge>());
+    bool UsesColoringEngine => ColoringBridge != null && ColoringBridge.OwnsDrawing;
+
     // =========================================================================
     // ENUMS & CONSTANTS
     // =========================================================================
@@ -120,7 +126,7 @@ public class ImageFillManager : MonoBehaviour
     void OnEnable()
     {
         InitializeDrawing();
-        HighlightActiveBrush((int)currentMarkerType);
+        if (!UsesColoringEngine) HighlightActiveBrush((int)currentMarkerType);
     }
 
 
@@ -146,6 +152,7 @@ public class ImageFillManager : MonoBehaviour
 
     private void InitializeDrawing()
     {
+        if (ColoringBridge != null && ColoringBridge.TryOpen(PlayerPrefs.GetInt("FillImage", -1))) return;
         int selectedImageIndex = PlayerPrefs.GetInt("FillImage", -1);
         if (selectedImageIndex < 1)
         {
@@ -272,6 +279,7 @@ public class ImageFillManager : MonoBehaviour
 
     void Update()
     {
+        if (UsesColoringEngine) return;
         if (drawingArea == null) return;
 
         // Support both mouse and touch
@@ -511,6 +519,7 @@ public class ImageFillManager : MonoBehaviour
 
     public void ClearCanvas()
     {
+        if (UsesColoringEngine) { ColoringBridge.Undo(); return; }
         if (undoStack.Count == 0)
         {
             Debug.Log("[ImageFillManager] Nothing to undo.");
@@ -541,6 +550,7 @@ public class ImageFillManager : MonoBehaviour
 
     private void SaveDrawingState(int imageIndex)
     {
+        if (UsesColoringEngine) { ColoringBridge.Save(); return; }
         if (drawingPixels == null || drawingTexture == null) return;
         string path = GetSavePath(imageIndex);
 
@@ -666,6 +676,7 @@ public class ImageFillManager : MonoBehaviour
 
     public void DeleteSavedProgress()
     {
+        if (UsesColoringEngine) { ColoringBridge.Clear(); ColoringBridge.Save(); return; }
         int idx = PlayerPrefs.GetInt("FillImage", -1);
         if (idx < 1) return;
         string path = GetSavePath(idx);
@@ -704,7 +715,11 @@ public class ImageFillManager : MonoBehaviour
     // BRUSH SELECTION
     // =========================================================================
 
-    public void SetBrushColor(Color color) => brushColor = color;
+    public void SetBrushColor(Color color)
+    {
+        if (UsesColoringEngine) { ColoringBridge.SelectColor(color); return; }
+        brushColor = color;
+    }
 
     private void SetMarkerAndColor(MarkerType type, Color color, int index)
     {
@@ -715,42 +730,49 @@ public class ImageFillManager : MonoBehaviour
 
     public void SelectNone()
     {
+        if (UsesColoringEngine) { ColoringBridge.Suspend(); return; }
         SetMarkerAndColor(MarkerType.None, Color.clear, -1);
         if (soundManager != null) soundManager.allowFillSound = false;
     }
 
     public void SelectSolid()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Solid); return; }
         SetMarkerAndColor(MarkerType.Solid, Color.red, 0);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectGlitter()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Crayon); return; }
         SetMarkerAndColor(MarkerType.Glitter, new Color32(0x64, 0x95, 0xED, 255), 1);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectMarker()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Marker); return; }
         SetMarkerAndColor(MarkerType.Marker, new Color(1f, 0.4f, 0.7f), 2);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectSpray()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Spray); return; }
         SetMarkerAndColor(MarkerType.Spray, Color.green, 3);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectPencil()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Pencil); return; }
         SetMarkerAndColor(MarkerType.Pencil, new Color(1f, 0.92f, 0.2f, 1f), 4);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectEraser()
     {
+        if (UsesColoringEngine) { ColoringBridge.SelectEraser(); return; }
         SetMarkerAndColor(MarkerType.Eraser, Color.black, 5);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
