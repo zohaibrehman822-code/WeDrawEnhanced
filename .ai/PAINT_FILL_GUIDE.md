@@ -27,7 +27,7 @@ Updated: 2026-12-17
 - Old FruitsV2/Data and AppleBoard data, SimpleArt and original NewUI assets remain intact.
 
 ## Scene Wiring / Resizing
-- Paint: Canvas/DrawingPanel/DrawingManager. Fill: Canvas/FillModePanel/FillImageManager.
+- Paint: Canvas/DrawingPanel/PaintReference/DrawingManager. Fill: Canvas/FillModePanel/FillImageManager.
 - Both retain their original ColoringModeBridge and20 picture/input references.
 - First10 inputs reference new board data, existing paper Paint Bounds and a scene-authored ColoringBoardMesh on the original RawImage.
 - ColoringPictureInput aligns ink to the full paper and centers/fits the outline after layout changes.

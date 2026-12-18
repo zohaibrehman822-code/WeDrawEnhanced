@@ -1,6 +1,6 @@
 # Current UI Setup
 
-Updated: 2026-12-15. Project: M:/FunsolUnity/WeDrawEnhanced, Unity 6000.5.2f1.
+Updated: 2026-12-18. Project: M:/FunsolUnity/WeDrawEnhanced, Unity 6000.5.2f1.
 
 This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for the implementation rules and future new-design workflow. Verify the live project/scene before editing; these project-relative paths belong to Enhanced.
 
@@ -116,3 +116,26 @@ The menu migration changed the scene only; no sprite importer, animation clip, r
 Backups/captures may be available under Temp/restore/MainMenuCanvasMigration, Temp/MainMenuCanvasMigration, Temp/restore/SplashLoading and Temp/SplashLoading. Temp is disposable. Save durable setup changes in these guides and STATE/TASK rather than relying on captures alone.
 
 
+
+## Paint — preserve existing reference composition
+- Canvas/DrawingPanel/PaintReference contains the original829.29x466.48 frame and original child anchors/offsets. Existing AlphabetBoardLayout on DrawingPanel fits uniformly to the parent; background remains viewport-covering at native aspect. RectMask2D preserves the original off-edge tool/palette crop.
+- Palette styling/spacing, board/control positions, slider label and -20 brush-slide offset are unchanged. Five pens use approved metadata slices in Assets/NewUI/PaintPens/ApprovedTools.png; same-raster nine-slice frame keeps wood corners intact. Other modes retain original sprites/layout.
+- Editor helper: Assets/Scripts/UI/Editor/WeDrawPaintReferenceSetup.cs; initial authoring uses16:9. Existing manager now lives under PaintReference alongside BG/Drawings, retaining helper sibling lookups.
+-187 original rectangles checked (max0.000504 world-unit drift);37 Buttons/callback blocks unchanged. Native2560x1440,1280x720,2340x1080 layout/raycast/art-mapping and11 controls checks passed. No physical-device test.
+- Backup/evidence Temp/restore/PaintReference and Temp/PaintReference; baseline05e249a. Keep this minimal change separate from the rejected Paint redesign.
+
+### Paint board inner border — 2026-12-18
+- BG outer rectangle stays unchanged. Its White child now uses full-stretch anchors and fixed18-unit offsets on all sides, removing the thicker bottom brown strip.
+- WeDrawPaintBoardFrameSetup fits the first10 outlines to the corrected paper; existing board mesh keeps render/touch mapping and artwork aspect correct. Reference authoring calls this Apply method.
+- Verified equal margins and all10 art/ink fits at2560x1440,1280x720,2340x1080. Only11 paper/outline rectangles changed; controls and other modes unchanged.15 save hashes retained.
+
+## Honey-wood board frame (2026-12-18)
+First3 drawing modes use Assets/NewUI/BoardFrames/HoneyWoodFrame-v1.png; Guided boards unchanged. Unity9-slice metadata125px borders,500PPU, Image.Type.Sliced and multiplier1 retain equal corners. Paper insets18. Board outer rectangles and existing controls preserved; no runtime UI authoring.
+Editor menu: Tools/WeDraw/Apply Honey Wood Boards (First Three Modes), SampleScene2 open/Edit Mode. WeDrawPaintReferenceSetup imports same frame. Source/provenance: BoardFrames/GENERATION.md. Verified isolated native renders1280x720 and2340x1080. Fill/Mode3 retain existing responsive outer layouts; this change replaces frame art and paper fit.
+
+## First3 mode viewport edge anchors (2026-12-18)
+User's2560x1440 screenshot is the reference. Palette stays on viewport left, tools/settings/undo/eraser on right. Center board/art/slider retain their authored coordinates; screen widens by adding space between center and edge columns. Icons uniformly scale and preserve aspect; frame stays nine-sliced.
+Canvas/DrawingPanel: PaintReference central content. Canvas/FillModePanel and Mode3Panel: BoardReference central content. Every root has LeftPaletteAnchor/RightToolsAnchor, fixed original829.29x466.48 coordinate footprints scaled to1600x900; anchors respectively left/right with +/-800 center offset. Existing AlphabetBoardLayout fits uniformly and expands available root width. Root RectMask2D preserves intended viewport edge cropping.
+No new runtime component/code; all groups scene-authored. CanvasScaler unchanged. Brush animation local positions and Button/Slider events unchanged. Frame helper updated to BoardReference paths.
+Editor menu: Tools/WeDraw/Anchor First Three Drawing Panels. Initial authoring requires16:9 Game view; repeat safe.
+Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hits, no aspect drift. Evidence Temp/EdgeAnchors; backup Temp/restore/EdgeAnchors. Physical-device/notch tests not performed.

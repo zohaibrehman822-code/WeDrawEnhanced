@@ -2,14 +2,26 @@
 
 Memory initialized: YES
 Active project: M:/FunsolUnity/WeDrawEnhanced (explicit user choice; chat workspace is older WeDraw2.0).
-Last updated: 2026-12-17
+Last updated: 2026-12-18
 
 ## Current Goal / Resume
+- Latest COMPLETE: first3 mode palettes anchored to viewport left, tools/settings/undo/eraser anchored right; board stays centered at uniform reference scale. Existing 2560x1440 composition preserved. See TASK.md / UI_SETUP.md.
+- Latest COMPLETE: new generated HoneyWoodFrame-v1.png applied as a nine-sliced frame to Paint, Color Fill and Drawing in SampleScene2. Guided boards excluded. All paper insets18; Fill first10 outlines refitted. Outer board/control transforms preserved.
+- COMPLETE: Paint now keeps the supplied original composition; only approved pen sprites and aspect/anchoring changed. No palette/toolbar redesign. Same source positions preserved (187 rectangles, max0.000504 world-unit drift).
 - COMPLETE: first10 pictures in Paint and Color Fill now have the Apple-style larger uniformly fitted artwork, full-paper background coloring and colorable small enclosed white regions.
 - Normal static thumbnails retained. Do not restore saved-color thumbnails unless requested.
 - Pictures11+ and third Drawing mode unchanged. All approved source PNGs remain byte-identical.
-- SampleScene2 saved/clean; Play stopped; test preferences/Game view restored. No commit/push requested.
+- SampleScene2 saved with edge anchors. User restarted Play during final verification; inspect live state before authoring next time. No commit/push requested.
 - Read .ai/PAINT_FILL_GUIDE.md before future coloring changes.
+
+## Current Paint Anchoring
+- Canvas/DrawingPanel/PaintReference holds the original829.29x466.48 coordinate frame. Existing AlphabetBoardLayout uniformly fits it; RectMask2D preserves original edge cropping; backdrop covers viewport at native aspect.
+- LeftPaletteAnchor and RightToolsAnchor are root siblings of the fixed reference composition; their equal1600x900 footprints follow the viewport edges. Control local coordinates, palette styling, slider and brush -20 offset preserved. New pens use Assets/NewUI/PaintPens/ApprovedTools.png (five metadata slices1100x200). New honey-wood sliced frame preserves corners.
+- Source callbacks on37 Buttons unchanged. Native2560x1440,1280x720,2340x1080:30 control hits and30 art-mapping checks passed;11 tool/slider/palette/eraser/settings/Back checks passed.
+- All14 existing wdcolor hashes unchanged. Other modes unchanged. Scene saved clean; Play stopped. Baseline05e249a, backup/evidence Temp/restore/PaintReference and Temp/PaintReference.
+
+- Board authoring: WeDrawBoardFrameSetup.Build imports the new frame with Sprite Editor metadata crop/125px borders/500PPU and assigns first3 modes; adds saved Mode3 BoardPaper. Paint reference authoring imports the same frame. Source PNG bytes preserved; no runtime UI creation.
+- Border verification: all3 modes rendered at1280x720 and2340x1080; equal18 paper insets, sliced corners and uniform world scale checked. Existing Align used on preview art. Scene saved, temporary clones removed. Evidence Temp/HoneyBoard; backup Temp/restore/HoneyBoard. No new compile errors; unrelated ReferenceFillImageManager error persists.
 
 ## Current Paint / Color Fill
 - Original two ColoringModeBridge components still have20 picture/input slots.
@@ -50,9 +62,12 @@ Last updated: 2026-12-17
 - Landscape phones; preserve source aspect, uniformly fitted composition, original callbacks/animations. All UI is scene-authored.
 - Main menu: Canvas Alphabet Selection/MainMenuPanel, reference2560x1440. FooterActions normalized coordinates support existing Animator.
 - Selectors: Canvas GuideMode Drawing Panel/DrawingModeFruitsPanel, ImageFillModeMainPanel, Mode3FruitsPanel;44 buttons each.
-- Drawing boards remain Canvas/DrawingPanel and Canvas/FillModePanel. Do not reparent/redesign during coloring tasks.
+- Drawing roots: Canvas/DrawingPanel, FillModePanel, Mode3Panel. Paint content is under PaintReference; Fill/Mode3 content under BoardReference; left/right controls under root LeftPaletteAnchor/RightToolsAnchor. Do not redesign during coloring tasks.
 - Splash index0 -> SampleScene2 index1; Canvas Splash loading duration is Inspector-controlled.
 - Guided category -> alphabet/number selections; shared Mode4DrawingPanel and NumberDrawingPanel under Canvas GuideMode Drawing Panel.
 - All26 uppercase and numbers1-10 implemented. Opening hand demo adds no ink; per-lesson Demo Speed.
 - Completed glyph moves left beside reward; five balloons per completion. Celebration Sound precedes Completion Voice.
 - Guided assets/audio and existing DOTween settings unchanged by coloring work.
+
+
+

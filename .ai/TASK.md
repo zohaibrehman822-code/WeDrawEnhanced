@@ -1,28 +1,29 @@
 # Active Task
 Status: COMPLETE
-Updated: 2026-12-17
+Updated: 2026-12-18
 Project: M:/FunsolUnity/WeDrawEnhanced
 
 ## Result
-First10 pictures in Paint/Color Fill use larger aspect-preserved artwork, full-paper BG coloring and all visible enclosed white areas including small regions.
-Static outline thumbnails retained. Pictures11+, Mode3, source PNGs, controls/UI hierarchy and original saves preserved.
-Small areas/BG are optional for completion; existing main-region completion flow remains.
+Anchored the first3 mode drawing panels to the user's supplied2560x1440 screenshot.
+Palette follows viewport left; tools/settings/undo/eraser follow right. Board/art/slider retain centered reference composition. Source sprite aspects preserved.
+All UI groups saved in SampleScene2; no runtime UI builder or new runtime script. Reuses existing AlphabetBoardLayout uniform fitting/viewport backdrop.
+PaintReference retained. FillModePanel and Mode3Panel now hold BoardReference. Each root has LeftPaletteAnchor/RightToolsAnchor and viewport RectMask2D.
+Groups preserve original829.29x466.48 coordinates and brush -20 animation offset. Root CanvasScaler and original sprites unchanged.
 
 ## Files
 Assets/Scenes/SampleScene2.unity
-Assets/WeDrawColoring/FruitsV2/BoardsV1 (10 data assets + maps)
-Assets/Scripts/WeDrawColoring/Editor/WeDrawFruitBoardSetup.cs
-ColoringPicture.cs (completion region selection), ColoringModeBridge.cs, ColoringProgressStore.cs (bounded migration chain/BG mapping)
-WeDrawAppleBoardSetup now redirects to FruitBoardSetup when new boards exist.
-.ai/PAINT_FILL_GUIDE.md
+Assets/Scripts/UI/Editor/WeDrawModeBoardAnchorsSetup.cs
+Assets/Scripts/UI/Editor/WeDrawBoardFrameSetup.cs (new Fill/Mode3 reference paths)
+Existing WeDrawPaintReferenceSetup and WeDrawPaintBoardFrameSetup retained.
 
 ## Verification
-70 regions:44 main +16 small +10 BG.140 region/Undo cases,200 brush/erase/Undo cases and60 native input/fit/reopen checks passed at2560x1440,1280x720,2960x1440.
-20 isolated restart hashes and20 saved-color migration checks passed;20 world-geometry checks passed.
-8 old save hashes and10 approved art hashes unchanged. Preserved user's new Mango/Strawberry ColorFill saves;78 test files archived.
-Scene scope60 authorized blocks +18 authored mesh effects; no unexpected/removal/thumbnail changes. No compiler/coloring errors.
-Scene saved clean; Play stopped and test settings restored. No physical-device/player build test.
+857 existing reference rectangles preserved within0.000273 world units at16:9.
+Native previews at2560x1440,1280x720,2340x1080 across all3 modes:378 visible edge-rectangle checks; max normalized drift4.92e-7. Uniform scaling checked;81 control center raycasts passed.
+Board remains fixed native proportions;18 paper insets and nine-slice border retained. Existing input Align used on preview clones to match runtime artwork fitting.
+Compared task backup: zero deleted scene blocks, zero modified Button/Slider event components. No progress/sprite source writes.
+No Console errors at final check. Scene saved after successful anchor verification; all3 left/right groups and2 new reference groups confirmed on disk. User restarted Play during final persistence check; no further scene edits attempted. Preview clones/camera removed. No physical-device or player-build test.
+Evidence Temp/EdgeAnchors/verification.txt and PNGs; backup Temp/restore/EdgeAnchors.
 
 ## Resume
-No pending work. Use .ai/PAINT_FILL_GUIDE.md for future edits.
-Backup/evidence Temp/FruitBoards. Do not restore saved thumbnails or modify pictures11+ without a new request.
+Await user's review. When changing board authoring, use BoardReference paths for Fill/Mode3 and root edge groups for controls. Do not restore saved thumbnails or alter coloring progress.
+
