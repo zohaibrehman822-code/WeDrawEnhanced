@@ -5,13 +5,15 @@ Active project: M:/FunsolUnity/WeDrawEnhanced (explicit user choice; chat worksp
 Last updated: 2026-12-18
 
 ## Current Goal / Resume
+- COMPLETE: final first10 Paint/Fill QA at2560x1440,1280x720,2340x1080. Core coloring/regions/BG/Undo/persistence passed; Paint Spray has minor same-path eraser fringe leftovers (2–28 pixels). No game fix applied. See .ai/PAINT_FILL_QA.md for evidence and narrow next task.
+- Latest COMPLETE: Paint approved brush sprites now shared by Color Fill and Drawing. Exactly10 Image sprite references changed; all sizes, anchors, positions, callbacks preserved. Both toolbar renders2340x1080 and10 no-stretch checks passed.
 - Latest COMPLETE: first3 mode palettes anchored to viewport left, tools/settings/undo/eraser anchored right; board stays centered at uniform reference scale. Existing 2560x1440 composition preserved. See TASK.md / UI_SETUP.md.
 - Latest COMPLETE: new generated HoneyWoodFrame-v1.png applied as a nine-sliced frame to Paint, Color Fill and Drawing in SampleScene2. Guided boards excluded. All paper insets18; Fill first10 outlines refitted. Outer board/control transforms preserved.
 - COMPLETE: Paint now keeps the supplied original composition; only approved pen sprites and aspect/anchoring changed. No palette/toolbar redesign. Same source positions preserved (187 rectangles, max0.000504 world-unit drift).
 - COMPLETE: first10 pictures in Paint and Color Fill now have the Apple-style larger uniformly fitted artwork, full-paper background coloring and colorable small enclosed white regions.
 - Normal static thumbnails retained. Do not restore saved-color thumbnails unless requested.
 - Pictures11+ and third Drawing mode unchanged. All approved source PNGs remain byte-identical.
-- SampleScene2 saved with edge anchors. User restarted Play during final verification; inspect live state before authoring next time. No commit/push requested.
+- SampleScene2 bytes unchanged during final QA. Play stopped; Game view/background setting restored; user saves and source PNG hashes unchanged. No commit/push requested.
 - Read .ai/PAINT_FILL_GUIDE.md before future coloring changes.
 
 ## Current Paint Anchoring
@@ -68,6 +70,9 @@ Last updated: 2026-12-18
 - All26 uppercase and numbers1-10 implemented. Opening hand demo adds no ink; per-lesson Demo Speed.
 - Completed glyph moves left beside reward; five balloons per completion. Celebration Sound precedes Completion Voice.
 - Guided assets/audio and existing DOTween settings unchanged by coloring work.
+
+
+
 
 
 

@@ -139,3 +139,6 @@ Canvas/DrawingPanel: PaintReference central content. Canvas/FillModePanel and Mo
 No new runtime component/code; all groups scene-authored. CanvasScaler unchanged. Brush animation local positions and Button/Slider events unchanged. Frame helper updated to BoardReference paths.
 Editor menu: Tools/WeDraw/Anchor First Three Drawing Panels. Initial authoring requires16:9 Game view; repeat safe.
 Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hits, no aspect drift. Evidence Temp/EdgeAnchors; backup Temp/restore/EdgeAnchors. Physical-device/notch tests not performed.
+
+## Shared approved brushes (2026-12-18)
+All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.

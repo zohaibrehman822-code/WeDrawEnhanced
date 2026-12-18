@@ -81,3 +81,6 @@ Updated: 2026-12-17
 - Scene saved clean; Play stopped and original prefs/Game view/runInBackground restored.
 - No new compiler/coloring errors. Existing unrelated ReferenceFillImageManager startup/empty JSON issues remain.
 - No physical-device/player build/profiler test. Earlier backup/evidence folders are historical.
+
+## Final verification after viewport anchoring/shared brushes
+See .ai/PAINT_FILL_QA.md: core checks passed across3 landscape sizes, including60 exact save reopens and60 restart comparisons. Remaining finding is minor Paint Spray same-path eraser fringe; no game fix yet. User saves/art/scene unchanged.

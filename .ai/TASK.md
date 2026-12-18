@@ -1,29 +1,19 @@
 # Active Task
-Status: COMPLETE
-Updated: 2026-12-18
+Status: COMPLETE — verification, with one known issue reported
 Project: M:/FunsolUnity/WeDrawEnhanced
 
-## Result
-Anchored the first3 mode drawing panels to the user's supplied2560x1440 screenshot.
-Palette follows viewport left; tools/settings/undo/eraser follow right. Board/art/slider retain centered reference composition. Source sprite aspects preserved.
-All UI groups saved in SampleScene2; no runtime UI builder or new runtime script. Reuses existing AlphabetBoardLayout uniform fitting/viewport backdrop.
-PaintReference retained. FillModePanel and Mode3Panel now hold BoardReference. Each root has LeftPaletteAnchor/RightToolsAnchor and viewport RectMask2D.
-Groups preserve original829.29x466.48 coordinates and brush -20 animation offset. Root CanvasScaler and original sprites unchanged.
-
-## Files
-Assets/Scenes/SampleScene2.unity
-Assets/Scripts/UI/Editor/WeDrawModeBoardAnchorsSetup.cs
-Assets/Scripts/UI/Editor/WeDrawBoardFrameSetup.cs (new Fill/Mode3 reference paths)
-Existing WeDrawPaintReferenceSetup and WeDrawPaintBoardFrameSetup retained.
+## Objective / Result
+Final checks of first10 Paint/Color Fill pictures at2560x1440,1280x720,2340x1080.
+Core region/BG/small-area coloring, all five tool callbacks, boundary isolation, Undo/Redo, autosave while held, disk reopen and Stop/Play persistence passed.
+One finding: Paint Spray leaves2–28 fringe pixels in54/900 same-path eraser cases. Fill and other brushes cleared fully. No production code fix was applied.
 
 ## Verification
-857 existing reference rectangles preserved within0.000273 world units at16:9.
-Native previews at2560x1440,1280x720,2340x1080 across all3 modes:378 visible edge-rectangle checks; max normalized drift4.92e-7. Uniform scaling checked;81 control center raycasts passed.
-Board remains fixed native proportions;18 paper insets and nine-slice border retained. Existing input Align used on preview clones to match runtime artwork fitting.
-Compared task backup: zero deleted scene blocks, zero modified Button/Slider event components. No progress/sprite source writes.
-No Console errors at final check. Scene saved after successful anchor verification; all3 left/right groups and2 new reference groups confirmed on disk. User restarted Play during final persistence check; no further scene edits attempted. Preview clones/camera removed. No physical-device or player-build test.
-Evidence Temp/EdgeAnchors/verification.txt and PNGs; backup Temp/restore/EdgeAnchors.
+60 picture/mode/resolution cases;900 brush/region checks;1920 pointer/raycast gestures;900 Undo checks;30 held autosaves;60 disk reopen plus60 restart hashes;10 gap-free long-drag tests/1460 centerline pixels.
+Mode progress separation passed.17 existing saves,10 source PNGs and scene bytes unchanged.
+All results and likely Spray rounding/eraser ellipse cause: .ai/PAINT_FILL_QA.md.
+Evidence and retained harness source: Temp/FinalColoringQA.73 test-only saves archived there.
+Temporary Editor helper removed. Play stopped; original Game view/background setting restored. No phone/FPS/build test.
 
-## Resume
-Await user's review. When changing board authoring, use BoardReference paths for Fill/Mode3 and root edge groups for controls. Do not restore saved thumbnails or alter coloring progress.
-
+## Next
+If user requests a fix, start in ColoringSurface.Stamp: verify Spray integer rounding can exceed eraser ellipse, align discrete footprints, rerun focused same-path Spray/eraser/Undo checks.
+Do not redesign UI, change region maps, restore thumbnails or touch existing progress.
