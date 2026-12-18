@@ -1,0 +1,224 @@
+fileFormatVersion: 2
+guid: 1c3778c29412fe94fb5f437324f09841
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6981286444592514159
+    second: CategoryVegetables_0
+  - first:
+      213: -4240145233761544655
+    second: CategoryVegetables_1
+  - first:
+      213: -1674750001795924425
+    second: CategoryVegetables_2
+  - first:
+      213: -5224492243946303807
+    second: CategoryVegetables_3
+  - first:
+      213: -1975217522907647213
+    second: CategoryVegetables_4
+  - first:
+      213: 4485203656861311167
+    second: CategoryVegetables_5
+  - first:
+      213: 2188939892856107900
+    second: CategoryVegetables_6
+  - first:
+      213: -8512033682860163966
+    second: CategoryVegetables_7
+  - first:
+      213: -3189305504422996681
+    second: CategoryVegetables_8
+  - first:
+      213: -6029152349797001642
+    second: CategoryVegetables_9
+  - first:
+      213: -7467446195867118839
+    second: CategoryVegetables_10
+  - first:
+      213: 5925839637419549736
+    second: CategoryVegetables_11
+  - first:
+      213: 7714224642489201218
+    second: CategoryVegetables_12
+  - first:
+      213: 5654131019148208339
+    second: CategoryVegetables_13
+  - first:
+      213: -3754340810527246276
+    second: CategoryVegetables_14
+  - first:
+      213: 2069703132801165743
+    second: CategoryVegetables_15
+  - first:
+      213: 6773787469444774781
+    second: CategoryVegetables_16
+  - first:
+      213: 6075011158738406751
+    second: CategoryVegetables
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CategoryVegetables
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 158
+        width: 1788
+        height: 476
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d032b4676ce4450800000000000000
+      internalID: 6075011158738406751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CategoryVegetables: 6075011158738406751
+      CategoryVegetables_0: 6981286444592514159
+      CategoryVegetables_1: -4240145233761544655
+      CategoryVegetables_10: -7467446195867118839
+      CategoryVegetables_11: 5925839637419549736
+      CategoryVegetables_12: 7714224642489201218
+      CategoryVegetables_13: 5654131019148208339
+      CategoryVegetables_14: -3754340810527246276
+      CategoryVegetables_15: 2069703132801165743
+      CategoryVegetables_16: 6773787469444774781
+      CategoryVegetables_2: -1674750001795924425
+      CategoryVegetables_3: -5224492243946303807
+      CategoryVegetables_4: -1975217522907647213
+      CategoryVegetables_5: 4485203656861311167
+      CategoryVegetables_6: 2188939892856107900
+      CategoryVegetables_7: -8512033682860163966
+      CategoryVegetables_8: -3189305504422996681
+      CategoryVegetables_9: -6029152349797001642
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

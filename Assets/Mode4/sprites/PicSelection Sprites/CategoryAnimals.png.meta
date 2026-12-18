@@ -1,0 +1,312 @@
+fileFormatVersion: 2
+guid: e098d02396318fa4da5b10312520a854
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2426653919064088456
+    second: CategoryAnimals_0
+  - first:
+      213: -5072184691306673310
+    second: CategoryAnimals_1
+  - first:
+      213: 1975500105048527725
+    second: CategoryAnimals_2
+  - first:
+      213: -3214504492911636299
+    second: CategoryAnimals_3
+  - first:
+      213: -4184820378645862915
+    second: CategoryAnimals_4
+  - first:
+      213: 8015254388623229563
+    second: CategoryAnimals_5
+  - first:
+      213: 3258791034478758290
+    second: CategoryAnimals_6
+  - first:
+      213: -3360380747048062424
+    second: CategoryAnimals_7
+  - first:
+      213: -4869379644976084368
+    second: CategoryAnimals_8
+  - first:
+      213: 363688668729438341
+    second: CategoryAnimals_9
+  - first:
+      213: -6794367282550880884
+    second: CategoryAnimals_10
+  - first:
+      213: -2543129445091996921
+    second: CategoryAnimals_11
+  - first:
+      213: -2393553222424395695
+    second: CategoryAnimals_12
+  - first:
+      213: -7823892822823819856
+    second: CategoryAnimals_13
+  - first:
+      213: -516752950985135731
+    second: CategoryAnimals_14
+  - first:
+      213: 556638262724296015
+    second: CategoryAnimals_15
+  - first:
+      213: 2493600004292530356
+    second: CategoryAnimals_16
+  - first:
+      213: -6496772106036872513
+    second: CategoryAnimals_17
+  - first:
+      213: 1416333031108104974
+    second: CategoryAnimals_18
+  - first:
+      213: 5040721719841489533
+    second: CategoryAnimals_19
+  - first:
+      213: -4144209217241045176
+    second: CategoryAnimals_20
+  - first:
+      213: 224115850686424567
+    second: CategoryAnimals_21
+  - first:
+      213: 7530705868049470028
+    second: CategoryAnimals_22
+  - first:
+      213: -956677335918368179
+    second: CategoryAnimals_23
+  - first:
+      213: -8457055687587414660
+    second: CategoryAnimals_24
+  - first:
+      213: -7415672002708108823
+    second: CategoryAnimals_25
+  - first:
+      213: -1130277486029390801
+    second: CategoryAnimals_26
+  - first:
+      213: 4144141009927244968
+    second: CategoryAnimals_27
+  - first:
+      213: -4442764927333724970
+    second: CategoryAnimals_28
+  - first:
+      213: 6742110628766232352
+    second: CategoryAnimals_29
+  - first:
+      213: -2173763980838683285
+    second: CategoryAnimals_30
+  - first:
+      213: 5854023910517061643
+    second: CategoryAnimals_31
+  - first:
+      213: -3108864990281773413
+    second: CategoryAnimals_32
+  - first:
+      213: -3179805892087044844
+    second: CategoryAnimals_33
+  - first:
+      213: -8956159943060219764
+    second: CategoryAnimals_34
+  - first:
+      213: 262699982465838345
+    second: CategoryAnimals_35
+  - first:
+      213: -9020989638820607710
+    second: CategoryAnimals_36
+  - first:
+      213: -8035924770254363493
+    second: CategoryAnimals_37
+  - first:
+      213: 5269193660834808999
+    second: CategoryAnimals_38
+  - first:
+      213: 7429911878952629787
+    second: CategoryAnimals
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CategoryAnimals
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 161
+        width: 1699
+        height: 471
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b163d611d795c1760800000000000000
+      internalID: 7429911878952629787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CategoryAnimals: 7429911878952629787
+      CategoryAnimals_0: 2426653919064088456
+      CategoryAnimals_1: -5072184691306673310
+      CategoryAnimals_10: -6794367282550880884
+      CategoryAnimals_11: -2543129445091996921
+      CategoryAnimals_12: -2393553222424395695
+      CategoryAnimals_13: -7823892822823819856
+      CategoryAnimals_14: -516752950985135731
+      CategoryAnimals_15: 556638262724296015
+      CategoryAnimals_16: 2493600004292530356
+      CategoryAnimals_17: -6496772106036872513
+      CategoryAnimals_18: 1416333031108104974
+      CategoryAnimals_19: 5040721719841489533
+      CategoryAnimals_2: 1975500105048527725
+      CategoryAnimals_20: -4144209217241045176
+      CategoryAnimals_21: 224115850686424567
+      CategoryAnimals_22: 7530705868049470028
+      CategoryAnimals_23: -956677335918368179
+      CategoryAnimals_24: -8457055687587414660
+      CategoryAnimals_25: -7415672002708108823
+      CategoryAnimals_26: -1130277486029390801
+      CategoryAnimals_27: 4144141009927244968
+      CategoryAnimals_28: -4442764927333724970
+      CategoryAnimals_29: 6742110628766232352
+      CategoryAnimals_3: -3214504492911636299
+      CategoryAnimals_30: -2173763980838683285
+      CategoryAnimals_31: 5854023910517061643
+      CategoryAnimals_32: -3108864990281773413
+      CategoryAnimals_33: -3179805892087044844
+      CategoryAnimals_34: -8956159943060219764
+      CategoryAnimals_35: 262699982465838345
+      CategoryAnimals_36: -9020989638820607710
+      CategoryAnimals_37: -8035924770254363493
+      CategoryAnimals_38: 5269193660834808999
+      CategoryAnimals_4: -4184820378645862915
+      CategoryAnimals_5: 8015254388623229563
+      CategoryAnimals_6: 3258791034478758290
+      CategoryAnimals_7: -3360380747048062424
+      CategoryAnimals_8: -4869379644976084368
+      CategoryAnimals_9: 363688668729438341
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

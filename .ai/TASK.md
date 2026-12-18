@@ -1,26 +1,25 @@
 # Active Task
-Status: COMPLETE — approved main-menu UI implemented and verified
-Project: M:/FunsolUnity/WeDrawEnhanced
+Status: COMPLETE — first3 picture-selection panels implemented
 
-## Objective / Result
-Apply approved sprites/design in Unity on2560x1440 Canvas, stable landscape anchoring, original button functions preserved.
-- SampleScene2: Canvas Alphabet Selection/MainMenuPanel.
-- New fixed center ReferenceContent2560x1440 holds logo, settings, four original mode buttons and FooterActions at sprite README positions.
-- Existing Expand Canvas uniformly fits composition on all landscape ratios; aspect-cover Background fills extra viewport area. No runtime layout builders/scripts.
-- Original9 Button serialized components/callbacks match baseline exactly. Original3 footer Animator controllers and zero-position baseline retained in legacy coordinate frame.
-- Existing root, GameManager references, modal layers and hidden Back preserved. Old splash decoration saved inactive.
-- BG Android override corrected to4096/RGBA32/uncompressed for native full-size quality; source PNGs unchanged.
+## Result
+SampleScene2 / Canvas GuideMode Drawing Panel:
+- DrawingModeFruitsPanel (Paint), ImageFillModeMainPanel (Color Fill), Mode3FruitsPanel (Drawing).
+- Approved cyan glossy board/tile design, blue SELECT DRAWING header, golden category headings/arrows/Back, pink Close, glossy category dots; SAME Mainmenu/Background.png.
+- All132 original Button components/serialized data/callbacks preserved. All120 existing picture references unchanged, including legacy Mode3 fruit art and all existing other-category art. No new picture artwork or gameplay changes.
+-11 generated PNGs imported under Assets/Mode4/sprites/PicSelection Sprites. Native-alpha sprite metadata bounds; tile frame nine-sliced. Source PNGs preserved.
+- Each existing1600x900 AlphabetBoardLayout uniformly fits a centered2560x1440 ReferenceContent at.625 scale. Existing Canvas Scaler unchanged; BG aspect-covers. Control offsets fixed within reference composition.
+- Category headings/dots authored under existing ObjectSwitcher groups so active category remains synchronized without runtime scripts. WhitePaper underlays keep tiles opaque with existing thumbnails.
 
 ## Verification
-- Native rendered2560x1440,1280x720,2340x1080;24 button center raycasts and aspect checks passed. Frame2560x1440 constant, no stretching. Reference and wide previews inspected.
-- Play6 open/return flows passed: Paint/Fill/Drawing selections with Back; Learn category -> Alphabets -> Back; Settings Close; Privacy GotIt. Six source global center hits passed; footer animated positions near intended baseline.
-- Scene scope checked against backup: menu objects only; no deleted/unrelated blocks.
-- Scene saved clean, main menu active, Play stopped. No new compile errors; existing unrelated ReferenceFillImageManager error remains.
-- No physical device/notch or player build test.
+- All3 modes at2560x1440,1280x720,2340x1080:9 native renders,504 hit/bounds checks across4 categories passed. Fixed reference frame; thumbnail Preserve Aspect retained. Paint native/wide and Mode3 native reviewed.
+- Play all3: open,4 Next pages/labels,Previous wrap,Back,Close passed.
+-433 existing selector blocks changed,1158 new blocks; zero deleted or unrelated original scene blocks. Scene clean, menu active, selectors inactive, Play stopped.
+- No compiler errors; existing ReferenceFillImageManager missing-manager/empty JSON issues remain. No device/notch/player build test.
+- Temporary authoring helper moved out of Assets into Temp/PicSelection/SelectionDesignAuthor.cs.txt. No new runtime code.
 
-## Files / Resume
-- .ai/UI_SETUP.md: current saved hierarchy/layout details.
-- Assets/Mode4/sprites/Mainmenu/README.md: asset sizes and composition coordinates.
-- Temp/MainmenuImplementation: native previews, layout/navigation results, temporary authoring/verification source.
-- Temp/restore/MainmenuApproved: original scene/meta and all9 button snapshots.
-Await next user instruction. Prior coloring QA/Spray issue remains in .ai/PAINT_FILL_QA.md.
+## Resume / Files
+- .ai/UI_SETUP.md: saved layout details.
+- Temp/PicSelection: native previews, result/verification/navigation/final-results, temporary authoring/client source.
+- Temp/restore/PicSelection/SampleScene2.unity: pre-change backup.
+- Unity MCP wrapper handshake failed; direct same localhost MCP API via cached runtime worked. Temp/PicSelection/mcp_client.py supports tool-call JSON or C# file. Use connected native tools first on future turns.
+Await next user task; new vegetable/animal/sea artwork is deferred until requested.

@@ -5,6 +5,7 @@ Active project: M:/FunsolUnity/WeDrawEnhanced (explicit user choice; chat worksp
 Last updated: 2026-12-18
 
 ## Current Goal / Resume
+- COMPLETE: approved glossy picture-selection UI applied to first3 modes in SampleScene2. Same Mainmenu BG, cyan board/tiles, category headings/dots, Back/Close/arrows. Original132 Buttons/callbacks and120 picture sprite refs retained. Native2560x1440/1280x720/2340x1080 renders and504 hit/bounds checks passed; Play category/open/Back/Close tests passed all3. Scene clean, menu active, Play stopped. New11 PNGs: Assets/Mode4/sprites/PicSelection Sprites. UI_SETUP.md details; Temp/PicSelection evidence; Temp/restore/PicSelection backup.
 - COMPLETE: approved main menu implemented in SampleScene2 /Canvas Alphabet Selection/MainMenuPanel. Original9 Buttons/callbacks unchanged; fixed centered2560x1440 ReferenceContent under existing Expand Canvas, aspect-cover reusable BG and legacy footer animation frame. Native2560x1440/1280x720/2340x1080 renders+24 hits/aspect checks passed;6 open/return routes passed in Play. Scene clean/menu active/Play stopped. UI_SETUP.md has setup; Temp/MainmenuImplementation evidence; Temp/restore/MainmenuApproved backup.
 - COMPLETE: final first10 Paint/Fill QA at2560x1440,1280x720,2340x1080. Core coloring/regions/BG/Undo/persistence passed; Paint Spray has minor same-path eraser fringe leftovers (2–28 pixels). No game fix applied. See .ai/PAINT_FILL_QA.md for evidence and narrow next task.
 - Latest COMPLETE: Paint approved brush sprites now shared by Color Fill and Drawing. Exactly10 Image sprite references changed; all sizes, anchors, positions, callbacks preserved. Both toolbar renders2340x1080 and10 no-stretch checks passed.
@@ -71,6 +72,9 @@ Last updated: 2026-12-18
 - All26 uppercase and numbers1-10 implemented. Opening hand demo adds no ink; per-lesson Demo Speed.
 - Completed glyph moves left beside reward; five balloons per completion. Celebration Sound precedes Completion Voice.
 - Guided assets/audio and existing DOTween settings unchanged by coloring work.
+
+
+
 
 
 

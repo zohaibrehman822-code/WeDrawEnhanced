@@ -58,19 +58,21 @@ Location: Canvas Alphabet Selection/MainMenuPanel in SampleScene2.
 
 SettingButton opens SettingOpenPanel; its Close returns to the unchanged menu. FooterActions/PrivacyPolicy opens PrivacyPanel; CloseButton/GotItButton hide it. Three classic-mode buttons hide MainMenuPanel and show the original selection objects now under GuideMode Canvas; their Back actions retain the same menu reference. Mode4 enters the category/alphabet route and returns via the existing selection Back.
 
-## Classic picture selection
+## Classic picture selection — approved glossy design
 
-All three original selection roots now live directly under Canvas GuideMode Drawing Panel. Main-menu DrawingModeButton opens DrawingModeFruitsPanel (Paint); FillModeButton opens ImageFillModeMainPanel (Color Fill); PaintButton opens Mode3FruitsPanel (Drawing). Preserve these existing internal names and references.
+All3 roots remain under Canvas GuideMode Drawing Panel: DrawingModeFruitsPanel (Paint), ImageFillModeMainPanel (Fill), Mode3FruitsPanel (Drawing). Existing132 Buttons, callbacks, ObjectSwitcher pages,120 thumbnail sprite refs and main-menu routes remain unchanged.
 
-- Each root has the existing AlphabetBoardLayout: uniformly fitted 1600x900 composition with a viewport-covering background. GuideMode Canvas retains 2560x1440, MatchWidthOrHeight/width0, sorting100.
-- Core board/header/arrows/Drawings use fixed centered reference positions. Top and corner paint use viewport-edge anchors. The board uses Boardd-1-Responsive.png with nine-slice borders to match the user screenshot; illustrated icons use Preserve Aspect. Original Boardd-1.png/importer remain unchanged.
-- Four ObjectSwitcher groups remain FruitsButtons, VegsButtons, SeaCreatureButtons and AnimalsButtons; each contains ten picture buttons. Previous/Next wrap categories. No ScrollRect/layout group/Animator was introduced.
-- Reference placement revision: board1035x665 centered at(0,-31), cross centered at(497,273) with native114x109.22 bounds, in1600x900 units. Existing 4-4-2 picture grid retained. Responsive board border(80,45,60,45), Sliced type, PPU multiplier1400/1035; keep its corner border uniform rather than stretching the whole sprite.
-- Latest placement verification: all three panels at2560x1440 and2340x1080, Paint additionally1280x720; 392 control/category hit/bounds/uniform-scale checks passed, center drift under0.5 reference unit. Exact132 Button IDs/callbacks retained after reload. No additional Play test for this placement-only revision. Backup Temp/restore/PictureSelectionPlacement; placement-* captures under Temp/PictureSelectionCanvas.
-- All 44 Button components per root retain IDs/persistent calls; existing Close/Back return actions preserved. The SettingButton name on two panels is legacy: its cross artwork/action closes selection to menu.
-- Existing drawing destination panels/managers remain where they were. No new gameplay, asset import changes or runtime UI creation. All selection roots save inactive and main menu saves active.
-- 2026-12-15 verification: native 2560x1440,1280x720,2340x1080 previews; 504 category/control center hit, viewport and uniform-scale checks passed. Play entry, Next/Previous, Back and Close passed all three; IDs/callbacks persisted after reload. Full drawing gameplay/device safe areas were not tested. Existing unrelated ReferenceFillImageManager error remains.
-- Backup Temp/restore/PictureSelectionCanvas; captures and play-results.txt under Temp/PictureSelectionCanvas. Serialized scope checked against original scene: only migrated roots/descendants and parent child lists changed, three layout components added, no deletions.
+- Each panel retains AlphabetBoardLayout1600x900 and a centered ReferenceContent2560x1440 at uniform.625 scale. Existing Canvas Scaler2560x1440/width matching is unchanged; panel layout uniformly fits content and separately covers viewport background. Foreground controls keep fixed offsets/proportions on different landscape ratios.
+- Reuses Assets/Mode4/sprites/Mainmenu/Background.png.11 new PNGs in Assets/Mode4/sprites/PicSelection Sprites: cyan Board/Tile, blue Header, golden Category blank and4 labeled variants, Back, Arrow, pink Close. Source textures use alpha-bounds Multiple sprite definitions; Tile has100px borders with Image PPU multiplier4 for stable corners.
+- Board center(0,-70), size1810x1080; header(0,590),1200x180; Back/Close(+/-1160,605),180 square; arrows(+/-806,-48),154 square. Left arrow rotates the existing arrow Image180 degrees. Existing objects/callbacks retained.
+-4-4-2 tile grid: first8 sizes340x244, centers X=-550,-182,186,554 and Y153/-122; bottom2 sizes380x244 atX+/-205,Y-397. Existing thumbnails uniformly fit280x204. Opaque WhitePaper underlays behind thumbnails prevent transparent centers.
+- Each existing category group contains its own heading at(0,370),590x140 and4 decorative glossy dots atY-655,90 spacing; active category title/dot follows existing ObjectSwitcher activation. No runtime UI generation or new runtime script.
+- Original fruit art remains new FruitsV2 in Paint/Fill and legacy in Drawing. Existing vegetable/sea/animal art preserved; replacement art is a future task.
+- Old corner/top decoration Images saved inactive. Existing Back/Close and category/picture actions retained. Main menu saved active, selection roots inactive.
+- Verified9 native renders at2560x1440,1280x720,2340x1080 and504 button hits/bounds across categories. Play open/4 Next pages/Previous wrap/Back/Close passed all3. Original132 Button snapshots and120 thumbnail refs unchanged.
+- Strict scene scope:433 existing selector blocks changed,1158 added; zero deletions/unrelated changes. Saved clean, Play stopped. Existing ReferenceFillImageManager startup/JSON errors remain; no physical-device safe-area or player build test.
+- Backup Temp/restore/PicSelection; evidence/scripts Temp/PicSelection. Temporary helper moved out of Assets. No runtime code changed.
+
 ## Artwork and scripts
 
 | Location | Purpose |
@@ -138,4 +140,5 @@ Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hit
 
 ## Shared approved brushes (2026-12-18)
 All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+
 

@@ -1,0 +1,288 @@
+fileFormatVersion: 2
+guid: eff78cc470451264488941d7c76564db
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5291845836848064898
+    second: Category_0
+  - first:
+      213: -6377182695205688012
+    second: Category_1
+  - first:
+      213: 4753391311509519013
+    second: Category_2
+  - first:
+      213: 2638908141989376899
+    second: Category_3
+  - first:
+      213: 8023958497119508080
+    second: Category_4
+  - first:
+      213: -319185640993123052
+    second: Category_5
+  - first:
+      213: -6640010357790292472
+    second: Category_6
+  - first:
+      213: 4398121097719574663
+    second: Category_7
+  - first:
+      213: -1620815979705723283
+    second: Category_8
+  - first:
+      213: -8524063605202067880
+    second: Category_9
+  - first:
+      213: -1404122635846993735
+    second: Category_10
+  - first:
+      213: -7131420762202073231
+    second: Category_11
+  - first:
+      213: -7392679317277413752
+    second: Category_12
+  - first:
+      213: 8165773029377053635
+    second: Category_13
+  - first:
+      213: 4253674352687048633
+    second: Category_14
+  - first:
+      213: 7190299556252435537
+    second: Category_15
+  - first:
+      213: 780421276108310351
+    second: Category_16
+  - first:
+      213: 2718847585112206851
+    second: Category_17
+  - first:
+      213: 8403168563473622357
+    second: Category_18
+  - first:
+      213: -1162303735366359744
+    second: Category_19
+  - first:
+      213: 2083874822079921352
+    second: Category_20
+  - first:
+      213: 655394269069941772
+    second: Category_21
+  - first:
+      213: -8963744047576405539
+    second: Category_22
+  - first:
+      213: -1805201859832179195
+    second: Category_23
+  - first:
+      213: -4602558690906975381
+    second: Category_24
+  - first:
+      213: 5186491513172671504
+    second: Category_25
+  - first:
+      213: 222839802242812793
+    second: Category_26
+  - first:
+      213: 8972307648839936022
+    second: Category_27
+  - first:
+      213: 2882458585502829447
+    second: Category_28
+  - first:
+      213: -7530699135698763905
+    second: Category_29
+  - first:
+      213: 3203694700489902822
+    second: Category_30
+  - first:
+      213: 6375437284498970489
+    second: Category_31
+  - first:
+      213: 6571960126870280704
+    second: Category_32
+  - first:
+      213: -388596668819454892
+    second: Category
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Category
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 145
+        width: 1736
+        height: 476
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454cd1a736d6b9af0800000000000000
+      internalID: -388596668819454892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Category: -388596668819454892
+      Category_0: -5291845836848064898
+      Category_1: -6377182695205688012
+      Category_10: -1404122635846993735
+      Category_11: -7131420762202073231
+      Category_12: -7392679317277413752
+      Category_13: 8165773029377053635
+      Category_14: 4253674352687048633
+      Category_15: 7190299556252435537
+      Category_16: 780421276108310351
+      Category_17: 2718847585112206851
+      Category_18: 8403168563473622357
+      Category_19: -1162303735366359744
+      Category_2: 4753391311509519013
+      Category_20: 2083874822079921352
+      Category_21: 655394269069941772
+      Category_22: -8963744047576405539
+      Category_23: -1805201859832179195
+      Category_24: -4602558690906975381
+      Category_25: 5186491513172671504
+      Category_26: 222839802242812793
+      Category_27: 8972307648839936022
+      Category_28: 2882458585502829447
+      Category_29: -7530699135698763905
+      Category_3: 2638908141989376899
+      Category_30: 3203694700489902822
+      Category_31: 6375437284498970489
+      Category_32: 6571960126870280704
+      Category_4: 8023958497119508080
+      Category_5: -319185640993123052
+      Category_6: -6640010357790292472
+      Category_7: 4398121097719574663
+      Category_8: -1620815979705723283
+      Category_9: -8524063605202067880
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
