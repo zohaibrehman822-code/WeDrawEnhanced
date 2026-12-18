@@ -5,6 +5,7 @@ Active project: M:/FunsolUnity/WeDrawEnhanced (explicit user choice; chat worksp
 Last updated: 2026-12-18
 
 ## Current Goal / Resume
+- COMPLETE: approved main menu implemented in SampleScene2 /Canvas Alphabet Selection/MainMenuPanel. Original9 Buttons/callbacks unchanged; fixed centered2560x1440 ReferenceContent under existing Expand Canvas, aspect-cover reusable BG and legacy footer animation frame. Native2560x1440/1280x720/2340x1080 renders+24 hits/aspect checks passed;6 open/return routes passed in Play. Scene clean/menu active/Play stopped. UI_SETUP.md has setup; Temp/MainmenuImplementation evidence; Temp/restore/MainmenuApproved backup.
 - COMPLETE: final first10 Paint/Fill QA at2560x1440,1280x720,2340x1080. Core coloring/regions/BG/Undo/persistence passed; Paint Spray has minor same-path eraser fringe leftovers (2–28 pixels). No game fix applied. See .ai/PAINT_FILL_QA.md for evidence and narrow next task.
 - Latest COMPLETE: Paint approved brush sprites now shared by Color Fill and Drawing. Exactly10 Image sprite references changed; all sizes, anchors, positions, callbacks preserved. Both toolbar renders2340x1080 and10 no-stretch checks passed.
 - Latest COMPLETE: first3 mode palettes anchored to viewport left, tools/settings/undo/eraser anchored right; board stays centered at uniform reference scale. Existing 2560x1440 composition preserved. See TASK.md / UI_SETUP.md.
@@ -62,7 +63,7 @@ Last updated: 2026-12-18
 
 ## Saved UI / Guided Lessons
 - Landscape phones; preserve source aspect, uniformly fitted composition, original callbacks/animations. All UI is scene-authored.
-- Main menu: Canvas Alphabet Selection/MainMenuPanel, reference2560x1440. FooterActions normalized coordinates support existing Animator.
+- Main menu: Canvas Alphabet Selection/MainMenuPanel/ReferenceContent, fixed centered2560x1440 under Expand Canvas. Separate Background aspect-covers viewport. FooterActions legacy frame/normalized anchors preserve existing Animator.
 - Selectors: Canvas GuideMode Drawing Panel/DrawingModeFruitsPanel, ImageFillModeMainPanel, Mode3FruitsPanel;44 buttons each.
 - Drawing roots: Canvas/DrawingPanel, FillModePanel, Mode3Panel. Paint content is under PaintReference; Fill/Mode3 content under BoardReference; left/right controls under root LeftPaletteAnchor/RightToolsAnchor. Do not redesign during coloring tasks.
 - Splash index0 -> SampleScene2 index1; Canvas Splash loading duration is Inspector-controlled.
@@ -70,6 +71,9 @@ Last updated: 2026-12-18
 - All26 uppercase and numbers1-10 implemented. Opening hand demo adds no ink; per-lesson Demo Speed.
 - Completed glyph moves left beside reward; five balloons per completion. Celebration Sound precedes Completion Voice.
 - Guided assets/audio and existing DOTween settings unchanged by coloring work.
+
+
+
 
 
 

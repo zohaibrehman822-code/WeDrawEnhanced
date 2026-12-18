@@ -38,25 +38,21 @@ Main-menu Mode4 button retains its existing name CommingSoonMode and opens Guide
 - Enabled build order: Splash index 0, SampleScene2 index 1.
 - The old startup Canvas/LoadingPanel was removed from SampleScene2. That scene now shows MainMenuPanel immediately. Existing LoadingDrawing is a separate drawing-mode transition.
 
-## Main menu migration details
+## Approved main menu
 
-Location: Canvas Alphabet Selection/MainMenuPanel.
+Location: Canvas Alphabet Selection/MainMenuPanel in SampleScene2.
 
-- The original panel, nine Button components and persistent callbacks were retained. GameManager.MainMenuPanel still references the same GameObject.
-- Reference positions were captured before migration. Direct controls now have fixed center anchors in the destination reference units; their centers preserve the original reference composition.
-- Illustrated Images use Preserve Aspect. Main menu's plain root Image is a background/input backer rather than an illustrated icon.
-- Existing background Image was moved directly under MainMenuPanel, with EnvelopeParent aspect fitting and original overscan.
-- BackgroundYellowSplash now fills the viewport. Its top/corner paint children are edge-anchored, avoiding floating texture edges on wider phones.
-- BackButton retains its original inactive state. Existing DrawingModeButton, FillModeButton, PaintButton and CommingSoonMode actions remain unchanged.
-- Settings/Privacy remain under the old Canvas. Nested override sorting101/102 places them above menu100; each has a GraphicRaycaster. Both save inactive. Verify that overrideSorting remains true after activation/closing and after reloading.
-
-### FooterActions — preserve the animation baseline
-
-RateUs, MoreGamesButton and PrivacyPolicy are under MainMenuPanel/FooterActions. Their existing Animator clips animate anchoredPosition.y; they are not newly authored animations.
-
-FooterActions preserves the legacy reference frame: approximately 829.29x466.48, uniformly scaled by 3.086972, giving an effective 2560x1440 reference area. Children retain normalized anchors and zero baseline anchoredPosition so the old curves still bob around the footer.
-
-Flattening those animated children into ordinary center anchors while keeping the original clips caused them to jump to the middle during Play. Keep this frame or explicitly migrate the animation coordinates as part of a future approved redesign. The conversion factor is specific to this legacy menu, not a default for new screens.
+- Approved glossy WE COLOUR menu uses the10 separate sprites in Assets/Mode4/sprites/Mainmenu. Baked card labels match approved sprites; no new text/font system.
+- Existing Canvas Scaler remains2560x1440 /Expand; sorting100 unchanged.
+- ReferenceContent is centered, fixed2560x1440, scale1. Settings, logo, four existing mode Buttons and FooterActions remain at the sprite-pack README positions. With Expand the entire composition fits uniformly and offsets remain stable on wider/narrower landscape ratios.
+- Background uses the reusable clean Background.png on the existing Image (now named Background), EnvelopeParent aspect-cover, scale1. Old BackgroundYellowSplash decorations are saved inactive; original inactive Back/Text remain.
+- Original9 Button components and their entire serialized data/callbacks are unchanged. GameManager still references the original MainMenuPanel. Internal DrawingModeButton=Paint, FillModeButton=Color Fill, PaintButton=Drawing, CommingSoonMode=Learn.
+- FooterActions retains the original829.29x466.48 animation space with uniform3.086978 scale. Footer button normalized rectangles now match approved sizes/positions; anchoredPosition remains0 so existing Animator curves do not jump to center. All3 existing controllers/clips preserved.
+- Foreground Images are Simple /Preserve Aspect with uniform ancestors. Only buttons raycast; logo/background decoration do not.
+- Background Android override corrected to4096 max /RGBA32 /uncompressed: the prior override downsampled to2048 and added visible compression. Source PNG unchanged.
+- Verified native Canvas renders2560x1440,1280x720,2340x1080;24 center hits and aspect checks passed, composition frame2560x1440 at each. Native/wide previews inspected. All9 Button serialized snapshots match baseline.
+- Play: three classic selections and Back; Learn -> category -> alphabets -> Back; Settings Close and Privacy GotIt passed. Six source global center hits passed; footer animated positions stayed near the intended baseline.
+- Scene saved clean, menu active, Play stopped. Backup: Temp/restore/MainmenuApproved. Evidence/temporary authoring scripts: Temp/MainmenuImplementation. No runtime scripts added; physical device/notch/build untested. Existing unrelated ReferenceFillImageManager error remains.
 
 ### Modal behavior
 
@@ -142,3 +138,4 @@ Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hit
 
 ## Shared approved brushes (2026-12-18)
 All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+

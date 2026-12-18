@@ -1,19 +1,26 @@
 # Active Task
-Status: COMPLETE — verification, with one known issue reported
+Status: COMPLETE — approved main-menu UI implemented and verified
 Project: M:/FunsolUnity/WeDrawEnhanced
 
 ## Objective / Result
-Final checks of first10 Paint/Color Fill pictures at2560x1440,1280x720,2340x1080.
-Core region/BG/small-area coloring, all five tool callbacks, boundary isolation, Undo/Redo, autosave while held, disk reopen and Stop/Play persistence passed.
-One finding: Paint Spray leaves2–28 fringe pixels in54/900 same-path eraser cases. Fill and other brushes cleared fully. No production code fix was applied.
+Apply approved sprites/design in Unity on2560x1440 Canvas, stable landscape anchoring, original button functions preserved.
+- SampleScene2: Canvas Alphabet Selection/MainMenuPanel.
+- New fixed center ReferenceContent2560x1440 holds logo, settings, four original mode buttons and FooterActions at sprite README positions.
+- Existing Expand Canvas uniformly fits composition on all landscape ratios; aspect-cover Background fills extra viewport area. No runtime layout builders/scripts.
+- Original9 Button serialized components/callbacks match baseline exactly. Original3 footer Animator controllers and zero-position baseline retained in legacy coordinate frame.
+- Existing root, GameManager references, modal layers and hidden Back preserved. Old splash decoration saved inactive.
+- BG Android override corrected to4096/RGBA32/uncompressed for native full-size quality; source PNGs unchanged.
 
 ## Verification
-60 picture/mode/resolution cases;900 brush/region checks;1920 pointer/raycast gestures;900 Undo checks;30 held autosaves;60 disk reopen plus60 restart hashes;10 gap-free long-drag tests/1460 centerline pixels.
-Mode progress separation passed.17 existing saves,10 source PNGs and scene bytes unchanged.
-All results and likely Spray rounding/eraser ellipse cause: .ai/PAINT_FILL_QA.md.
-Evidence and retained harness source: Temp/FinalColoringQA.73 test-only saves archived there.
-Temporary Editor helper removed. Play stopped; original Game view/background setting restored. No phone/FPS/build test.
+- Native rendered2560x1440,1280x720,2340x1080;24 button center raycasts and aspect checks passed. Frame2560x1440 constant, no stretching. Reference and wide previews inspected.
+- Play6 open/return flows passed: Paint/Fill/Drawing selections with Back; Learn category -> Alphabets -> Back; Settings Close; Privacy GotIt. Six source global center hits passed; footer animated positions near intended baseline.
+- Scene scope checked against backup: menu objects only; no deleted/unrelated blocks.
+- Scene saved clean, main menu active, Play stopped. No new compile errors; existing unrelated ReferenceFillImageManager error remains.
+- No physical device/notch or player build test.
 
-## Next
-If user requests a fix, start in ColoringSurface.Stamp: verify Spray integer rounding can exceed eraser ellipse, align discrete footprints, rerun focused same-path Spray/eraser/Undo checks.
-Do not redesign UI, change region maps, restore thumbnails or touch existing progress.
+## Files / Resume
+- .ai/UI_SETUP.md: current saved hierarchy/layout details.
+- Assets/Mode4/sprites/Mainmenu/README.md: asset sizes and composition coordinates.
+- Temp/MainmenuImplementation: native previews, layout/navigation results, temporary authoring/verification source.
+- Temp/restore/MainmenuApproved: original scene/meta and all9 button snapshots.
+Await next user instruction. Prior coloring QA/Spray issue remains in .ai/PAINT_FILL_QA.md.
