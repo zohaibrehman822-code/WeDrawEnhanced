@@ -18,3 +18,5 @@ Reuse ../Mainmenu/Background.png separately. Existing five tool slices remain As
 Imports: alpha transparency, no mipmaps, uncompressed; generated assets cropped by sprite metadata. Board uses sliced borders. See .ai/UI_SETUP.md for layout and Temp/PaintRedesign for evidence.
 
 HeaderColorFill.png: matching COLOR FILL header edit of Header.png, generated2026-12-19. Used only by second Color Fill drawing panel under Canvas GuideMode Drawing Panel. Real alpha, cropped sprite metadata; all original Paint sprites unchanged.
+
+HeaderDrawing.png and ReferenceLabel.png: approved third-mode concept labels generated2026-12-19. HeaderDrawing edits existing PAINT header word to DRAWING. ReferenceLabel recreates only approved cyan REFERENCE badge. Imported transparent alpha-cropped sprites, no mips/uncompressed. Preview card/main board reuse original BoardFrame/RoundedPaper; original40 preview picture sprites preserved.

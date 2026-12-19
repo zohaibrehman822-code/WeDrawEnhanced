@@ -5,6 +5,7 @@ Active project: M:/FunsolUnity/WeDrawEnhanced
 Last updated: 2026-12-19
 
 ## Current goal / resume
+- COMPLETE: approved third-mode concept implemented at Canvas GuideMode Drawing Panel/Mode3Panel. Existing layout uniformly fits1600x900 root with fixed2560x1440 ReferenceContent scale.625; shared Canvas scaler unchanged. Large cyan drawing board, separate right ReferenceCard, compact5 tools,25-color palette, original working size slider/eraser/Undo and same BG. New HeaderDrawing.png/ReferenceLabel.png; all other sprites reused. Original40 preview Images remain under their respective picture parents, fitted to card; original40 RawImages each inside per-picture RoundedPaperClip so preview remains outside drawing mask. Native3-size renders passed12 corner pixel tests,27 UV mappings,120 preview fits,102 button hits/bounds. Play routes Apple/Banana,25 colors,5 brushes,eraser,size slider,Settings/Close,Back passed.39 Button blocks,40 drawing targets/RawImages,manager/slider config identical;40 preview sprite refs and22 saves hash-identical. Scope276 existing blocks changed,372 added,zero deletions/unrelated changes. Paint/Fill unchanged. Scene clean/menu active/Play stopped,prefs restored. Backup scene+actual save bytes Temp/restore/Mode3DrawingUI; evidence Temp/Mode3DrawingUI. No production script changes.
 - COMPLETE: approved Paint UI applied to second Color Fill drawing panel ONLY, preserving original functions/pictures. User explicitly requested parent Canvas GuideMode Drawing Panel; saved FillModePanel now lives there.
 - Canvas GuideMode scaler remains2560x1440/MatchWidthOrHeight0, sorting100 unchanged. Fill root existing AlphabetBoardLayout fits1600x900; new ReferenceContent fixed2560x1440 scale.625 holds authored UI. Background remains separate aspect-cover child. Keeps same composition across landscape ratios without changing shared Canvas settings.
 - Same Mainmenu BG, cyan frame, palette dock,25 colors,5 original tools, gold Back/Settings, eraser and refresh visual; original Fill Refresh still ClearCanvas/PlayRefreshSound. New matching HeaderColorFill.png in Assets/Mode4/sprites/DrawingPanel; other sprites reused from Paint.
@@ -27,7 +28,10 @@ Last updated: 2026-12-19
 - Mainmenu: Canvas Alphabet Selection/MainMenuPanel, original9 actions, centered2560x1440 ReferenceContent, separate reusable BG.
 - Settings: original SettingOpenPanel under Canvas Alphabet Selection, nested overlay sorting101; shared controls/actions retained.
 - First3 selectors: Canvas GuideMode Drawing Panel/DrawingModeFruitsPanel, ImageFillModeMainPanel,Mode3FruitsPanel;132 original Buttons/120 picture refs retained. Native and Play routes previously passed.
-- Third drawing mode remains Canvas/Mode3Panel, old honey-wood frame/viewport-edge controls. Do not apply new design there without request.
+- Third mode now Canvas GuideMode Drawing Panel/Mode3Panel/ReferenceContent/BoardReference. Mode3Manager remains legacy free drawing; original previews are separate from raw drawing masks. Do not apply Paint/Fill artwork alignment helpers to this mode.
 - First10 Paint/Fill data FruitsV2/BoardsV1,70 regions:44 main+16 small+10 background. Pictures11-20 SimpleArt vegetables;21+ and Mode3 legacy. Static thumbnails; source PNGs unchanged.
 - Original brushes,region lock,tap/ripple Fill,eraser,Undo and separate-mode progress remain runtime code. Prior Spray eraser fringe issue unrelated/unfixed.
 - .ai/PAINT_FILL_GUIDE.md for coloring; UI_SETUP.md for saved UI; MAP.md for module locations. Guided lessons: ALPHABETS_GUIDE.md/NUMBERS_GUIDE.md.
+
+
+

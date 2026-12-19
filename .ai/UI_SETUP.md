@@ -31,6 +31,13 @@ This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for th
 - Original36 Button components/callbacks,20 inputs,40 RawImages andbridge config identical. Refresh still ClearCanvas. Old hidden/unwired size slider now decorative/noninteractable; no new size behavior.
 - Three native sizes passed12 corner pixels/27 UV roundtrips/102 hits. Play colors/tools/eraser/Settings/Back passed;17 saves unchanged. Backup/evidence Temp/restore/FillDrawingUI and Temp/FillDrawingUI. Paint/third mode unchanged. Older Fill honey-wood/edge-anchor descriptions below superseded.
 
+## Third mode approved UI (2026-12-19)
+
+- Saved at Canvas GuideMode Drawing Panel/Mode3Panel. Existing layout fits1600x900; fixed2560x1440 ReferenceContent scale.625, shared Canvas scaler unchanged, separate aspect-cover Background.
+- Original BoardReference contains manager/drawing targets; large cyan board1560x960 at(-150,25) in design coords. Original40 RawImages under individual RoundedPaperClip masks. Original preview Images remain under corresponding targets and fit ReferenceCard at(930,335),550x360, preserving sprite/activation refs. Frame above drawing masks, preview outside them.
+- Original5 tools compactly beneath reference; original25 colors,eraser,Undo,Back,Settings,size slider retained. New HeaderDrawing/ReferenceLabel PNGs in shared DrawingPanel sprites; original art unchanged.
+- Native3-size checks passed12 corner pixels/27 UVs/120 preview fits/102 button hits+bounds. Play colors/tools/eraser/size/navigation+Apple/Banana preview switches passed.39 Buttons,40 targets/RawImages,manager/slider configs identical;40 preview sprites and22 save hashes unchanged. Paint/Fill untouched. Evidence/backup Temp/Mode3DrawingUI and Temp/restore/Mode3DrawingUI. Older Mode3 wood/edge-anchor descriptions below superseded.
+
 ## Scene and Canvas map
 
 ### Assets/Scenes/SampleScene2.unity
@@ -167,6 +174,7 @@ Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hit
 
 ## Shared approved brushes (2026-12-18)
 All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+
 
 
 

@@ -8,7 +8,7 @@ Updated: 2026-12-17
 - Shared coloring engine covers pictures1-20.
 - Pictures1-10: approved refined fruits with larger full-paper boards and small-region coloring.
 - Pictures11-20: previous SimpleArt vegetables, unchanged.
-- Pictures21+ and third Drawing mode remain legacy.
+- Pictures21+ and third Drawing mode remain legacy coloring/drawing engines. Third-mode UI now lives at Canvas GuideMode Drawing Panel/Mode3Panel/ReferenceContent/BoardReference: original previews in separate card, original free-drawing RawImages inside per-picture rounded masks. Do not apply coloring artwork Align to third mode.
 - Selection thumbnails are normal static outlines. User explicitly removed saved-color thumbnails.
 - No runtime UI/GameObject creation; original controls, audio, frames and navigation remain.
 
@@ -84,6 +84,7 @@ Updated: 2026-12-17
 
 ## Final verification after viewport anchoring/shared brushes
 See .ai/PAINT_FILL_QA.md: core checks passed across3 landscape sizes, including60 exact save reopens and60 restart comparisons. Remaining finding is minor Paint Spray same-path eraser fringe; no game fix yet. User saves/art/scene unchanged.
+
 
 
 
