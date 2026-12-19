@@ -38,6 +38,20 @@ This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for th
 - Original5 tools compactly beneath reference; original25 colors,eraser,Undo,Back,Settings,size slider retained. New HeaderDrawing/ReferenceLabel PNGs in shared DrawingPanel sprites; original art unchanged.
 - Native3-size checks passed12 corner pixels/27 UVs/120 preview fits/102 button hits+bounds. Play colors/tools/eraser/size/navigation+Apple/Banana preview switches passed.39 Buttons,40 targets/RawImages,manager/slider configs identical;40 preview sprites and22 save hashes unchanged. Paint/Fill untouched. Evidence/backup Temp/Mode3DrawingUI and Temp/restore/Mode3DrawingUI. Older Mode3 wood/edge-anchor descriptions below superseded.
 
+## Guided category approved UI (2026-12-19)
+
+- Existing Canvas Alphabet Selection/GuidedCategoryPanel modified in place. Original Content now centered2560x1440; unchanged Expand Canvas; separate Mainmenu BG with aspect-cover.
+- Five separate PNGs in Assets/Mode4/sprites/GuidedCategory:Panel,Header,AlphabetsCard,NumbersCard,Close. Static labels baked; original TMP title/labels retained inactive. Original2 Button blocks/callbacks identical. New Close hides category/shows mainmenu.
+- Native2560x1440/1280x720/2340x1080:9 button center hits/bounds plus aspect/composition checks passed. Play Learn->category,Alphabets->original selector/Back,Numbers->original selector/Back,Close->mainmenu passed. Alphabet Back still mainmenu;number Back still category.
+- Scope10 original category blocks changed,18 new;zero deletions/unrelated changes. No runtime code/scaler/settings/gameplay changes. Saved clean/menu active/Play stopped. Evidence Temp/GuidedCategoryUI;backup Temp/restore/GuidedCategoryUI.
+
+## Alphabet/number selections approved theme (2026-12-19)
+
+- Existing Canvas Alphabet Selection/AlphabetSelectionPanel and NumberSelectionPanel modified in place. Alphabet ReferenceContent/number Content fixed centered2560x1440 under unchanged Expand Canvas; shared BG aspect-covers separately.
+- Cyan sliced boards,gold Back,CHOOSE A LETTER/NUMBER headers,26 uppercase tiles7x4(last5centered),10 number tiles5x2. New6 PNGs in LearningSelection sprite folder,40 subassets; original TMP labels retained inactive,original helper retained with own material.
+- Original38 Button blocks/callbacks and36 lesson configs identical;glyph values mapped correctly. Back still alphabet->mainmenu,number->category. Native3 sizes passed114 hits/bounds/aspect checks;Play A/Z/1/10 lessons/Back and category navigation passed.
+- Scope127 old selection blocks changed/28 added,zero deleted/unrelated changes. No production code/lesson/other-panel changes. Evidence Temp/LearningSelectionUI;backup Temp/restore/LearningSelectionUI.
+
 ## Scene and Canvas map
 
 ### Assets/Scenes/SampleScene2.unity
@@ -174,6 +188,8 @@ Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hit
 
 ## Shared approved brushes (2026-12-18)
 All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+
+
 
 
 

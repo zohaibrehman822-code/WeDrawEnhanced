@@ -2,22 +2,21 @@
 Status: COMPLETE
 
 ## Objective
-Implement approved third-mode concept under Canvas GuideMode Drawing Panel, preserving original preview pictures/functions, rounded frame fit and responsive2560x1440 layout.
+Modify original AlphabetSelectionPanel/NumberSelectionPanel to approved concepts, preserve choices/functions/Back, new sprite folder under Assets/Mode4/sprites, responsive2560x1440 composition.
 
-## Saved result
-- SampleScene2 / Canvas GuideMode Drawing Panel/Mode3Panel.
-- Existing AlphabetBoardLayout fits1600x900 root; fixed2560x1440 ReferenceContent scale.625. Shared Canvas settings unchanged, separate aspect-cover BG.
-- Main board1560x960 at(-150,25) in design units, same existing cyan frame/rounded backing. Each original drawing target has new RoundedPaperClip around original RawImage; original preview Image remains child of original target and fits separate ReferenceCard at(930,335),550x360.
-- Original40 reference sprites/RawImages,target bindings and activation retained. Compact original5 tool slots under card; original25 palette colors,Back/Settings,eraser,Undo and working brush-size slider retained.
-- New HeaderDrawing.png and ReferenceLabel.png in Assets/Mode4/sprites/DrawingPanel. Other sprites/BG reused. No runtime code changes.
+## Result
+- Both existing roots stay Canvas Alphabet Selection in SampleScene2. Original letters A-Z, numbers1-10,38 Buttons and36 lesson handler configs retained.
+- Alphabet ReferenceContent fixed centered2560x1440; Number original Content now same. Original Expand Canvas unchanged; separate shared Mainmenu BG.
+- Cyan sliced board,gold Back,matching headers; alphabet7x4 last5 centered; number5x2. Original TMP choice labels kept inactive,helper retained/styled. New visible tiles match original values.
+- New folder Assets/Mode4/sprites/LearningSelection:6 PNGs including26-letter/10-number atlases,2 headers,copies of approved board/back;40 sprite subassets plus original-font helper material.
+- Original Back routes preserved (alphabet->mainmenu,number->category). No runtime code,lesson data,other panel changes.
 
 ## Verification
-- Native2560x1440,1280x720,2340x1080:12 corner pixels,27 screen/UV mappings,120 preview fits,102 button center hits and viewport bounds passed. Actual blank/current Apple and wide clipping previews inspected.
-- Play: original menu PaintButton -> Mode3 selector Apple -> migrated panel;25 colors,5 brushes,eraser,original size slider,Settings open/Close,Back;Banana opens its original2Mango preview; selector Back to menu passed.
-- No test paint/Undo/clear applied to user history. Original39 Button blocks,40 targets,40 RawImages,manager+slider configs identical.40 preview sprite refs retained;all22 save hashes identical (5Mode3 dat +17wdcolor). Mode3Image/DrawingImage prefs restored.
-- Scope276 existing blocks changed,372 additions,zero deletions/unrelated changes. Paint/Fill unchanged. Saved clean,menu active,Play stopped. Console known unrelated ReferenceFillImageManager error. No device/build test.
+- Native2560x1440,1280x720,2340x1080:114 Button center hits/bounds,aspect/fixed-composition checks passed. Alpha native/small and number wide previews inspected;36 glyph mappings checked.
+- Play original Learn/category routes,A/Z/1/10 open correct lessons,lesson Back,selector Back,category Close passed. No tracing/completion applied.
+- Original38 Button blocks and36 lesson handlers identical. Scope127 old selection blocks changed,28 new;zero deletions/unrelated changes. Scene saved clean/mainmenu active/Play stopped. Console only known unrelated ReferenceFillImageManager error. No physical device/build test.
 
-## Evidence / resume
-- Temp/restore/Mode3DrawingUI: prechange scene,22 actual save bytes/hashes,component snapshots,prefs.
-- Temp/Mode3DrawingUI: build/render/final scripts,results and native previews. ExistingDrawing-2560x1440.png shows current Apple surface and original preview.
-- User review next. Do not change reference artwork or legacy save IDs without request.
+## Evidence / next
+- Temp/restore/LearningSelectionUI: original scene and both panel component snapshots.
+- Temp/LearningSelectionUI: import/build/render scripts,reports,6 native previews,Play/final results.
+- User review next. Do not alter old lesson assignments/Back behavior without request.
