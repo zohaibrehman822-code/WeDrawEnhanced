@@ -2,12 +2,12 @@
 
 Project: M:/FunsolUnity/WeDrawEnhanced
 Scene: Assets/Scenes/SampleScene2.unity
-Updated: 2026-12-17
+Updated: 2026-12-19
 
 ## Scope
 - Shared coloring engine covers pictures1-20.
 - Pictures1-10: approved refined fruits with larger full-paper boards and small-region coloring.
-- Pictures11-20: previous SimpleArt vegetables, unchanged.
+- Pictures11-20: accepted VegetablesV2, versioned full-board maps under Assets/WeDrawColoring/VegetablesV2/BoardsV1. Sources byte-identical to ArtPreviews/VegetablesV2.141 regions:108 main,23 optional small,10 optional backgrounds. All enclosed white components retained; >=120px interiors count for completion. Same approved ink material and88%/92% art fit as fruit boards.
 - Pictures21+ and third Drawing mode remain legacy coloring/drawing engines. Third-mode UI now lives at Canvas GuideMode Drawing Panel/Mode3Panel/ReferenceContent/BoardReference: original previews in separate card, original free-drawing RawImages inside per-picture rounded masks. Do not apply coloring artwork Align to third mode.
 - Selection thumbnails are normal static outlines. User explicitly removed saved-color thumbnails.
 - No runtime UI/GameObject creation; original controls, audio, frames and navigation remain.
@@ -29,13 +29,13 @@ Updated: 2026-12-17
 ## Scene Wiring / Resizing
 - Paint: Canvas Alphabet Selection/DrawingPanel/PaintReference/DrawingManager (approved cyan UI, reference2560x1440; see UI_SETUP.md). Fill: Canvas GuideMode Drawing Panel/FillModePanel/ReferenceContent/BoardReference/FillImageManager.
 - Both retain their original ColoringModeBridge and20 picture/input references. Paint original Drawings and White now live under PaintReference/BG/RoundedPaperContent (scene-authored sliced Image/Mask); original world rectangles/object references unchanged. GlossFrame renders above masked content. Fill now matches approved Paint UI: original Drawings and paper Image under ReferenceContent/BoardReference/BG/RoundedPaperContent, same494.37x302.92 bounds, frame above. GuideMode Canvas scaler unchanged; fixed2560x1440 composition uniformly fits through existing layout. Existing unwired Fill size slider is visual-only.
-- First10 inputs reference new board data, existing paper Paint Bounds and a scene-authored ColoringBoardMesh on the original RawImage.
+- First20 inputs reference versioned board data, existing paper Paint Bounds and a scene-authored ColoringBoardMesh on the original RawImage.
 - ColoringPictureInput aligns ink to the full paper and centers/fits the outline after layout changes.
 - ColoringBoardMesh remaps a3x3 quad grid: central art keeps its source aspect while exterior background fills the paper.
 - Pointer coordinates use the inverse of the same mapping. Brush sizing uses the canonical illustration scale.
 - Closing restores original ink texture/material/rectangle and disables the effect.
-- Pictures11+ retain the prior outline-alignment path.
-- Normal selection Image sprites/materials/rectangles and callbacks are unchanged. No SavedArtwork or saved-preview components.
+- Pictures21+ retain legacy drawing behavior.
+- Vegetables11–20 use new static selection sprites in all3 selectors; separate WhitePaper backing,materials,rectangles and callbacks retained. Mode3 reference sprites updated at the same slots; free drawing texture unchanged. No SavedArtwork or saved-preview components.
 
 ## Runtime / Controls
 - ColoringPicture: source/map/save ID, artwork UV, previousArtwork and optional completionRegions.
@@ -57,10 +57,11 @@ Updated: 2026-12-17
 - Bounded previousArtwork chain loads old colors in memory when the new version has no save.
 - Art UV reprojection preserves fruit marks; piecewise BG mapping preserves prior Apple background independently.
 - Original files are never migrated in place/deleted. Newly available small areas start blank where no old color existed.
-- Vegetables keep simple-v1 IDs; legacy dat and all earlier wdcolor files remain safe.
+- Vegetables use vegetable-board-v1-<id> IDs, each previousArtwork points to SimpleArt/Data/<id>.asset. Legacy dat/simple-v1/all earlier wdcolor files remain safe. Existing migration reprojects prior colors; changed geometry cannot promise identical semantic region placement.
 - Undo history is session-only. New geometry revisions must use new IDs/assets rather than silently rebaking live save layouts.
 
 ## Editor Authoring
+- WeDrawVegetableBoardSetup.Build configures only accepted vegetable slots11–20/all3 selectors/Mode3 previews. It preserves existing versioned maps and audits original Button/RawImage settings. Native3-size isolated evidence Temp/VegetablesV2; scene/save-byte backup Temp/restore/VegetablesV2.372 Button blocks/121 RawImages/39 persistent files identical; scope140 existing blocks/20 meshes added,zero deletions.60 board fits/180 UV/30 previews/90 thumbnail fits passed. In-memory all-region Paint/Fill/Undo/Redo/eraser checks; no live Play strokes or device build.
 - WeDrawFruitBoardSetup.Build (Tools/WeDraw/Configure First Ten Fruit Boards) reuses existing board data and configures only first10.
 - WeDrawAppleBoardSetup delegates to it once BoardsV1 exists.
 - ApprovedFruitSetup reapplies Apple/Fruit boards after its original art setup; SimpleTwenty/FirstFive menus route through approved art.

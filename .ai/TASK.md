@@ -1,25 +1,30 @@
 # Active Task
-Status: COMPLETE
+Status: COMPLETE — ACCEPTED VEGETABLES IMPLEMENTED IN ALL THREE MODES
 
-## Objective
-Apply approved guided-tracing concept to BOTH existing Mode4DrawingPanel and NumberDrawingPanel; preserve all original alphabets,numbers,tracing/reward functions and fit inside new board across screen sizes.
+## Objective / result
+- Approved10 pictures applied at existing slots11–20: Broccoli,Capsicum,Carrot,Chilli,Corn,Eggplant,Lemon,Onion,Peas,Tomato.
+- Paint/Color Fill use new full-paper region maps and approved black ink; existing rounded paper masks/frame and controls retained.
+- Mode3 has new reference pictures only; original free canvas, drawing target references and save indices unchanged.
+- All30 selector illustration sprites updated; original white backing and layout retained.
 
-## Implementation
-- Existing roots remain Canvas GuideMode Drawing Panel. Corrected root centering/uniform layout using existing AlphabetBoardLayout; original1600x900 Content and600x600 glyph/clip/ink coordinate frame unchanged.
-- Same BG,transparent cyan frame/plain white rounded paper; original number white backgrounds blend without editing PNGs.
-- New gold Back/Reset,TRACE THE LETTER/NUMBER headers,dynamic instruction tray. Original completion Rewrite/Next skinned; timings/actions/counting objects unchanged.
-- Display-only stroke indicator dock shifts source fixed -337 position into board. New tray appended to existing reward.tracingDetails for completion-hide/Rewrite-show; no script change.
--6 PNGs in Assets/Mode4/sprites/GuidedDrawing,4 generated and2 copied existing art. Board1250x650 legacy,paper1230.6x630.6.
+## Relevant files
+- Assets/Scenes/SampleScene2.unity
+- Assets/WeDrawColoring/VegetablesV2/Sources/*.png and BoardsV1/*.asset/*_Regions.png
+- Assets/Scripts/WeDrawColoring/Editor/WeDrawVegetableBoardSetup.cs — scoped versioned authoring helper
+- ArtPreviews/VegetablesV2/REVIEW.md — accepted source review
+- .ai/PAINT_FILL_GUIDE.md — current wiring/save rules
 
 ## Verification
-- Native2560x1440/1280x720/2340x1080:108 glyph fits,1035 actual controller pointer mappings,12 active-control hits/bounds; all original36 glyph/clip refs retained.
-- Isolated Play clones A/10: original opening demo no ink,Reset,3/2 genuine pointer-path strokes,completion/rewards and Rewrite passed. Completion controls60 viewport-bound checks across3 sizes; native completion previews inspected. Live user progress untouched.
-- Auto-review rejected live-session stroke testing because progress/reward could mutate; used isolated clones with external selection refs cleared. No workaround against live-session restriction.
-- Completion Play-clone raycast-center checks were unreliable due Editor camera/display coordinates; do not claim completion hit coverage. Existing callbacks intact and direct Rewrite tested.
--20 original Button blocks and8 gameplay configs identical; template/clip objects unchanged. Reward config only new decorative tray reference. Scope54 old blocks changed,22 added,zero deletions/unrelated changes.
-- All200 original lesson dependencies tracked/Git-unchanged. No code changes. Saved clean,Play stopped. Console known ReferenceFillImageManager error plus unrelated DualShock input throughput error; no project compilation change.
+- Native isolated canvas renders2560x1440,1280x720,2340x1080 passed60 board fits,180 UV mappings,30 preview fits,90 selector fits; captures visually checked.
+-141 regions (108 main,23 optional small,10 BG),all region Paint/Fill isolation and Undo/Redo checks passed;5 Paint brushes and eraser checked in disposable memory copies,without saving.
+-372 original Button scene blocks/121 RawImages byte-identical;39 persistent files hash-identical;10 accepted PNG sources byte-identical.
+- Scene scope140 original blocks changed/20 meshes added,zero deleted. Runtime scripts,fruits,other categories/panels unchanged.
+- Scene saved clean,Play stopped. No live Play strokes,progress-reopen tests or device build during this task.
+- Evidence Temp/VegetablesV2/report.json,scope.json,render.cs.result.json,selectors.cs.result.json and PNG captures.
+- Backup original scene and actual persistent data bytes: Temp/restore/VegetablesV2.
 
-## Evidence / next
-- Temp/GuidedDrawingUI: native tracing/completion captures,render-results,isolated-play-results,final-results,dependency paths.
-- Temp/restore/GuidedDrawingUI/SampleScene2.unity: current HEAD baseline reconstructed after Unity restart cleared original Temp backup. No original pre-restart hash file remains; Git verification covers200 dependencies.
-- User review next; no physical-device/build test or commit requested.
+## Constraints / next
+- New save IDs vegetable-board-v1-<id> link previous simple-v1 data; never overwrite old geometry/maps/saves. Prior colors reproject through existing migration; different geometry can place marks differently.
+- Lemon retained in existing category slot17 intentionally. Animals/water animals unchanged; await next request. Settings LAST.
+- Native Unity connection reused via local MCP; CLI lacks Pipeline. No package/editor changes made.
+- Final Console: only the already-known ReferenceFillImageManager missing ImageFillManager message; no new compiler errors. Git whitespace check reports standard Unity-generated empty m_Name lines in20 added mesh blocks.

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d27aae21fe39844e834f54bb681f514, type: 3}
+  m_Name: capsicum
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPicture
+  saveId: vegetable-board-v1-capsicum
+  originalSprite: {fileID: 21300000, guid: 5a7b44d5ccf522649aac2561101375ec, type: 3}
+  regions: {fileID: 2800000, guid: 6112c1d910c762841a6ef03e290a7cba, type: 3}
+  fillMaterial: {fileID: 2100000, guid: e084b739035376548aa812134cf2d762, type: 2}
+  backgroundRegion: 1
+  completionRegions: 02000000030000000400000005000000060000000700000008000000090000000a000000
+  artworkUv:
+    serializedVersion: 2
+    x: 0.14601561
+    y: 0.03999996
+    width: 0.7079688
+    height: 0.9200001
+  previousArtwork: {fileID: 11400000, guid: fc7c906395851eb4da02b4b3f977d809, type: 2}
+  thumbnailInk: {fileID: 0}
+  blankPreview: {fileID: 0}

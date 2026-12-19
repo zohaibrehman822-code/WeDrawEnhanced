@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d27aae21fe39844e834f54bb681f514, type: 3}
+  m_Name: chilli
+  m_EditorClassIdentifier: Assembly-CSharp::WeDraw.Coloring.ColoringPicture
+  saveId: vegetable-board-v1-chilli
+  originalSprite: {fileID: 21300000, guid: 70b9abcb526c66d4a94e0903ecc317e1, type: 3}
+  regions: {fileID: 2800000, guid: 2675814346906c549b17deb75d13aaea, type: 3}
+  fillMaterial: {fileID: 2100000, guid: e084b739035376548aa812134cf2d762, type: 2}
+  backgroundRegion: 1
+  completionRegions: 02000000030000000700000008000000090000000a000000
+  artworkUv:
+    serializedVersion: 2
+    x: 0.14601561
+    y: 0.03999996
+    width: 0.7079688
+    height: 0.9200001
+  previousArtwork: {fileID: 11400000, guid: e537b47b6898ea142bd634d65337b37a, type: 2}
+  thumbnailInk: {fileID: 0}
+  blankPreview: {fileID: 0}
