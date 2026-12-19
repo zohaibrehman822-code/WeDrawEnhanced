@@ -4,6 +4,33 @@ Updated: 2026-12-18. Project: M:/FunsolUnity/WeDrawEnhanced, Unity 6000.5.2f1.
 
 This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for the implementation rules and future new-design workflow. Verify the live project/scene before editing; these project-relative paths belong to Enhanced.
 
+## Paint board inner fit (2026-12-19)
+
+- Later user-requested enlargement: RoundedPaperContent + White now494.37x302.92 legacy units, same as RoundedPaperBacking, inset9.7 from outer board. Previous465.77x274.32/inset24 superseded. Existing Align updated first10 ink/outlines, original frame/controls unchanged. Native3-size clipping/mapping/hit checks pass;17 save hashes identical. Evidence Temp/PaintBoardFit, byte backups Temp/restore/PaintBoardFit.
+
+## Paint rounded-corner fix (2026-12-19)
+
+- Current board content: Canvas Alphabet Selection/DrawingPanel/PaintReference/BG/RoundedPaperContent. Existing RoundedPaper sliced Image with hidden-graphic UI Mask clips original White and Drawings; GlossFrame is last BG child above content. Original world rectangles and callbacks preserved. No runtime code change.
+- Native2560x1440/1280x720/2340x1080:12 corner pixel checks,27 UV roundtrips,102 button hits passed.37 Button/20 input blocks and17 save hashes identical. Only4 old RectTransforms changed +5 new mask blocks. Evidence Temp/PaintRoundedCorners; backup includes actual progress bytes at Temp/restore/PaintRoundedCorners.
+
+## Current approved Paint UI (2026-12-19)
+
+- Paint now lives at Canvas Alphabet Selection/DrawingPanel, reference2560x1440 / existing Expand Canvas. Original37 Button components and callbacks unchanged; Fill/Mode3 unchanged.
+- Full root stretch, centered fixed PaintReference829.29x466.48 scaled3.086978. Old root AlphabetBoardLayout/RectMask2D disabled. Left/right controls use centered2560x1440 frames; palette retains25 colors in two narrow columns, original5 tools use local slots for their existing selection animation.
+- Shared Mainmenu/Background.png covers viewport independently. New cyan board/rounded backing, PAINT header, gold controls and size tray use10 PNGs in Assets/Mode4/sprites/DrawingPanel. Original tool sprites retained.
+- Board center(-152,14), size1586x995; white paper inset24 legacy units. Existing first10 input Align maintains board/pointer mapping; no source picture changes.
+- Original SettingOpenPanel now under same Canvas; nested overlay Canvas sorting101. Original popup layout/actions unchanged.
+- Native2560x1440/1280x720/2340x1080:102 control hits and3 modal Close hits. Play colors/brushes/eraser/Undo/slider/navigation and9 pointer mappings passed. Evidence Temp/PaintRedesign; backup Temp/restore/PaintRedesign.
+-16/17 progress hashes unchanged; Paint Apple save changed during Play (cause unconfirmed), latest file retained. No deliberate paint strokes in QA; do not claim all saves unchanged.
+- Older Paint preservation/honey-wood/viewport-edge sections below describe superseded Paint layouts; they still explain Fill/Mode3. Do not re-run older Paint authoring helpers blindly.
+
+## Second mode approved drawing UI (2026-12-19)
+
+- User destination: Canvas GuideMode Drawing Panel/FillModePanel. Existing shared scaler2560x1440/width match unchanged. Fill root existing AlphabetBoardLayout fits1600x900; ReferenceContent fixed2560x1440 scale.625 holds BoardReference and controls. BG is separate aspect-cover child.
+- Same Paint palette25/tools/frame/controls, matched paper bounds494.37x302.92/inset9.7 and rounded mask under ReferenceContent/BoardReference/BG/RoundedPaperContent. Original paper Image and Drawings retained, frame above; manager remains BoardReference/FillImageManager. New HeaderColorFill.png, all other art reused.
+- Original36 Button components/callbacks,20 inputs,40 RawImages andbridge config identical. Refresh still ClearCanvas. Old hidden/unwired size slider now decorative/noninteractable; no new size behavior.
+- Three native sizes passed12 corner pixels/27 UV roundtrips/102 hits. Play colors/tools/eraser/Settings/Back passed;17 saves unchanged. Backup/evidence Temp/restore/FillDrawingUI and Temp/FillDrawingUI. Paint/third mode unchanged. Older Fill honey-wood/edge-anchor descriptions below superseded.
+
 ## Scene and Canvas map
 
 ### Assets/Scenes/SampleScene2.unity
@@ -19,7 +46,7 @@ This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for th
 | Canvas GuideMode Drawing Panel/DrawingModeFruitsPanel | Paint picture selection; original 44 Buttons and four category pages. |
 | Canvas GuideMode Drawing Panel/ImageFillModeMainPanel | Color Fill picture selection; original 44 Buttons and four category pages. |
 | Canvas GuideMode Drawing Panel/Mode3FruitsPanel | Drawing picture selection; original 44 Buttons and four category pages. |
-| Canvas/SettingOpenPanel | Existing Settings popup; nested Canvas sorting override 101 and GraphicRaycaster. |
+| Canvas Alphabet Selection/SettingOpenPanel | Existing Settings popup; nested Canvas sorting override 101 and GraphicRaycaster. |
 | Canvas/PrivacyPanel | Existing Privacy popup; nested Canvas sorting override 102 and GraphicRaycaster. |
 | Canvas | Retains other existing panels, including GameStartPanel and classic-mode drawing/transitions; selection roots now live under GuideMode Canvas. Its legacy scaler was not globally changed. |
 
@@ -140,5 +167,9 @@ Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hit
 
 ## Shared approved brushes (2026-12-18)
 All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+
+
+
+
 
 

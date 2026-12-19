@@ -27,8 +27,8 @@ Updated: 2026-12-17
 - Old FruitsV2/Data and AppleBoard data, SimpleArt and original NewUI assets remain intact.
 
 ## Scene Wiring / Resizing
-- Paint: Canvas/DrawingPanel/PaintReference/DrawingManager. Fill: Canvas/FillModePanel/FillImageManager.
-- Both retain their original ColoringModeBridge and20 picture/input references.
+- Paint: Canvas Alphabet Selection/DrawingPanel/PaintReference/DrawingManager (approved cyan UI, reference2560x1440; see UI_SETUP.md). Fill: Canvas GuideMode Drawing Panel/FillModePanel/ReferenceContent/BoardReference/FillImageManager.
+- Both retain their original ColoringModeBridge and20 picture/input references. Paint original Drawings and White now live under PaintReference/BG/RoundedPaperContent (scene-authored sliced Image/Mask); original world rectangles/object references unchanged. GlossFrame renders above masked content. Fill now matches approved Paint UI: original Drawings and paper Image under ReferenceContent/BoardReference/BG/RoundedPaperContent, same494.37x302.92 bounds, frame above. GuideMode Canvas scaler unchanged; fixed2560x1440 composition uniformly fits through existing layout. Existing unwired Fill size slider is visual-only.
 - First10 inputs reference new board data, existing paper Paint Bounds and a scene-authored ColoringBoardMesh on the original RawImage.
 - ColoringPictureInput aligns ink to the full paper and centers/fits the outline after layout changes.
 - ColoringBoardMesh remaps a3x3 quad grid: central art keeps its source aspect while exterior background fills the paper.
@@ -84,3 +84,6 @@ Updated: 2026-12-17
 
 ## Final verification after viewport anchoring/shared brushes
 See .ai/PAINT_FILL_QA.md: core checks passed across3 landscape sizes, including60 exact save reopens and60 restart comparisons. Remaining finding is minor Paint Spray same-path eraser fringe; no game fix yet. User saves/art/scene unchanged.
+
+
+
