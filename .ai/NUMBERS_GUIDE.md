@@ -131,3 +131,5 @@ Native Canvas/camera renders at 1280×720 and 2340×1080 passed selection/reward
 Latest backup/evidence: `Temp/restore/Numbers6to10`, `Temp/Numbers6to10`; earlier 1 and 2–5 evidence may be in their corresponding Temp folders. Temp is disposable, so do not depend on it for architecture knowledge.
 
 For future work: compile, test the affected partial and complete path plus lift/loop cases, picture count, Rewrite/Next/Back/audio cancellation; check native landscape layout if UI changes; verify one alphabet after shared-code changes. Save through Unity in Edit Mode, stop Play, remove preview cameras, restore editor preferences, then update this guide and STATE/TASK. Preserve earlier uncommitted work and all user audio/art assignments.
+
+Approved visual update2026-12-19: NumberDrawingPanel shares new guided-board theme,original Content1600x900/glyph600x600 and counting rewards unchanged. Plain white paper blends original number PNG backgrounds. See UI_SETUP/TASK for isolated-clone tracing/reward and native fitting checks. No runtime code changes.

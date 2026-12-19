@@ -1,0 +1,253 @@
+fileFormatVersion: 2
+guid: 5ae8e18e76887f14b9e044f12d43cd09
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6351731881600203286
+    second: Reset_0
+  - first:
+      213: -6535032282132944936
+    second: Reset_1
+  - first:
+      213: -8248803834089695779
+    second: Reset_2
+  - first:
+      213: -5883553190444158186
+    second: Reset_3
+  - first:
+      213: -5620346789906034881
+    second: Reset_4
+  - first:
+      213: 4471127405966293633
+    second: Reset_5
+  - first:
+      213: -7449852560335805319
+    second: Reset_6
+  - first:
+      213: -6473602929642345720
+    second: Reset_7
+  - first:
+      213: 8328718517248848629
+    second: Reset_8
+  - first:
+      213: -7931321424319246417
+    second: Reset_9
+  - first:
+      213: 2121649420154301566
+    second: Reset_10
+  - first:
+      213: -2728586558945351890
+    second: Reset_11
+  - first:
+      213: 7755408771063430536
+    second: Reset_12
+  - first:
+      213: -2368058621095203469
+    second: Reset_13
+  - first:
+      213: -3018477069655244870
+    second: Reset_14
+  - first:
+      213: -4519322689927924018
+    second: Reset_15
+  - first:
+      213: 4481592279487143702
+    second: Reset_16
+  - first:
+      213: -663852391384787760
+    second: Reset_17
+  - first:
+      213: -4817177708917777068
+    second: Reset_18
+  - first:
+      213: 1670480036084651770
+    second: Reset_19
+  - first:
+      213: -528673365569181181
+    second: Reset_20
+  - first:
+      213: 6146506047893723450
+    second: Reset_21
+  - first:
+      213: 2808461703910048597
+    second: Reset_22
+  - first:
+      213: -4992560040573299369
+    second: Reset_23
+  - first:
+      213: 5688831659582868882
+    second: Reset_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Reset
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 96
+        width: 1038
+        height: 1070
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 855d1592e1b770a4f805660b51655ebf
+      internalID: -2021017672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a8a0d0a5559772d40a8c517c8b7d7883
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Reset: -2021017672
+      Reset_0: -6351731881600203286
+      Reset_1: -6535032282132944936
+      Reset_10: 2121649420154301566
+      Reset_11: -2728586558945351890
+      Reset_12: 7755408771063430536
+      Reset_13: -2368058621095203469
+      Reset_14: -3018477069655244870
+      Reset_15: -4519322689927924018
+      Reset_16: 4481592279487143702
+      Reset_17: -663852391384787760
+      Reset_18: -4817177708917777068
+      Reset_19: 1670480036084651770
+      Reset_2: -8248803834089695779
+      Reset_20: -528673365569181181
+      Reset_21: 6146506047893723450
+      Reset_22: 2808461703910048597
+      Reset_23: -4992560040573299369
+      Reset_24: 5688831659582868882
+      Reset_3: -5883553190444158186
+      Reset_4: -5620346789906034881
+      Reset_5: 4471127405966293633
+      Reset_6: -7449852560335805319
+      Reset_7: -6473602929642345720
+      Reset_8: 8328718517248848629
+      Reset_9: -7931321424319246417
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

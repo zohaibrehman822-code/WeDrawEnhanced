@@ -135,3 +135,5 @@ Board objects: `Content/LetterTemplate`, `Content/LetterClip/TracingSurface`, `C
 - **Reward behavior/layout:** change the saved board and reward component, preserving counted-number mode and audio cancellation.
 
 After a change: compile; test the affected tutorial/partial input/lifts/completion and reward; verify Rewrite, Next, Back and audio cancellation. For geometry changes check mask exclusivity/union and closed-loop shortcuts. For UI changes inspect 1280×720 and 2340×1080 native Canvas renders, text bounds and control-center hits. Save in Edit Mode, restore preview preferences, and update this guide plus STATE/TASK. Physical-device/notch/build checks have not been performed. Historical group notes in `.ai` are optional deeper evidence, not the primary current reference.
+
+Approved visual update2026-12-19: Mode4DrawingPanel retains original Content1600x900/template600x600,paths and lesson assets. New theme/frame/Back/Reset/instruction tray; indicators use display dock+50. Reward adds decorative tray hide/show reference. See UI_SETUP and TASK for native/isolated-clone verification. No runtime code changes.

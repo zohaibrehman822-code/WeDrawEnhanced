@@ -52,6 +52,13 @@ This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for th
 - Original38 Button blocks/callbacks and36 lesson configs identical;glyph values mapped correctly. Back still alphabet->mainmenu,number->category. Native3 sizes passed114 hits/bounds/aspect checks;Play A/Z/1/10 lessons/Back and category navigation passed.
 - Scope127 old selection blocks changed/28 added,zero deleted/unrelated changes. No production code/lesson/other-panel changes. Evidence Temp/LearningSelectionUI;backup Temp/restore/LearningSelectionUI.
 
+## Guided alphabet/number drawing theme (2026-12-19)
+
+- Existing Mode4DrawingPanel/NumberDrawingPanel under Canvas GuideMode Drawing Panel themed in place. Root centered/uniformly fitted via existing layout; original1600x900 Content and600x600 template/clip/ink coords unchanged.
+- Plain rounded white BoardPaper behind cyan transparent TracingCard1250x650; glyphs original. Back/Reset gold125sq at(+/-710,365),header(0,390)880x110,original dynamic instruction at(0,-400) in blank blue tray. StrokeIndicatorDock offsets only indicators+50 for source -337 row. Reward config appends tray to tracingDetails so completion hides it/Rewrite restores it.
+- Original reward/count pictures/animations/audio retained; Rewrite/Next images skinned.6 PNGs in GuidedDrawing folder.20 Buttons/8 gameplay configs and200 lesson dependencies unchanged; no code edits.
+- Native3-size checks108 glyph fits/1035 controller maps/12 tracing hits;60 completion bounds. Isolated clones verified A/10 genuine strokes,Reset,rewards,Rewrite; live strokes rejected by auto-review,live progress untouched. Completion raycasts not claimed. Evidence Temp/GuidedDrawingUI;baseline from HEAD after Temp cleared on restart.
+
 ## Scene and Canvas map
 
 ### Assets/Scenes/SampleScene2.unity
@@ -188,6 +195,7 @@ Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hit
 
 ## Shared approved brushes (2026-12-18)
 All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+
 
 
 
