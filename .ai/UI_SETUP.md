@@ -1,8 +1,27 @@
 # Current UI Setup
 
-Updated: 2026-12-18. Project: M:/FunsolUnity/WeDrawEnhanced, Unity 6000.5.2f1.
+Updated: 2026-12-21. Project: M:/FunsolUnity/WeDrawEnhanced, Unity 6000.5.2f1.
 
 This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for the implementation rules and future new-design workflow. Verify the live project/scene before editing; these project-relative paths belong to Enhanced.
+
+## Approved glossy loading screen (2026-12-21)
+
+- Existing Splash scene/Canvas Splash/LoadingScreen modified in place. New7 PNGs/10 Sprite sub-assets under Assets/Mode4/sprites/Loading;README maps independent animation targets and generated source/prompt set. PNGs remain unedited;Sprite Editor data provider creates tight grouped slices preserving alpha/shadows and stable sprite IDs. Readable CPU copies disabled after import.
+- Separate clean gradient background,WE COLOUR logo,clouds,stars,gold corner paint,rainbow,LOADING label,cyan track/frame,gold fill. Percentage remains existing TMP. No decorative animations yet;root groups are editable for later motion. Old logo text children/old progress shadow saved inactive,old assets preserved.
+- Existing reference2560x1440/Expand scaler retained. Fixed reference composition;independent aspect-cover background;edge-anchored gold paint. Rainbow uses one proportional2700-wide central sprite and mirrored left/right authored child extensions,avoiding texture-repeat seams or stretch on wide screens.
+- Logo at(0,370),800x650 aspect-fit;caption(0,-375),700x140;frame(0,-540),1250 wide at native aspect;gold fill1150x80 centered(0,5) inside track,Image Filled Horizontal;percentage(0,-650),320x64,font50 navy. Illustration ancestors uniformly scaled;geometric fill size intentionally fits track.
+- Current loader Inspector duration8 seconds retained(script default remains3). Its two UI refs were disconnected before this task;reconnected to existing ProgressFill/Percentage. Controller code and Splash0/SampleScene2 index1 build order unchanged.
+- Native actual-scaler renders2560x1440/1280x720/2340x1080/2048x1536 passed52 art/aspect/bounds checks and16 actual UpdateProgress/TMP checks(0/37/60/100%). Reference/wide/tablet captures visually reviewed. No live async Play/device build test. Scope39 existing scene blocks changed/8 added,zero deleted;loader unchanged except UI refs. Evidence Temp/LoadingV2;backup Temp/restore/LoadingV2. Splash saved clean,Play stopped;known empty-JSON Console errors remain.
+
+## First3 drawing panels: enlarged layout (2026-12-21)
+
+- Supersedes earlier drawing layout dimensions below. Same original DrawingPanel under Canvas Alphabet Selection,FillModePanel/Mode3Panel under Canvas GuideMode Drawing Panel. Canvas settings/reference2560x1440 unchanged;Paint fixed reference,Fill/Mode3 existing1600x900 layout plus2560x1440 ReferenceContent retained.
+- All3 boards1830x1170,center(-55,-60) in2560 design units. Existing PaintReference/BoardReference legacy scale3.086978;paper573.413x359.611,inset9.7. Existing rounded masks/frame retained. Paint/Fill first20 Align refitted;legacy21–40 targets scale uniformly inside the enlarged paper. Mode3 all40 original RawImages/rounded clips fit expanded paper;drawing texture/UV/config unchanged.
+- BrushSize group centered(720,619),original1230x138 with uniform.5 scale;existing slider hit height96 before scale. Values/ranges/events preserved;Fill's original decorative noninteractable slider remains so. Titles720x160 at(0,619).
+- Existing brush Slots at x1090,uniform.65 scale,preserving local0/-20 selection animation. Paint/Fill y350/225/100/-25/-150;Mode3 y130/0/-130/-260/-390. Eraser/Undo150x150 at x1000/1180,Paint/Fill y-340,Mode3 y-550.
+- Mode3 ReferenceCard340x230 at(1090,365),paper320x210,label280x66 at y115. Original40 preview Images remain under their drawing targets;fit296x186 design units centered in card with Preserve Aspect. Same source pictures,active-state linkage and functions.
+- Native actual-CanvasScaler isolated renders2560x1440,1280x720,2340x1080,2048x1536:408 button bounds/raycast hits,160 illustration fits,160 preview fits,960 UV roundtrips,60 rounded corner/center pixels passed. Reference/wide/tablet screenshots inspected. No live Play drawing or physical device/build test.
+- Only283 RectTransform blocks changed vs task-start scene,zero added/deleted;7105 non-Rect blocks byte-identical(including372 Buttons/121 RawImages),37 progress-file hashes unchanged. Existing uncommitted menu/selector animations preserved. No asset/runtime code changes. Evidence Temp/DrawingLayoutV2;backup Temp/restore/DrawingLayoutV2. Scene saved clean,Play stopped;known ReferenceFillImageManager startup message remains.
 
 ## Paint board inner fit (2026-12-19)
 
@@ -102,7 +121,7 @@ Location: Canvas Alphabet Selection/MainMenuPanel in SampleScene2.
 - ReferenceContent is centered, fixed2560x1440, scale1. Settings, logo, four existing mode Buttons and FooterActions remain at the sprite-pack README positions. With Expand the entire composition fits uniformly and offsets remain stable on wider/narrower landscape ratios.
 - Background uses the reusable clean Background.png on the existing Image (now named Background), EnvelopeParent aspect-cover, scale1. Old BackgroundYellowSplash decorations are saved inactive; original inactive Back/Text remain.
 - Original9 Button components and their entire serialized data/callbacks are unchanged. GameManager still references the original MainMenuPanel. Internal DrawingModeButton=Paint, FillModeButton=Color Fill, PaintButton=Drawing, CommingSoonMode=Learn.
-- FooterActions retains the original829.29x466.48 animation space with uniform3.086978 scale. Footer button normalized rectangles now match approved sizes/positions; anchoredPosition remains0 so existing Animator curves do not jump to center. All3 existing controllers/clips preserved.
+- FooterActions retains the original829.29x466.48 space with uniform3.086978 scale and normalized button rectangles. Three footer Animator components removed by the approved DOTween change; controller/clip assets retained. MainMenuMotion converts entrance/exit offsets into this smaller coordinate frame.
 - Foreground Images are Simple /Preserve Aspect with uniform ancestors. Only buttons raycast; logo/background decoration do not.
 - Background Android override corrected to4096 max /RGBA32 /uncompressed: the prior override downsampled to2048 and added visible compression. Source PNG unchanged.
 - Verified native Canvas renders2560x1440,1280x720,2340x1080;24 center hits and aspect checks passed, composition frame2560x1440 at each. Native/wide previews inspected. All9 Button serialized snapshots match baseline.
@@ -113,20 +132,42 @@ Location: Canvas Alphabet Selection/MainMenuPanel in SampleScene2.
 
 SettingButton opens SettingOpenPanel; its Close returns to the unchanged menu. FooterActions/PrivacyPolicy opens PrivacyPanel; CloseButton/GotItButton hide it. Three classic-mode buttons hide MainMenuPanel and show the original selection objects now under GuideMode Canvas; their Back actions retain the same menu reference. Mode4 enters the category/alphabet route and returns via the existing selection Back.
 
+### Main-menu DOTween motion (2026-12-19)
+
+- Latest confirmed return flow supersedes the earlier instant-Back fix: initial main-menu entrance retains its fade;every later OnEnable replays the same jelly/slide entrance with all element alpha fixed1 (no opacity tween). Main-menu closing completes before selector activation;selector closing completes before main-menu return opening. Timings remain in MainMenuMotion Inspector.
+- Input gating uses IsReady plus CanvasGroup.blocksRaycasts;interactable stays true during motion. Setting interactable=false applies Button disabled tint/half-alpha,which caused a visual fade even when CanvasGroup alpha was1. Native rendered Button alpha during return verified1 for all8 controls.
+- MainMenuMotion on MainMenuPanel owns serialized references to ReferenceContent CanvasGroup,logo/settings,four cards and three footer buttons. Inspector groups Logo/Card/Settings/Footer Entrance expose delay,duration,stagger,start scale,slide,ease,overshoot,jelly. Changes apply next opening. Defaults:logo0.45s OutBack/cards0.4s from0.85 with0.08s gap starting immediately/settings0.3s/footer0.35s with0.04s gap. Total entrance0.67s. Cards combine OutBack overshoot2.4 and damped squash/stretch jelly0.09 in a single scale writer. Closing0.24s plus reverse card stagger0.02s(total0.30s),slide-24/scale0.96/ease adjustable. Background/scaler/layout/sprite assets unchanged.
+- MainMenuButtonMotion on eight visible original Buttons provides pointer-down/cancel/click feedback0.18s at scale0.94 (both adjustable on MainMenuMotion) and serialized m_OnClick containing the exact original action list. Button.onClick now calls this component's Click method;edit destination actions in the motion component. Original hidden BackButton remains unchanged.
+- Four cards invoke original actions after closing;Settings/Privacy invoke after press without closing the menu. RateUs/MoreGames originally have empty action lists;no external links invented. Opening/closing block input,rapid taps resolve to one destination,disable/reopen cancels tweens and restores poses. All motion uses unscaled time.
+- Idle Motion Inspector group enables/disables motion and sets logo float7px/2s half-cycle,cards float5px/2.2s+1.2% breathing,footer2% breathing/1.8s,phase stagger0.17s. Press pauses scale idle,cancel/overlay action resumes it;closing/disable kills all loops and resets poses.
+- Revised Play:65 assertions cover jelly deformation,stagger,Inspector values changing actual duration,press/idle ownership,reverse closing,all4 routes/Back,overlays,interruption;real-time timescale0 opening also passed. Native2560x1440 entrance/settled captures reviewed. Revision changes only MainMenuMotion scene block;callbacks/layout unchanged. Evidence Temp/MainMenuJelly;backup Temp/restore/MainMenuJelly. Original wiring proof Temp/MainMenuMotion. No new compiler/runtime script errors;no device build.
+
 ## Classic picture selection — approved glossy design
 
-All3 roots remain under Canvas GuideMode Drawing Panel: DrawingModeFruitsPanel (Paint), ImageFillModeMainPanel (Fill), Mode3FruitsPanel (Drawing). Existing132 Buttons, callbacks, ObjectSwitcher pages,120 thumbnail sprite refs and main-menu routes remain unchanged.
+All3 roots remain under Canvas GuideMode Drawing Panel: DrawingModeFruitsPanel (Paint), ImageFillModeMainPanel (Fill), Mode3FruitsPanel (Drawing). Existing132 Buttons, original actions, ObjectSwitcher pages,120 thumbnail sprite refs and main-menu routes retained. Button.onClick now forwards to PictureSelectionButtonMotion.Click;exact original actions live in its m_OnClick (see motion below).
 
 - Each panel retains AlphabetBoardLayout1600x900 and a centered ReferenceContent2560x1440 at uniform.625 scale. Existing Canvas Scaler2560x1440/width matching is unchanged; panel layout uniformly fits content and separately covers viewport background. Foreground controls keep fixed offsets/proportions on different landscape ratios.
 - Reuses Assets/Mode4/sprites/Mainmenu/Background.png.11 new PNGs in Assets/Mode4/sprites/PicSelection Sprites: cyan Board/Tile, blue Header, golden Category blank and4 labeled variants, Back, Arrow, pink Close. Source textures use alpha-bounds Multiple sprite definitions; Tile has100px borders with Image PPU multiplier4 for stable corners.
 - Board center(0,-70), size1810x1080; header(0,590),1200x180; Back/Close(+/-1160,605),180 square; arrows(+/-806,-48),154 square. Left arrow rotates the existing arrow Image180 degrees. Existing objects/callbacks retained.
 -4-4-2 tile grid: first8 sizes340x244, centers X=-550,-182,186,554 and Y153/-122; bottom2 sizes380x244 atX+/-205,Y-397. Existing thumbnails uniformly fit280x204. Opaque WhitePaper underlays behind thumbnails prevent transparent centers.
-- Each existing category group contains its own heading at(0,370),590x140 and4 decorative glossy dots atY-655,90 spacing; active category title/dot follows existing ObjectSwitcher activation. No runtime UI generation or new runtime script.
-- Original fruit art remains new FruitsV2 in Paint/Fill and legacy in Drawing. Existing vegetable/sea/animal art preserved; replacement art is a future task.
+- Each existing category group contains its own heading at(0,370),590x140 and4 decorative glossy dots atY-655,90 spacing; active category title/dot follows existing ObjectSwitcher activation. UI and decorative shine overlays are scene-authored;no runtime UI generation.
+- Existing fruit refs retained. VegetablesV2 slots11-20 are now implemented in all3 selectors;sea/animal art unchanged.
 - Old corner/top decoration Images saved inactive. Existing Back/Close and category/picture actions retained. Main menu saved active, selection roots inactive.
 - Verified9 native renders at2560x1440,1280x720,2340x1080 and504 button hits/bounds across categories. Play open/4 Next pages/Previous wrap/Back/Close passed all3. Original132 Button snapshots and120 thumbnail refs unchanged.
 - Strict scene scope:433 existing selector blocks changed,1158 added; zero deletions/unrelated changes. Saved clean, Play stopped. Existing ReferenceFillImageManager startup/JSON errors remain; no physical-device safe-area or player build test.
-- Backup Temp/restore/PicSelection; evidence/scripts Temp/PicSelection. Temporary helper moved out of Assets. No runtime code changed.
+- Original layout backup Temp/restore/PicSelection; evidence/scripts Temp/PicSelection. Later runtime motion is described below.
+
+### Picture-selection DOTween motion (2026-12-19)
+
+- PictureSelectionMotion on all3 original selector roots references existing header,board,Drawings,arrows,Back/Close and four page groups. No layout/reparenting/art changes. Original132 action lists copied byte-for-value by target/method/mode/state/arguments into PictureSelectionButtonMotion.m_OnClick;Button.onClick points to Click. ObjectSwitcher source/config untouched.
+- Opening:header slides down80px/0.42s,board and Drawings rise110px/0.42s,arrows enter from +/-140px/0.34s. Pictures pop0.25->1 OutBack1.7,0.28s with0.035s stagger after0.18s;10-tile total opening0.775s. Header breathes2.2%/1.7s;arrows punch16% once every3.2s with0.65s phase offset.
+- Category arrows:only cards animate,no arrow press/scale motion. Old cards shrink to0.6/fade over0.10s,invoke original Next/Previous,then new10 cards spawn in0.595s with damped jelly0.075. Header/board/arrows/Drawings poses and tint remain unchanged;existing shell idle tweens pause and resume at the same phase. Category title/dots update through original activation without movement. New-category shine restarts separately. Input gates prevent repeated taps.
+- Closing:header rises,board/Drawings descend,arrows exit to their sides;tiles shrink/fade in reverse order,total0.28s after press. Only then execute original Back/Close/picture action. Existing instant main-menu Back return preserved.
+-120 scene-authored TileShine children use custom PictureTileShine MaskableGraphic:soft diagonal vertex-alpha band clipped to rounded tile bounds,white alpha0.4,no sprite/material replacement and raycastTarget=false. One sweep0.42s per tile,0.12s gap,0.5s start delay,loops sequentially. No Mask components added to pictures.
+- All timing/distances/pulse/punch/shine controls exposed in Picture Selection Motion Inspector. Controllers cache original poses;press cancels ambient writers,disable/reopen kills/reset tweens and hides shines. Uses unscaled time.
+- Verification:161 Play assertions across all3 selectors,all4 categories/Next/Previous wrap,opening directions/stagger,actual shine mesh/bounds,input gates,Inspector timing,Back/Close,interruption and deferred picture action via runtime stub (no drawing progress touched). Three additional sequential-shine checks and real-time timescale0 opening passed. Native2560x1440 shine preview reviewed. No new compilation/runtime script errors;known ReferenceFillImageManager/unset DrawingImage messages remain.
+- Scope399 existing scene blocks changed/759 added/zero deleted;all within3 selectors.120 RectTransform changes are only child lists for new shine;zero original geometry/Image block changes.132 original action lists match baseline;zero missing scripts/shine raycast targets. Scene saved;Play stopped. Evidence Temp/SelectorMotion;backup Temp/restore/SelectorMotion. No actual picture-progress navigation/device/player build tested in this task.
+- Confirmed-flow revision:MainMenuMotion,PictureSelectionMotion,PictureSelectionButtonMotion updated;scene only adds Picture Jelly0.075 and Category Exit Scale0.6 in3 controller blocks,all callbacks/layout identical.171 Play assertions passed for ordered menu-close/selector-open,selector-close/opaque-jelly-return,cards-only categories across all4 page types,phase-preserving shell idle,input gates,Back/Close and deferred picture action via runtime stub. Real-time timescale0 return passed;native no-fade return screenshot reviewed. Evidence Temp/MenuSelectorFlow;backup Temp/restore/MenuSelectorFlow. No actual drawing/progress or device/player build invoked.
 
 ## Artwork and scripts
 
@@ -152,7 +193,7 @@ The menu migration changed the scene only; no sprite importer, animation clip, r
 | --- | --- |
 | Main-menu arrangement or new design | Canonical MainMenuPanel, target Canvas/Scaler and supplied new reference; preserve or intentionally migrate footer animation coordinates. |
 | Popup hidden behind menu / click-through | Nested modal Canvas overrideSorting/order, raycaster and global top-hit results. |
-| Footer buttons move to center | FooterActions frame/anchors and Animator anchoredPosition.y bindings. |
+| Footer buttons move to center | FooterActions frame/anchors and MainMenuMotion local offset conversion; do not restore legacy Animators. |
 | Stretching icons | Image Preserve Aspect, native sprite rect, ancestor scale and competing fitters. |
 | Corner decoration floats on wide display | Viewport edge anchors and background/decor cover strategy. |
 | Loading duration | Canvas Splash / Splash Loading Controller / Loading Seconds. |
