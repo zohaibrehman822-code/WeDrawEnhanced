@@ -80,4 +80,4 @@
 ## Main Menu Canvas
 - SampleScene2.unity: Canvas Alphabet Selection/MainMenuPanel, original nine buttons with responsive center anchors.
 - FooterActions preserves existing social-button animation coordinate space. SettingOpenPanel/PrivacyPanel stay under Canvas with nested sorting overrides101/102.
-- See STATE/TASK and Temp/MainMenuCanvasMigration evidence; no runtime scripts added.
+- Assets/Scripts/UI/MainMenuAnimationController.cs: centralized DOTween Pro menu entrances/jelly/gloss/reverse exits; MainMenuButtonMotion.cs forwards original Button actions. See .ai/UI_SETUP.md for Inspector setup.

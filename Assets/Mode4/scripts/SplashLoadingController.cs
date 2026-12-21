@@ -20,6 +20,9 @@ namespace WeDraw.Mode4
         [SerializeField] Image progressFill;
         [SerializeField] TMP_Text percentageText;
 
+        [Header("Optional loading presentation")]
+        [SerializeField] LoadingScreenMotion motion;
+
         public float Progress { get; private set; }
         public float LoadingSeconds => loadingSeconds;
 
@@ -46,14 +49,46 @@ namespace WeDraw.Mode4
             }
 
             UpdateProgress(1f);
-            // Give the existing Canvas a frame to display the completed bar before activating the next scene.
-            yield return null;
+            bool revealWithOverlay = motion != null && motion.CanPresent;
+            GameObject overlayRoot = null;
+            if (revealWithOverlay)
+            {
+                // Keep the opaque splash above the next scene during its activation frame.
+                var canvas = GetComponentInParent<Canvas>();
+                if (canvas != null)
+                {
+                    canvas = canvas.rootCanvas;
+                    canvas.overrideSorting = true;
+                    canvas.sortingOrder = short.MaxValue;
+                    overlayRoot = canvas.transform.root.gameObject;
+                }
+                else overlayRoot = transform.root.gameObject;
+
+                DontDestroyOnLoad(overlayRoot);
+                yield return motion.PlayCompletion(false);
+            }
+            else yield return null;
+
             loading.allowSceneActivation = true;
+            if (!revealWithOverlay) yield break;
+
+            while (!loading.isDone) yield return null;
+            // Let the destination run Start and its first layout/render before revealing it.
+            yield return null;
+            Canvas.ForceUpdateCanvases();
+            yield return null;
+            if (motion != null && motion.CanPresent) yield return motion.PlayExitFade();
+            if (overlayRoot != null) Destroy(overlayRoot);
         }
 
         void UpdateProgress(float value)
         {
             Progress = Mathf.Clamp01(value);
+            if (motion != null && motion.CanPresent)
+            {
+                motion.SetProgress(Progress);
+                return;
+            }
             if (progressFill != null) progressFill.fillAmount = Progress;
             if (percentageText != null) percentageText.text = Mathf.FloorToInt(Progress * 100f) + "%";
         }

@@ -161,3 +161,11 @@ Memory initialization is documentation-only unless the user explicitly asks for 
 
 `AGENTS.md` is the canonical shared instruction file.
 Tool-specific adapter files, when present, must point back to this file rather than duplicate project knowledge.
+<!-- UNITY CODE ASSIST INSTRUCTIONS START -->
+- Project name: WeDrawEnhanced
+- Unity version: Unity 6000.5.2f1
+- Active game object:
+  - Name: Canvas Splash
+  - Tag: Untagged
+  - Layer: UI
+<!-- UNITY CODE ASSIST INSTRUCTIONS END -->

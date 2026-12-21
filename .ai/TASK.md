@@ -1,29 +1,27 @@
 # Active Task
-Status: COMPLETE — APPROVED LOADING SCREEN IMPLEMENTED
+Status: COMPLETE — SMOOTH LOADING-TO-SCENE HANDOFF
 
 ## Result
-- Existing Assets/Scenes/Splash.unity / Canvas Splash/LoadingScreen themed in place.
-- Assets/Mode4/sprites/Loading contains7 PNGs/10 named Sprites plus README with animation targets,prompt set and generated sources.
-- Separate real-alpha logo,clouds,rainbow,splashes,loading label,frame/fill;editable TMP percentage. No decorative animation enabled yet.
-- Existing controller's null progressFill/percentageText refs repaired. Current8-second timing,async loading code and build order retained.
-- Existing2560x1440 Expand Canvas/fixed reference composition retained. Background aspect-covers;rainbow has mirrored edge extensions for wider ratios;corner paint edge-anchored. Artwork preserves aspect and uniform scales.
+- Fixed SplashLoadingController.cs fading the splash before destination activation,which could expose an empty/black frame.
+- Original8s minimum,async preparation,actual progress and target build index1 preserved.
+- When ready,the existing splash Canvas root temporarily persists above the destination at high runtime sorting order.
+- LoadingScreenMotion.PlayCompletion(false) settles100% and pulses without fading. Loader activates the prepared Single-load scene,waits for activation/first layout frames,then PlayExitFade/.25s reveals it. Retained splash root is destroyed afterward.
+- Missing/disabled motion keeps original direct-progress/frame fallback. Default PlayCompletion() remains compatible for direct callers.
 
-## Relevant files
-- Assets/Scenes/Splash.unity
-- Assets/Mode4/sprites/Loading/* and README.md
-- Assets/Mode4/scripts/SplashLoadingController.cs — UNCHANGED runtime source
-- .ai/UI_SETUP.md — current dimensions and wiring
+## Files / scope
+- Assets/Mode4/scripts/SplashLoadingController.cs
+- Assets/Scripts/UI/LoadingScreenMotion.cs
+- Documentation only elsewhere. Production Splash scene,art,layout,CanvasScaler and destination menu untouched by this task.
+- Previous uncommitted menu/animation/AGENTS/TimeManager changes preserved.
 
 ## Verification
-- Native isolated canvas renders using actual scaler at2560x1440,1280x720,2340x1080,2048x1536.
--52 art/aspect/bounds checks;16 actual existing UpdateProgress/TMP checks at0/37/60/100%;covered viewport corners and full percentage glyphs passed.
-- Sprite Editor data provider imported10 Sprite sub-assets;all IDs stable after final import;PNG pixels preserved and CPU readable copies disabled.
-- Scope39 existing blocks changed/8 added(two rainbow side Images),zero original blocks deleted. Loader fields identical apart from reconnected refs. Runtime source/build settings unchanged.
-- No live async Play transition/device build during this task. Native reference/wide/tablet previews reviewed.
-- Scene saved clean,Play stopped. Only existing empty-JSON Console messages remain;no new compilation errors.
+- Native compilation passed;no Console errors.
+- Actual asynchronous transition tested with temporary UI-only source/receiver scenes,not production drawing/menu initialization. Source QA minimum2s;production remains8s.
+-598 observed frames at timeScale0:100% while opaque,destination initially covered,persistent splash above destination,crossfade only after receiver activation,final splash cleanup passed. No early fade/wrong sorting.
+- Original build order Splash0/SampleScene2 index1 and runInBackground restored. Temporary QA scenes removed. Play stopped,production Splash active clean.
+- Production Splash file hash unchanged;no live production scene/device/player build test.
 
-## Evidence / next
-- Temp/LoadingV2: sprites.json,verification.json,scope.json,native PNGs and temporary authoring scripts.
-- Temp/restore/LoadingV2/Splash.unity: actual pre-task scene.
-- Existing SampleScene2/menu-selector/drawing uncommitted changes preserved.
-- Ready for review;later light animation can target the separate saved layers. Settings remains LAST.
+## Evidence / resume
+- Temp/LoadingHandoff/handoff.json and temporary authoring/test scripts.
+- Temp/restore/LoadingHandoff:pre-task controller/motion/Splash/build/time settings.
+- Complete;await feedback. Settings remains LAST.
