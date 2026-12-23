@@ -31,6 +31,18 @@ public class ImageFillManager : MonoBehaviour
     WeDraw.Coloring.ColoringModeBridge ColoringBridge => coloringBridge != null ? coloringBridge :
         (coloringBridge = GetComponent<WeDraw.Coloring.ColoringModeBridge>());
     bool UsesColoringEngine => ColoringBridge != null && ColoringBridge.OwnsDrawing;
+    [Header("Tap fill ripple")]
+    [SerializeField, Min(.05f)] float rippleDuration = .55f;
+    WeDraw.Coloring.FillRipplePresentation ripplePresentation;
+    Vector2 rippleOrigin = new Vector2(.5f, .5f);
+    bool presentationBlocked, awaitPointerRelease;
+
+    public void SetPresentationBlocked(bool blocked)
+    {
+        if (!blocked && presentationBlocked)
+            awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+        presentationBlocked = blocked;
+    }
 
     // =========================================================================
     // ENUMS & CONSTANTS
@@ -129,6 +141,9 @@ public class ImageFillManager : MonoBehaviour
         if (!UsesColoringEngine) HighlightActiveBrush((int)currentMarkerType);
     }
 
+    void OnDisable() { ripplePresentation?.Dispose(); ripplePresentation = null; }
+    void OnDestroy() { ripplePresentation?.Dispose(); ripplePresentation = null; }
+
 
     // =========================================================================
     // PUBLIC RESET
@@ -152,6 +167,7 @@ public class ImageFillManager : MonoBehaviour
 
     private void InitializeDrawing()
     {
+        ripplePresentation?.Dispose(); ripplePresentation = null;
         if (ColoringBridge != null && ColoringBridge.TryOpen(PlayerPrefs.GetInt("FillImage", -1))) return;
         int selectedImageIndex = PlayerPrefs.GetInt("FillImage", -1);
         if (selectedImageIndex < 1)
@@ -218,6 +234,7 @@ public class ImageFillManager : MonoBehaviour
         // ─────────────────────────────────────────────────────────────────────
 
         LoadDrawingState(selectedImageIndex);
+        ripplePresentation = new WeDraw.Coloring.FillRipplePresentation(drawingArea, drawingTexture);
 
         Debug.Log($"[ImageFillManager] Initialized: {objectName} ({src.width}x{src.height}) | " +
                   $"Regions: {regionColliders.Length}");
@@ -279,6 +296,13 @@ public class ImageFillManager : MonoBehaviour
 
     void Update()
     {
+        ripplePresentation?.Tick(presentationBlocked ? 0f : Time.unscaledDeltaTime);
+        if (presentationBlocked) return;
+        if (awaitPointerRelease)
+        {
+            awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+            return;
+        }
         if (UsesColoringEngine) return;
         if (drawingArea == null) return;
 
@@ -307,6 +331,8 @@ public class ImageFillManager : MonoBehaviour
             {
                 if (regionColliders[r] != null && regionColliders[r].OverlapPoint(world))
                 {
+                    rippleOrigin = new Vector2((localPos.x - drawingRect.rect.xMin) / drawingRect.rect.width,
+                        (localPos.y - drawingRect.rect.yMin) / drawingRect.rect.height);
                     FillRegion(r);  // pass index, not collider reference
                     break;
                 }
@@ -326,6 +352,7 @@ public class ImageFillManager : MonoBehaviour
     /// </summary>
     private void FillRegion(int regionIndex)
     {
+        if (presentationBlocked || awaitPointerRelease) return;
         if (drawingTexture == null || drawingPixels == null) return;
         if (regionPixelIndices == null || regionIndex >= regionPixelIndices.Length) return;
 
@@ -334,6 +361,9 @@ public class ImageFillManager : MonoBehaviour
         bool erasing = (currentMarkerType == MarkerType.Eraser);
 
         if (pixels.Length == 0) return;
+        ripplePresentation?.Snapshot(drawingPixels);
+        float aspect = drawingRect.rect.width / drawingRect.rect.height;
+        float rippleMaximum = 0f;
 
         // Snapshot filledColliders state BEFORE this fill (for undo)
         HashSet<PolygonCollider2D> snapshotBefore =
@@ -346,6 +376,9 @@ public class ImageFillManager : MonoBehaviour
         for (int i = 0; i < pixels.Length; i++)
         {
             int idx = pixels[i];
+            Vector2 delta = new Vector2(((idx % texW + .5f) / texW - rippleOrigin.x) * aspect,
+                (idx / texW + .5f) / drawingTexture.height - rippleOrigin.y);
+            rippleMaximum = Mathf.Max(rippleMaximum, delta.magnitude);
             Color oldColor = drawingPixels[idx];
             Color newColor = oldColor;
 
@@ -400,6 +433,8 @@ public class ImageFillManager : MonoBehaviour
 
         drawingTexture.SetPixels(drawingPixels);
         drawingTexture.Apply();
+
+        if (changes.Count > 0) ripplePresentation?.Play(rippleOrigin, aspect, rippleMaximum, rippleDuration);
 
         UpdateFillState(col, erasing);
 
@@ -519,6 +554,7 @@ public class ImageFillManager : MonoBehaviour
 
     public void ClearCanvas()
     {
+        ripplePresentation?.Finish();
         if (UsesColoringEngine) { ColoringBridge.Undo(); return; }
         if (undoStack.Count == 0)
         {

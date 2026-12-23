@@ -24,6 +24,15 @@ namespace WeDraw.Coloring
         ColoringBrush selectedBrush;
         bool erasing, wasBlocked;
         ColoringPictureInput activeInput;
+        bool presentationBlocked, awaitPointerRelease;
+
+        public void SetPresentationBlocked(bool blocked)
+        {
+            if (blocked) Suspend();
+            else if (presentationBlocked)
+                awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+            presentationBlocked = blocked;
+        }
 
         public bool OwnsDrawing { get; private set; }
         public ColoringPictureInput ActiveInput => activeInput;
@@ -32,7 +41,7 @@ namespace WeDraw.Coloring
         {
             get
             {
-                if (!isActiveAndEnabled || surface == null) return false;
+                if (!isActiveAndEnabled || surface == null || presentationBlocked || awaitPointerRelease) return false;
                 if (blockers != null) foreach (var item in blockers)
                     if (item != null && item.activeInHierarchy) return false;
                 return true;
@@ -86,6 +95,7 @@ namespace WeDraw.Coloring
 
         void Update()
         {
+            if (awaitPointerRelease && !Input.GetMouseButton(0) && Input.touchCount == 0) awaitPointerRelease = false;
             if (surface == null) return;
             bool blocked = !InteractionAllowed;
             if (blocked && !wasBlocked) { activeInput.CancelInput(); surface.EndStroke(); }

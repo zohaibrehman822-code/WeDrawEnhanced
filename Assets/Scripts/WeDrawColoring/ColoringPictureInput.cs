@@ -47,6 +47,8 @@ namespace WeDraw.Coloring
 
         void LateUpdate()
         {
+            if (owner != null && owner.ActiveInput == this && owner.Surface.Material != null)
+                FillRipplePresentation.SyncMask(ink, owner.Surface.Material);
             if (paintBounds == null || owner == null || owner.ActiveInput != this) return;
             Align(); SetDisplaySize(owner.Surface);
         }

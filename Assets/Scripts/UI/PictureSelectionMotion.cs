@@ -30,6 +30,13 @@ public sealed class PictureSelectionMotion : MonoBehaviour
     [SerializeField] private CanvasGroup interactionGroup;
     [SerializeField] private Piece header, board, drawings, leftArrow, rightArrow, backButton, closeButton;
     [SerializeField] private Page[] pages;
+    [SerializeField] private bool animationsEnabled = true;
+    [SerializeField] private Ease entranceEase = Ease.OutCubic;
+    [SerializeField] private Ease landingEase = Ease.OutBack;
+    [SerializeField] private Ease exitEase = Ease.InCubic;
+    [SerializeField, Range(0f, 2f)] private float shellOvershoot = 0.6f;
+    [SerializeField, Min(0f)] private float pictureRise = 18f;
+    [SerializeField, Range(1f, 1.1f)] private float selectionScale = 1.025f;
     [Header("Opening (seconds / design pixels)")]
     [SerializeField, Min(0.05f)] private float headerDuration = 0.42f;
     [SerializeField] private float headerDistance = 80f;
@@ -69,8 +76,12 @@ public sealed class PictureSelectionMotion : MonoBehaviour
     private Sequence shineSequence;
     private Sequence transition;
     private bool initialized;
+    private RectTransform viewport;
+    private readonly Vector3[] corners = new Vector3[4];
+    private readonly Vector3[] viewportCorners = new Vector3[4];
     public bool IsReady { get; private set; }
     public float PressScale => pressScale;
+    public bool CanAnimateFeedback => animationsEnabled;
 
     private void Awake() => Initialize();
     private void Initialize()
@@ -79,6 +90,7 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         pieces = new[] { header, board, drawings, leftArrow, rightArrow, backButton, closeButton };
         foreach (var piece in pieces) piece.Cache();
         buttons = GetComponentsInChildren<PictureSelectionButtonMotion>(true);
+        viewport = (RectTransform)GetComponentInParent<Canvas>().rootCanvas.transform;
         foreach (var button in buttons) button.CachePose();
         initialized = true;
     }
@@ -89,22 +101,45 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         return null;
     }
 
-    private void OnEnable()
+    private void OnEnable() => PlayOpening();
+
+    public void PlayOpening()
     {
         Initialize();
         StopMotion();
         RestorePose();
         SetReady(false);
+        if (!animationsEnabled) { FinishTransition(); return; }
+        Canvas.ForceUpdateCanvases();
         transition = DOTween.Sequence().SetUpdate(true).SetId(this);
-        Enter(header, Vector2.up * headerDistance, headerDuration, 0f, 0.96f);
-        Enter(board, Vector2.down * boardDistance, boardDuration, 0f, 0.98f);
-        MoveDrawings(Vector2.down * boardDistance, boardDuration, false);
-        Enter(leftArrow, Vector2.left * arrowDistance, arrowDuration, 0.06f, 0.88f);
-        Enter(rightArrow, Vector2.right * arrowDistance, arrowDuration, 0.06f, 0.88f);
-        Enter(backButton, Vector2.zero, 0.25f, 0.12f, 0.85f);
-        Enter(closeButton, Vector2.zero, 0.25f, 0.12f, 0.85f);
+        Enter(header, OutsideOffset(header, Vector2.up, headerDistance), headerDuration, 0f, 0.96f);
+        Enter(board, Vector2.down * boardDistance, boardDuration, 0.04f, 0.97f);
+        MoveDrawings(Vector2.down * boardDistance, boardDuration, false, 0.04f);
+        drawings.group.alpha = 0f;
+        transition.Insert(0.12f, drawings.group.DOFade(1f, 0.22f).SetEase(entranceEase));
+        Enter(leftArrow, Vector2.left * arrowDistance, arrowDuration, 0.12f, 0.94f);
+        Enter(rightArrow, Vector2.right * arrowDistance, arrowDuration, 0.16f, 0.94f);
+        Enter(backButton, OutsideOffset(backButton, Vector2.left, arrowDistance), 0.3f, 0.08f, 0.94f);
+        Enter(closeButton, OutsideOffset(closeButton, Vector2.right, arrowDistance), 0.3f, 0.14f, 0.9f);
         SpawnTiles(ActivePage(), pictureDelay);
         transition.OnComplete(FinishTransition);
+    }
+
+    // Return design-space offsets from the actual viewport, including wide/tablet layouts.
+    private Vector2 OutsideOffset(Piece piece, Vector2 direction, float padding)
+    {
+        piece.rect.GetWorldCorners(corners); viewport.GetWorldCorners(viewportCorners);
+        float minX = float.PositiveInfinity, maxX = float.NegativeInfinity, minY = float.PositiveInfinity;
+        float left = float.PositiveInfinity, right = float.NegativeInfinity, top = float.NegativeInfinity;
+        for (int i = 0; i < 4; i++)
+        {
+            Vector3 p = referenceContent.InverseTransformPoint(corners[i]);
+            Vector3 v = referenceContent.InverseTransformPoint(viewportCorners[i]);
+            minX = Mathf.Min(minX, p.x); maxX = Mathf.Max(maxX, p.x); minY = Mathf.Min(minY, p.y);
+            left = Mathf.Min(left, v.x); right = Mathf.Max(right, v.x); top = Mathf.Max(top, v.y);
+        }
+        float distance = direction.x < 0f ? maxX - left : direction.x > 0f ? right - minX : top - minY;
+        return direction * (Mathf.Max(0f, distance) + padding);
     }
 
     private Vector2 LocalOffset(Piece piece, Vector2 offset)
@@ -117,19 +152,19 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         piece.rect.anchoredPosition = piece.position + LocalOffset(piece, offset);
         piece.rect.localScale = piece.scale * startScale;
         piece.group.alpha = 0f;
-        transition.Insert(delay, piece.rect.DOAnchorPos(piece.position, duration).SetEase(Ease.OutCubic));
-        transition.Insert(delay, piece.rect.DOScale(piece.scale, duration).SetEase(Ease.OutBack, 1.2f));
+        transition.Insert(delay, piece.rect.DOAnchorPos(piece.position, duration).SetEase(entranceEase));
+        transition.Insert(delay, piece.rect.DOScale(piece.scale, duration).SetEase(piece == board ? Ease.OutCubic : landingEase, shellOvershoot));
         transition.Insert(delay, piece.group.DOFade(1f, duration * 0.55f).SetEase(Ease.OutQuad));
     }
 
-    private void MoveDrawings(Vector2 offset, float duration, bool closing)
+    private void MoveDrawings(Vector2 offset, float duration, bool closing, float delay = 0f)
     {
         Vector2 target = drawings.position + LocalOffset(drawings, offset);
-        if (closing) transition.Insert(0f, drawings.rect.DOAnchorPos(target, duration).SetEase(Ease.InCubic));
+        if (closing) transition.Insert(delay, drawings.rect.DOAnchorPos(target, duration).SetEase(exitEase));
         else
         {
             drawings.rect.anchoredPosition = target;
-            transition.Insert(0f, drawings.rect.DOAnchorPos(drawings.position, duration).SetEase(Ease.OutCubic));
+            transition.Insert(delay, drawings.rect.DOAnchorPos(drawings.position, duration).SetEase(entranceEase));
         }
     }
 
@@ -142,6 +177,8 @@ public sealed class PictureSelectionMotion : MonoBehaviour
             tile.RestorePose();
             tile.Rect.localScale = Vector3.Scale(tile.RestScale, new Vector3(pictureStartScale, pictureStartScale, 1f));
             tile.Group.alpha = 0f;
+            var rise = Vector2.up * pictureRise * referenceContent.lossyScale.y / tile.Rect.parent.lossyScale.y;
+            tile.Rect.anchoredPosition = tile.RestPosition - rise;
             float start = delay + i * pictureStagger;
             transition.Insert(start, DOTween.To(() => 0f, progress =>
             {
@@ -151,6 +188,7 @@ public sealed class PictureSelectionMotion : MonoBehaviour
                 tile.Rect.localScale = Vector3.Scale(tile.RestScale, new Vector3(size + wobble, size - wobble, 1f));
             }, 1f, pictureDuration).SetEase(Ease.Linear));
             transition.Insert(start, tile.Group.DOFade(1f, pictureDuration * 0.45f).SetEase(Ease.OutQuad));
+            transition.Insert(start, tile.Rect.DOAnchorPos(tile.RestPosition, pictureDuration).SetEase(entranceEase));
         }
     }
 
@@ -190,6 +228,7 @@ public sealed class PictureSelectionMotion : MonoBehaviour
     private void StartAmbient()
     {
         StopAmbient();
+        if (!animationsEnabled) return;
         ambient.Add(header.rect.DOScale(header.scale * (1f + headerPulse), headerHalfCycle)
             .SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo).SetUpdate(true).SetId(this));
         Attention(leftArrow, 0f);
@@ -249,6 +288,12 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         if (!IsReady || !isActiveAndEnabled) return;
         SetReady(false);
         button.StopFeedback();
+        if (!animationsEnabled)
+        {
+            try { action?.Invoke(); }
+            finally { if (this != null && isActiveAndEnabled) { RestorePose(); FinishTransition(); } }
+            return;
+        }
         if (changeCategory)
         {
             // Freeze the shell's current idle pose/phase; only the cards animate.
@@ -259,7 +304,7 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         StopAmbient(false);
         transition = DOTween.Sequence().SetUpdate(true).SetId(this)
             .Append(button.Rect.DOScale(button.RestScale * pressScale, pressDuration / 3f).SetEase(Ease.OutQuad))
-            .Append(button.Rect.DOScale(button.RestScale, pressDuration * 2f / 3f).SetEase(Ease.OutBack, 0.7f))
+            .Append(button.Rect.DOScale(button.RestScale * selectionScale, pressDuration * 2f / 3f).SetEase(entranceEase))
             .OnComplete(() =>
             {
                 transition = null;
@@ -297,21 +342,22 @@ public sealed class PictureSelectionMotion : MonoBehaviour
     private void Close(UnityAction action)
     {
         transition = DOTween.Sequence().SetUpdate(true).SetId(this);
-        Exit(header, Vector2.up * headerDistance);
-        Exit(board, Vector2.down * boardDistance);
-        MoveDrawings(Vector2.down * boardDistance, closingDuration, true);
-        transition.Join(drawings.group.DOFade(0f, closingDuration));
-        Exit(leftArrow, Vector2.left * arrowDistance);
-        Exit(rightArrow, Vector2.right * arrowDistance);
-        Exit(backButton, Vector2.zero);
-        Exit(closeButton, Vector2.zero);
+        Exit(header, OutsideOffset(header, Vector2.up, headerDistance), 0.08f);
+        Exit(board, Vector2.down * boardDistance, 0.04f);
+        MoveDrawings(Vector2.down * boardDistance, closingDuration, true, 0.04f);
+        transition.Insert(0.04f, drawings.group.DOFade(0f, closingDuration));
+        Exit(leftArrow, Vector2.left * arrowDistance, 0.04f);
+        Exit(rightArrow, Vector2.right * arrowDistance, 0.07f);
+        Exit(backButton, OutsideOffset(backButton, Vector2.left, arrowDistance), 0.08f);
+        Exit(closeButton, OutsideOffset(closeButton, Vector2.right, arrowDistance), 0.05f);
         var page = ActivePage();
         if (page != null) for (int i = 0; i < page.tiles.Length; i++)
         {
             var tile = page.tiles[i];
             float delay = (page.tiles.Length - 1 - i) * closingPictureStagger;
-            transition.Insert(delay, tile.Rect.DOScale(tile.RestScale * 0.7f, closingDuration * 0.65f).SetEase(Ease.InCubic));
-            transition.Insert(delay, tile.Group.DOFade(0f, closingDuration * 0.65f));
+            transition.Insert(delay, tile.Rect.DOScale(tile.RestScale * 0.94f, closingDuration * 0.8f).SetEase(exitEase));
+            transition.Insert(delay, tile.Rect.DOAnchorPos(tile.RestPosition - Vector2.up * pictureRise * referenceContent.lossyScale.y / tile.Rect.parent.lossyScale.y, closingDuration * 0.8f).SetEase(exitEase));
+            transition.Insert(delay, tile.Group.DOFade(0f, closingDuration * 0.8f));
         }
         transition.OnComplete(() =>
         {
@@ -325,11 +371,11 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         });
     }
 
-    private void Exit(Piece piece, Vector2 offset)
+    private void Exit(Piece piece, Vector2 offset, float delay)
     {
-        transition.Insert(0f, piece.rect.DOAnchorPos(piece.position + LocalOffset(piece, offset), closingDuration).SetEase(Ease.InCubic));
-        transition.Insert(0f, piece.rect.DOScale(piece.scale * 0.95f, closingDuration).SetEase(Ease.InCubic));
-        transition.Insert(0f, piece.group.DOFade(0f, closingDuration));
+        transition.Insert(delay, piece.rect.DOAnchorPos(piece.position + LocalOffset(piece, offset), closingDuration).SetEase(exitEase));
+        transition.Insert(delay, piece.rect.DOScale(piece.scale * 0.97f, closingDuration).SetEase(exitEase));
+        transition.Insert(delay, piece.group.DOFade(0f, closingDuration));
     }
 
     private void StopMotion()
@@ -353,5 +399,12 @@ public sealed class PictureSelectionMotion : MonoBehaviour
         SetReady(false);
         StopMotion();
         RestorePose();
+    }
+    private void OnDestroy()
+    {
+        // OnDisable restores poses; destruction only releases owned handles (children may be gone).
+        transition?.Kill(); shineSequence?.Kill();
+        foreach (var tween in ambient) tween.Kill();
+        ambient.Clear();
     }
 }

@@ -23,6 +23,7 @@ namespace WeDraw.Mode4
         [SerializeField] GameObject tracingPanel;
         [SerializeField] GameObject selectionPanel;
         [SerializeField] AlphabetCompletionReward completionReward;
+        [SerializeField] TracingScreenAnimationController screenMotion;
 
         [Header("Tracing rules, in 600-unidsdt boaffrd coordinadtes")]
         [SerializeField, Min(1f)] float pathTolerance = 60f;
@@ -50,15 +51,19 @@ namespace WeDraw.Mode4
         int? activePointer;
         bool needsResume;
         bool complete;
+        bool presentationBlocked;
 
         public int CurrentStroke => strokeIndex;
         public float StrokeProgress => progress;
         public bool IsComplete => complete;
+        public bool IsDemonstrating => demonstrating;
+        public bool CanShowIdleHint => !presentationBlocked && !demonstrating && !complete &&
+            !activePointer.HasValue && progress < 0.001f;
         public void SetDemoSpeed(float speed) => demoSpeed = Mathf.Max(1f, speed);
 
         void OnEnable()
         {
-            if (Application.isPlaying) PlayOpeningDemo();
+            if (Application.isPlaying) BeginPresentation();
             else ResetTracing();
         }
 
@@ -81,7 +86,7 @@ namespace WeDraw.Mode4
 
         void Update()
         {
-            if (traceGraphic == null || complete || demonstrating) return;
+            if (presentationBlocked || traceGraphic == null || complete || demonstrating) return;
 
             float next = Mathf.SmoothDamp(displayedProgress, progress, ref inkVelocity,
                 inkSmoothTime, Mathf.Infinity, Time.unscaledDeltaTime);
@@ -115,6 +120,34 @@ namespace WeDraw.Mode4
             if (handOpacity != null) handOpacity.alpha = 1f;
             RefreshInstruction();
             UpdateGuide(true);
+            if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.TracingReset();
+        }
+
+        public void RequestReset()
+        {
+            if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.ResetInk(ResetTracing);
+            else ResetTracing();
+        }
+
+        public void SetPresentationBlocked(bool blocked)
+        {
+            presentationBlocked = blocked;
+            if (!blocked) return;
+            StopOpeningDemo();
+            activePointer = null;
+            pendingPositions.Clear();
+            awaitingLift = false;
+            needsResume = false;
+        }
+
+        void BeginPresentation()
+        {
+            if (screenMotion != null && screenMotion.isActiveAndEnabled)
+            {
+                ResetTracing();
+                screenMotion.PlayOpening(PlayOpeningDemo);
+            }
+            else PlayOpeningDemo();
         }
 
         public void Open()
@@ -122,7 +155,7 @@ namespace WeDraw.Mode4
             if (selectionPanel != null) selectionPanel.SetActive(false);
             bool alreadyOpen = tracingPanel.activeSelf;
             tracingPanel.SetActive(true);
-            if (alreadyOpen) PlayOpeningDemo();
+            if (alreadyOpen) BeginPresentation();
         }
 
         void PlayOpeningDemo()
@@ -184,6 +217,12 @@ namespace WeDraw.Mode4
 
         public void Close()
         {
+            if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.Close(CloseImmediately);
+            else CloseImmediately();
+        }
+
+        void CloseImmediately()
+        {
             tracingPanel.SetActive(false);
             if (selectionPanel != null) selectionPanel.SetActive(true);
         }
@@ -195,7 +234,8 @@ namespace WeDraw.Mode4
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (demonstrating || complete || progress >= 1f || activePointer.HasValue ||
+            if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.NotifyInteraction();
+            if (presentationBlocked || demonstrating || complete || progress >= 1f || activePointer.HasValue ||
                 eventData.button != PointerEventData.InputButton.Left) return;
             if (!TryGetPosition(eventData, out Vector2 position)) return;
             if (Vector2.Distance(position, CurrentPoint(progress)) > Scaled(resumeRadius)) return;
@@ -207,7 +247,8 @@ namespace WeDraw.Mode4
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (demonstrating || complete || awaitingLift || activePointer != eventData.pointerId) return;
+            if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.NotifyInteraction();
+            if (presentationBlocked || demonstrating || complete || awaitingLift || activePointer != eventData.pointerId) return;
             if (!TryGetPosition(eventData, out Vector2 position)) return;
             if (progress >= 1f)
             {
@@ -243,6 +284,7 @@ namespace WeDraw.Mode4
 
         public void OnPointerUp(PointerEventData eventData)
         {
+            if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.NotifyInteraction();
             if (activePointer == eventData.pointerId) ReleasePointer();
         }
 
@@ -289,7 +331,11 @@ namespace WeDraw.Mode4
 
             RefreshInstruction();
             UpdateGuide(true);
-            if (complete && completionReward != null) completionReward.ShowReward();
+            if (complete && completionReward != null)
+            {
+                if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.PlayCompletion(completionReward.ShowReward);
+                else completionReward.ShowReward();
+            }
         }
 
         bool TryGetPosition(PointerEventData eventData, out Vector2 position)
@@ -351,8 +397,11 @@ namespace WeDraw.Mode4
             if (startHalo != null)
             {
                 startHalo.anchoredPosition = startMarker.anchoredPosition;
-                float pulse = 1f + Mathf.Sin(Time.unscaledTime * Mathf.PI * 1.8f) * 0.1f;
-                startHalo.localScale = Vector3.one * pulse;
+                if (screenMotion == null || !screenMotion.isActiveAndEnabled)
+                {
+                    float pulse = 1f + Mathf.Sin(Time.unscaledTime * Mathf.PI * 1.8f) * 0.1f;
+                    startHalo.localScale = Vector3.one * pulse;
+                }
             }
             if (directionArrow != null)
             {

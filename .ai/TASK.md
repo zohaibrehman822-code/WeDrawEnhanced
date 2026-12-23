@@ -1,27 +1,26 @@
 # Active Task
-Status: COMPLETE — SMOOTH LOADING-TO-SCENE HANDOFF
+Status: COMPLETE — PREMIUM PICTURE SELECTORS
 
 ## Result
-- Fixed SplashLoadingController.cs fading the splash before destination activation,which could expose an empty/black frame.
-- Original8s minimum,async preparation,actual progress and target build index1 preserved.
-- When ready,the existing splash Canvas root temporarily persists above the destination at high runtime sorting order.
-- LoadingScreenMotion.PlayCompletion(false) settles100% and pulses without fading. Loader activates the prepared Single-load scene,waits for activation/first layout frames,then PlayExitFade/.25s reveals it. Retained splash root is destroyed afterward.
-- Missing/disabled motion keeps original direct-progress/frame fallback. Default PlayCompletion() remains compatible for direct callers.
+- Refined existing PictureSelectionMotion on Paint DrawingModeFruitsPanel,Fill ImageFillModeMainPanel,Drawing Mode3FruitsPanel. Allunder Canvas GuideMode Drawing Panel.
+- Opening.855s:header viewport-top;Back/Close viewport-left/right;board25px rise/.97->1/.4 OutCubic;Drawings rise/fade;10 cards.9->1/rise18/.32/.035 stagger/OutBack.65 plus.018 jelly.
+- Press.96->1.025/.18 thenreverse closing.36,total.54 beforeoriginal navigation. Tiles reverse-stagger scale.94/fade/down;header up,board down,controls outward.
+- Category card exit softened.94;all original categories/wrap,phase-preserving shell ambient andsequential shines retained. No new idle loops.
+- Inspector exposes global enable,easing,shell overshoot,card rise,selection scale plusoriginaltimings. Pointer pressed-state avoids phantom hover-exit feedback;owned handles killed/restored ondisable/reopen/destruction.
 
-## Files / scope
-- Assets/Mode4/scripts/SplashLoadingController.cs
-- Assets/Scripts/UI/LoadingScreenMotion.cs
-- Documentation only elsewhere. Production Splash scene,art,layout,CanvasScaler and destination menu untouched by this task.
-- Previous uncommitted menu/animation/AGENTS/TimeManager changes preserved.
+## Relevant files
+- Assets/Scripts/UI/PictureSelectionMotion.cs
+- Assets/Scripts/UI/PictureSelectionButtonMotion.cs
+- Assets/Scenes/SampleScene2.unity (only3 controller settings blocks)
 
-## Verification
-- Native compilation passed;no Console errors.
-- Actual asynchronous transition tested with temporary UI-only source/receiver scenes,not production drawing/menu initialization. Source QA minimum2s;production remains8s.
--598 observed frames at timeScale0:100% while opaque,destination initially covered,persistent splash above destination,crossfade only after receiver activation,final splash cleanup passed. No early fade/wrong sorting.
-- Original build order Splash0/SampleScene2 index1 and runInBackground restored. Temporary QA scenes removed. Play stopped,production Splash active clean.
-- Production Splash file hash unchanged;no live production scene/device/player build test.
+## Verification / limits
+-348 isolated Play assertions:116 perpanel. Opening/tile stagger,board no bounce,first+last picture Button on4 categories,category Next/Previous wrap,shell stability,Back/Close defer,rapid-tap lock,cancel/reopen,global disable andpointer cancellation.
+-528 native checks+168 button-center hits at2560x1440,1280x720,2340x1080,2048x1536. True CanvasScaler/layout;offscreen shell entry/exit,board/header bounds,settled tiles verified. Entrance/reference andactual Play screenshot reviewed.
+- Actual timeScale0 all3 openings completed. Final destruction-only change compiled;stop/cleanup showed no new errors.
+- Source comparison:exactly3 controller blocks changed,0 added/deleted;all original eventlists,Images,Rects andgameplay config unchanged. Fresh reload verified132 proxy events withnon-nulltargets,120 tiles/12 pages,inactive roots,clean scene.
+- QA destinations used;no user prefs/progress/device/full production navigation tested. Existing intermittent empty-JSON Console error remains.
+- QA deleted,Play stopped,original Splash active clean;TimeManager restored;git diff --check passed.
+- Backup Temp/restore/PremiumSelectors;evidence Temp/PremiumSelectors.
 
-## Evidence / resume
-- Temp/LoadingHandoff/handoff.json and temporary authoring/test scripts.
-- Temp/restore/LoadingHandoff:pre-task controller/motion/Splash/build/time settings.
-- Complete;await feedback. Settings remains LAST.
+## Next
+- Await feedback/next task. Preserve existing category/page/action wiring.

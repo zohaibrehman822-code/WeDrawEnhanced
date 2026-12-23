@@ -7,6 +7,22 @@ using Random = UnityEngine.Random;
 
 public class Mode3Manager : MonoBehaviour
 {
+    bool presentationBlocked, awaitPointerRelease;
+
+    public void SetPresentationBlocked(bool blocked)
+    {
+        if (blocked)
+        {
+            if (isDrawingStroke) CommitStroke();
+            isBrushing = false;
+            hasFirstPoint = false;
+            lastMousePos = null;
+            soundManager?.StopBrushingSound();
+        }
+        else if (presentationBlocked)
+            awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+        presentationBlocked = blocked;
+    }
     // =========================================================================
     // ENUMS
     // =========================================================================
@@ -185,6 +201,12 @@ public class Mode3Manager : MonoBehaviour
 
     void Update()
     {
+        if (presentationBlocked) return;
+        if (awaitPointerRelease)
+        {
+            awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+            return;
+        }
         bool mouseDown = Input.GetMouseButton(0);
 
         if (mouseDown && drawingRect != null)
@@ -315,6 +337,7 @@ public class Mode3Manager : MonoBehaviour
 
     void DrawStrokeAt(Vector2 localPos)
     {
+        if (presentationBlocked || awaitPointerRelease) return;
         float normalizedX = (localPos.x + drawingRect.rect.width / 2f) / drawingRect.rect.width;
         float normalizedY = (localPos.y + drawingRect.rect.height / 2f) / drawingRect.rect.height;
 

@@ -9,6 +9,12 @@ public sealed class PictureTileShine : MaskableGraphic
     [SerializeField, Range(0.03f, 0.4f)] private float bandWidth = 0.23f;
     [SerializeField, Range(0f, 0.3f)] private float cornerRadius = 0.12f;
     private float progress = -1f;
+    // Retained clipping buffers: a sweep rebuilds the mesh every frame.
+    private readonly List<Vector2> outline = new List<Vector2>(28);
+    private readonly List<Vector2> clipA = new List<Vector2>(40);
+    private readonly List<Vector2> clipB = new List<Vector2>(40);
+    private static readonly float[] edges = { -1f, -0.65f, -0.2f, 0.2f, 0.65f, 1f };
+    private static readonly float[] opacity = { 0f, 0.12f, 0.85f, 0.85f, 0.12f, 0f };
     public float Progress { get => progress; set { progress = value; SetVerticesDirty(); } }
     public void Hide() => Progress = -1f;
 
@@ -22,23 +28,21 @@ public sealed class PictureTileShine : MaskableGraphic
         float low = rect.xMin + rect.yMin * 0.6f;
         float high = rect.xMax + rect.yMax * 0.6f;
         float centre = Mathf.Lerp(low - halfWidth, high + halfWidth, progress);
-        var outline = new List<Vector2>(28);
-        var centres = new[] { new Vector2(rect.xMax - radius, rect.yMax - radius),
-            new Vector2(rect.xMin + radius, rect.yMax - radius),
-            new Vector2(rect.xMin + radius, rect.yMin + radius),
-            new Vector2(rect.xMax - radius, rect.yMin + radius) };
+        outline.Clear();
         for (int corner = 0; corner < 4; corner++) for (int step = 0; step <= 6; step++)
         {
             float angle = (corner * 90f + step * 15f) * Mathf.Deg2Rad;
-            outline.Add(centres[corner] + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius);
+            var centrePoint = new Vector2(corner == 0 || corner == 3 ? rect.xMax - radius : rect.xMin + radius,
+                corner < 2 ? rect.yMax - radius : rect.yMin + radius);
+            outline.Add(centrePoint + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius);
         }
-        float[] edges = { -1f, -0.65f, -0.2f, 0.2f, 0.65f, 1f };
-        float[] opacity = { 0f, 0.12f, 0.85f, 0.85f, 0.12f, 0f };
         for (int strip = 0; strip < edges.Length - 1; strip++)
         {
             float min = centre + edges[strip] * halfWidth;
             float max = centre + edges[strip + 1] * halfWidth;
-            var polygon = Clip(Clip(outline, min, true), max, false);
+            Clip(outline, clipA, min, true);
+            Clip(clipA, clipB, max, false);
+            var polygon = clipB;
             int start = vh.currentVertCount;
             foreach (var point in polygon)
             {
@@ -51,10 +55,10 @@ public sealed class PictureTileShine : MaskableGraphic
         }
     }
 
-    private static List<Vector2> Clip(List<Vector2> polygon, float boundary, bool keepAbove)
+    private static void Clip(List<Vector2> polygon, List<Vector2> result, float boundary, bool keepAbove)
     {
-        var result = new List<Vector2>(polygon.Count + 2);
-        if (polygon.Count == 0) return result;
+        result.Clear();
+        if (polygon.Count == 0) return;
         Vector2 previous = polygon[polygon.Count - 1];
         float previousDistance = previous.x + previous.y * 0.6f - boundary;
         foreach (var current in polygon)
@@ -67,6 +71,5 @@ public sealed class PictureTileShine : MaskableGraphic
             previous = current;
             previousDistance = distance;
         }
-        return result;
     }
 }

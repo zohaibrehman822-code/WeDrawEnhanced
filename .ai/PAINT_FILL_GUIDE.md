@@ -89,3 +89,8 @@ See .ai/PAINT_FILL_QA.md: core checks passed across3 landscape sizes, including6
 
 
 
+
+## Visible ripple / stencil synchronization
+- First20 already commit region pixels thenreveal via ColoringSurface's existing ripple material. UnderRoundedPaperContent Mask,Unity caches a stencil copy;only changing thebase radius leaves renderedradius10. ColoringPictureInput.LateUpdate now calls FillRipplePresentation.SyncMask for _PreviousTex,_Center,_Radius,_Aspect only. NeverCopyPropertiesFromMaterial:that would overwrite stencil state.
+- Legacy21-40 uses FillRipplePresentation fromImageFillManager:previouspixel snapshot,tapUV origin,.55s unscaled reveal. Region/brush writes andsave/Undo remain original;Undo ends reveal,disable/reinit/destroy disposes/restores material. Ripple duration exposed onlegacy manager.
+-20 isolated rendered assertions passed with actualMask,progressive pixels,0 mask overflow,Undo/erase/pause/cleanup. No user progress writes/device/fullproduction orlegacy-save flow test. Evidence Temp/FillRipple,backup Temp/restore/FillRipple. No scene/art/data/shader edits.

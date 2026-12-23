@@ -11,6 +11,20 @@ public class DrawingManager : MonoBehaviour
     WeDraw.Coloring.ColoringModeBridge ColoringBridge => coloringBridge != null ? coloringBridge :
         (coloringBridge = GetComponent<WeDraw.Coloring.ColoringModeBridge>());
     bool UsesColoringEngine => ColoringBridge != null && ColoringBridge.OwnsDrawing;
+    bool presentationBlocked, awaitPointerRelease;
+
+    public void SetPresentationBlocked(bool blocked)
+    {
+        if (blocked)
+        {
+            if (isDrawingStroke) CommitStroke();
+            lastDrawPos = null;
+            if (soundManager != null) soundManager.StopBrushingSound();
+        }
+        else if (presentationBlocked)
+            awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+        presentationBlocked = blocked;
+    }
 
     public enum BrushType
     {
@@ -306,6 +320,12 @@ public class DrawingManager : MonoBehaviour
 
     void Update()
     {
+        if (presentationBlocked) return;
+        if (awaitPointerRelease)
+        {
+            awaitPointerRelease = Input.GetMouseButton(0) || Input.touchCount > 0;
+            return;
+        }
         if (UsesColoringEngine) return;
         // FIX #5: Don't process drawing until the boundary mask is ready.
         if (!boundaryMaskReady) return;
@@ -363,6 +383,7 @@ public class DrawingManager : MonoBehaviour
 
     void HandleDrawing(Vector2 screenPos)
     {
+        if (presentationBlocked || awaitPointerRelease) return;
         // FIX #4: Block all drawing while the brush-size slider is being dragged
         // so the preview strokes don't land on the canvas or pollute the undo stack.
         if (isAdjustingBrush) return;

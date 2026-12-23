@@ -20,7 +20,7 @@
 - Assets/Mode4/scripts/AlphabetBoardLayout.cs: uniform board fitting and full background coverage under the GuideMode Canvas.
 - Assets/Mode4/scripts/AlphabetBalloonCelebration.cs: five saved, non-interactive balloons floating up on each completed attempt; tuning on the shared panel.
 - .ai/BALLOONS.md: balloon setup, replay behaviour and verification.
-- Canonical AlphabetSelectionPanel has the saved glossy mint-rim design, direct A-Z buttons and dedicated Canvas. See ALPHABETS_GUIDE.md; older group notes may describe earlier layouts.
+- Canonical AlphabetSelectionPanel has the saved glossy mint-rim design, A-Z buttons under ReferenceContent/LetterGridMotion and shared Canvas Alphabet Selection. See ALPHABETS_GUIDE.md; older group notes may describe earlier layouts.
 - .ai/SIDE_BY_SIDE_REWARD.md: current filled-letter-left/reward-right layout, tuning and verification.
 - Assets/Mode4/scripts/Editor/Mode4AppleRewardSetup.cs: edit-mode reward authoring; preserves assigned audio clips when rerun.
 - .ai/APPLE_REWARD.md: reward Inspector setup and verification notes.
@@ -81,3 +81,14 @@
 - SampleScene2.unity: Canvas Alphabet Selection/MainMenuPanel, original nine buttons with responsive center anchors.
 - FooterActions preserves existing social-button animation coordinate space. SettingOpenPanel/PrivacyPanel stay under Canvas with nested sorting overrides101/102.
 - Assets/Scripts/UI/MainMenuAnimationController.cs: centralized DOTween Pro menu entrances/jelly/gloss/reverse exits; MainMenuButtonMotion.cs forwards original Button actions. See .ai/UI_SETUP.md for Inspector setup.
+- Assets/Scripts/UI/GuidedCategoryAnimationController.cs and GuidedCategoryButtonMotion.cs: category pop/stagger/deferred navigation, sequential shine and masked heading accent pulses; configured on GuidedCategoryPanel.
+
+- Assets/Scripts/UI/ChooseLetterAnimationController.cs + ChooseLetterButtonMotion.cs: alphabet selector entrances,pooled exclusive jelly/gloss,selection glow/audio and deferred tracing;PictureTileShine uses retained mesh buffers.
+
+- NumberSelectionPanel reuses ChooseLetterAnimationController with10 numeric tiles under Content/NumberGridMotion;original number lessons andBack->GuidedCategoryPanel retained. See .ai/UI_SETUP.md.
+
+- Calm guided tracing motion: Assets/Scripts/UI/TracingScreenAnimationController.cs + TracingControlButtonMotion.cs; optional hooks in Assets/Mode4/scripts/AlphabetTracingController.cs. Both drawing panels wired in SampleScene2. See UI_SETUP.md.
+
+- Paint drawing-screen motion: Assets/Scripts/UI/PaintScreenAnimationController.cs + PaintScreenNavigation.cs; input gates in Assets/DrawingManager.cs and Assets/Scripts/WeDrawColoring/ColoringModeBridge.cs. Only Canvas Alphabet Selection/DrawingPanel wired. See UI_SETUP.md.
+
+- Fill/Drawing screen presentation: shared PaintScreenAnimationController and PaintScreenNavigation now also wired on Canvas GuideMode Drawing Panel/FillModePanel andMode3Panel. Input gates in ImageFillManager/Mode3Manager;optional companionArt handles static reference preview. See UI_SETUP.md.

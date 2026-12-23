@@ -16,6 +16,7 @@ public sealed class PictureSelectionButtonMotion : MonoBehaviour, IPointerDownHa
     private UnityEngine.UI.Button button;
     private Tween feedback;
     private bool initialized;
+    private bool pressed;
     public RectTransform Rect { get { CachePose(); return rect; } }
     public CanvasGroup Group { get { CachePose(); return group; } }
     public PictureTileShine Shine => shine;
@@ -38,17 +39,19 @@ public sealed class PictureSelectionButtonMotion : MonoBehaviour, IPointerDownHa
     public void Click() { CachePose(); if (CanPress) panel.Submit(this, m_OnClick.Invoke, changeCategory); }
     public void OnPointerDown(PointerEventData data)
     {
-        if (changeCategory || data.button != PointerEventData.InputButton.Left || !CanPress) return;
+        if (changeCategory || data.button != PointerEventData.InputButton.Left || !CanPress || !panel.CanAnimateFeedback) return;
+        pressed = true;
         panel.PauseAmbientForPress();
         ScaleTo(panel.PressScale, 0.06f);
     }
     public void OnPointerUp(PointerEventData data)
     {
-        if (!changeCategory && data.button == PointerEventData.InputButton.Left && CanPress) Release();
+        if (pressed && !changeCategory && data.button == PointerEventData.InputButton.Left && CanPress) Release();
     }
-    public void OnPointerExit(PointerEventData data) { if (!changeCategory && CanPress) Release(); }
+    public void OnPointerExit(PointerEventData data) { if (pressed && !changeCategory && CanPress) Release(); }
     private void Release()
     {
+        pressed = false;
         ScaleTo(1f, 0.1f);
         feedback.OnComplete(() => { feedback = null; panel.ResumeAmbientAfterPress(); });
     }
@@ -57,7 +60,7 @@ public sealed class PictureSelectionButtonMotion : MonoBehaviour, IPointerDownHa
         feedback?.Kill();
         feedback = rect.DOScale(RestScale * scale, duration).SetEase(Ease.OutCubic).SetUpdate(true);
     }
-    public void StopFeedback() { feedback?.Kill(); feedback = null; }
+    public void StopFeedback() { feedback?.Kill(); feedback = null; pressed = false; }
     public void RestorePose()
     {
         CachePose();

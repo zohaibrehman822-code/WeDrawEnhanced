@@ -76,9 +76,18 @@ This file maps current saved UI. Use [UI_GUIDELINES.md](UI_GUIDELINES.md) for th
 ## Guided category approved UI (2026-12-19)
 
 - Existing Canvas Alphabet Selection/GuidedCategoryPanel modified in place. Original Content now centered2560x1440; unchanged Expand Canvas; separate Mainmenu BG with aspect-cover.
-- Five separate PNGs in Assets/Mode4/sprites/GuidedCategory:Panel,Header,AlphabetsCard,NumbersCard,Close. Static labels baked; original TMP title/labels retained inactive. Original2 Button blocks/callbacks identical. New Close hides category/shows mainmenu.
+- Five separate PNGs in Assets/Mode4/sprites/GuidedCategory:Panel,Header,AlphabetsCard,NumbersCard,Close. Static labels baked; original TMP title/labels retained inactive. Category and Close actions are retained in GuidedCategoryButtonMotion.m_OnClick; original Buttons route Click through GuidedCategoryAnimationController before navigation. Close hides category/shows mainmenu.
 - Native2560x1440/1280x720/2340x1080:9 button center hits/bounds plus aspect/composition checks passed. Play Learn->category,Alphabets->original selector/Back,Numbers->original selector/Back,Close->mainmenu passed. Alphabet Back still mainmenu;number Back still category.
 - Scope10 original category blocks changed,18 new;zero deletions/unrelated changes. No runtime code/scaler/settings/gameplay changes. Saved clean/menu active/Play stopped. Evidence Temp/GuidedCategoryUI;backup Temp/restore/GuidedCategoryUI.
+
+### Guided category motion (current)
+
+- GuidedCategoryAnimationController on GuidedCategoryPanel owns existing Content/Heading,Alphabets/Numbers/Close button proxies and authored shine/heading-accent overlays. Root Inspector exposes timings/scales/distances/overshoot/idle intervals/opacity.
+- Opening.6s:Content25px rise/.92->1/.35s low OutBack+fade;heading10px settle from.08/.25s;cards start.18 with.08 gap/.3s/.9->1/rise14/fade;Close starts.35/.25s/.7->1/-15deg->0.
+- Category press.96/.08 ->1.02/.14 thenContent.95/down15/fade.22;original navigation after.44s. Close short press.06+.1 then.22s exit(.38s total). IsReady/blocksRaycasts lock competing actions while interactable stays true to preserve tint.
+- Idle:one clipped diagonal card shine/.6s/12% every6-8s. Alternating14% masked highlights on header yellow accents (original sprite retained). Panel/cards remain still. Press/cancel controls ambient pause/resume;unscaled owned tweens killed and rest poses restored on disable/destroy.
+- Original navigation lists preserved in proxies. Source scene scope11 old blocks/42 added/0 deleted,zero original Image/geometry/scaler changes.80 isolated Play checks+112 native checks at4 landscape/tablet sizes passed,including shine/accent clipping and12 center hits. Actual unscaled opening/Inspector duration response passed. QA used destination objects;no live tracing/progress/device build tested.
+- Evidence Temp/GuidedCategoryMotion;backup Temp/restore/GuidedCategoryMotion. The earlier static category scope below describes art authoring only;current runtime motion is described here.
 
 ## Alphabet/number selections approved theme (2026-12-19)
 
@@ -263,3 +272,62 @@ All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by
 
 
 
+
+## Choose a Letter motion (current)
+
+- Assets/Scripts/UI/ChooseLetterAnimationController.cs on AlphabetSelectionPanel owns presentation;ChooseLetterButtonMotion proxies retain27 original action lists. Existing AlphabetLessonButton lesson assignments/tracing source stay intact. Number selection unchanged.
+- Authored ReferenceContent/LetterGridMotion is an identity2560x1440 parent of Board and26 original tiles;their geometry/anchors retained. Header/Back/instruction remain outside the grid. Each letter has a sprite-clipped shine and low-opacity gold outline/glow overlay,all decorative raycasts off.
+- Entrance1.355s:Back slides from actual viewport-left,header drops above with OutBack,grid.96->1,A-Z .45->1/.28s OutBack from.18 with.025 stagger;instruction fades last/.22s. Offscreen positions adapt to root Canvas viewport in parent space.
+- Random jelly.035/.55s every4-7s;sequential gloss14%/.55s/.9 gap. A shared idle gate permits one letter effect at a time.2 retained tweens restart each cycle;press clears idle and last release reschedules it. PictureTileShine retains mesh buffers (1000 warm draws0 managed bytes).
+- Selection.07 squash+.18 pop1.06/glow.65+.05 hold,then.35 reverse-grid shrink/fade and shell exits;original tracing action after.65s. Back short press+exit.5s. Root IsReady/blocksRaycasts lock competing taps while interactable stays true.
+- Existing Bubble Pop(.168s) plays softly at.18*current global volume Slider through new canvas-owned ChooseLetterSelectionAudio (no playOnAwake). Source remains active after selector hides to finish sound. Existing mute respected. Baked shared clouds remain static.
+- Root Inspector exposes global/per-animation enable switches,entrance durations/stagger,bounce,jelly intensity/duration/random intervals,shimmer duration/delay,selection scale/glow/bounce,exit and sound. Switches apply on opening/selection;component-disabled fallback preserves navigation.
+-363 isolated Play assertions+612 native checks at4 sizes passed;108 control-center hits. Saved-source reload verified26 A-Z lesson/OpenLesson bindings and Back actions after restoring authoring event overwrite.62 existing lesson configs unchanged.15 shared-shine regression meshes equivalent;final entrance/selected visuals reviewed. No live production tracing/progress/device build.
+- Evidence Temp/ChooseLetterMotion;backup Temp/restore/ChooseLetterMotion. Original27 callbacks moved to proxy m_OnClick;edit destinations there. Apply SerializedObject changes before migrating an event to avoid replacing its persistent calls with an earlier empty snapshot.
+
+## Choose a Number motion (current)
+
+- NumberSelectionPanel uses the same ChooseLetterAnimationController/ChooseLetterButtonMotion as alphabet selection,configured with10 items in numeric order. No runtime code changes. Existing number art/lesson data/scaler/layout retained.
+- Content/NumberGridMotion is an identity parent for Board+10 original tiles. Header/Back remain outside;new bottom TMP prompt matches alphabet style. Sprite-clipped shines andselection glow overlays reuse existing authored alphabet effects withnumber sprites.
+- Entrance1.09s:Back from left/header above,grid pop,1–10 .45->1/.28s OutBack/.04 stagger from.18,instruction last. Same one-owner pooled idle jelly/gloss. Selection.6s,Back.45s,normal close.3s before original callbacks.
+- Shared existing ChooseLetterSelectionAudio/Bubble Pop/master volume ref reused. Original10 Number_X.asset/OpenLesson actions andBack->GuidedCategoryPanel preserved in proxy m_OnClick lists.62 lesson configs unchanged.
+-128 isolated Play checks+292 native checks at4 sizes passed;44 center hits. Fresh saved-source bindings verified. Source scope36 semantic old blocks/183 added/0 deleted,zero original Image/geometry changes. No live tracing/progress/device build.
+- Evidence Temp/ChooseNumberMotion;backup Temp/restore/ChooseNumberMotion. Root Inspector exposes same timing/strength/enable settings as alphabet selection.
+
+## Calm tracing motion (current)
+
+- Mode4DrawingPanel and NumberDrawingPanel use TracingScreenAnimationController;Back/Reset use TracingControlButtonMotion. Core screenMotion optional hook gates pointer processing and defers original demo/navigation/reward.
+- Identity Content/BoardMotion holds original BoardPaper+TracingCard;GuidePresentation holds original glyph/guide objects.600x600 tracing frame,art and coordinates unchanged. Content foreground CanvasGroup fades all content on exit,including existing reward. Root AlphabetBoardLayout still owns responsive fit.
+- Opening .6s,board down20/.97->1/.4 OutCubic;heading +10 after.1,guide fade .4-.6,controls stagger.06. No board/glyph idle or reward motion. Heading accents baked/static.
+- Start-dot halo only after3.5s inactivity;any tracing touch stops it. Reset RequestReset fades ink .18 then calls original ResetTracing. Back Close blocks input immediately and invokes original selection after.26. Completion .7 gold outline/star/corners precedes existing reward.
+- Inspector exposes timings,distances,scales,halo and completion toggles/strengths. Unscaled DOTween sequences kill/reset on disable/destroy/reopen. Original Back callbacks retained;only2 Reset callback methods wrapped.
+-135 isolated Play checks,352 native checks+100 coordinate mappings across4 sizes,actual timeScale0 passed. Source42 old blocks/94 added/0 deleted,no original Image/geometry changes. Fresh bindings verified. No device build/live production flow. Evidence Temp/TracingScreenMotion,backup Temp/restore/TracingScreenMotion.
+
+## Paint screen motion (current)
+
+- Actual saved path Canvas Alphabet Selection/DrawingPanel. PaintScreenAnimationController owns CanvasGroups on existing objects;no hierarchy or geometry changes. Original disabled AlphabetBoardLayout remains disabled;CanvasScaler remains Expand2560x1440.
+- Opening1.04s:title up/soft bounce+elastic scale,Back left,palette dock+25 colours reading-order stagger left,BrushSize left,Settings right,5 pen slots right/.07 stagger,eraser/Undo right+small scale pop. Inner brush transforms still belong to existing selection coroutines.
+- BG board20px rise/.97->1/.4 OutCubic;Drawings fade .4-.6. Reverse-direction closing.466s;art fades .15 then board10px down/.98/.22. No idle loops.
+- BackButton.onClick routes PaintScreenNavigation.Click;exact original5 actions are in its m_OnClick andrun after exit. Settings retains original overlay actions. Existing functions/art/brush mappings unchanged.
+- Presentation gates inDrawingManager andColoringModeBridge block strokes during transitions andwait for held pointer release on unlock. UI lock keeps original normal colours rather than grey disabled tint;cached ColorBlocks restored.
+- Controller Inspector:duration/stagger/distance/easing/elastic period/bounce/squash/scales/global toggle. All owned tweens kill/reset on disable/reopen/destroy.
+-110 isolated Play checks,456 native checks+136 control hits at4 sizes passed;actual timeScale0 andInspector duration change passed. Two visual review passes+Play capture. No device/full production flow test. No user progress writes.
+- Scene scope41 old blocks/42 added/0 deleted;all original Rect/Image/gameplay configs unchanged,one original Back event moved intact. Evidence Temp/PaintScreenMotion,backup Temp/restore/PaintScreenMotion.
+
+## Fill / Drawing screen motion (current)
+
+- Both Canvas GuideMode Drawing Panel/FillModePanel andMode3Panel reuse PaintScreenAnimationController/PaintScreenNavigation. Existing ReferenceContent design2560x1440 andresponsive root/Scaler retained. Original hierarchy/transforms/art unchanged.
+- Same opening1.04s/reverse exit.466s asPaint:header above,Back/palette dock/25 colours/slider left,Settings/5 outer pen slots/eraser+existing refresh action right. Legacy brush selection still owns inner transforms.
+- BG board20px/.97/.4 OutCubic,art .4-.6 reveal;close art .15 then BG10px/.98/.22. Mode3 Drawings remains original BG sibling;no reparenting. ReferenceCard incompanionArt fades alongside drawing without motion.
+- Controller optional filling/freeDrawing refs gate ImageFillManager/Mode3Manager;configured Fill also binds existingColoringModeBridge. Unlock requires held-pointer release. Paint null defaults remain supported. Original5 Back actions perpanel stored inproxy m_OnClick;othercallbacks unchanged.
+-199 isolated Play checks+110 Paint regression passed;912 native checks/272 hits at4 sizes passed;actual timeScale0 andPlay screenshot verified. No user progress writes/device/full production flow orMode3 persistence regression.
+- Scene83 original blocks/85 added/0 deleted;0 original Rect/Image/gameplay-config changes. Paint bindings unchanged. Evidence Temp/FillDrawingMotion,backup Temp/restore/FillDrawingMotion.
+
+## Premium picture-selector refinement (current)
+
+- All3 existing PictureSelectionMotion controllers now use authored premium settings. No UI/assets/hierarchy changes ornew controllers. Earlier selector timings above superseded.
+- Opening.855s:header fromviewport top,Back/Close fromleft/right;board25px/.97/.4 OutCubic,Drawings rise/fade;cards.9->1/rise18/.32s/.035 stagger,OutBack.65/.018 jelly.
+- Click.96->1.025/.18 then.36 reverse exit,total.54 beforeoriginal actions. Tile reverse stagger .015,scale.94/down/fade;header up,board down,controls respective directions.
+- Category exit.94,thennew-card softer spawn. Original Next/Previous wrap andshell ambient phase preserved;sequential shines unchanged. Global animationsEnabled skipsmotion while retaining immediate original callbacks;additional Inspector easings/rise/overshoot/selection controls. Pointer release requires actualpress.
+-348 isolated Play assertions+528 native checks/168 center hits at4 sizes passed;actual timeScale0 andPlay capture verified. Source3 controller blocks only,0 added/deleted;132 original eventlists/120 thumbnails/all geometry unchanged. Fresh binding reload passed. No user progress/device/full production navigation.
+- Evidence Temp/PremiumSelectors;backup Temp/restore/PremiumSelectors.
