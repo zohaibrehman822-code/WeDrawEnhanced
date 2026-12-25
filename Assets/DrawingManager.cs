@@ -49,6 +49,7 @@ public class DrawingManager : MonoBehaviour
     // ---------------------------
 
     private RawImage drawingArea;
+    public RawImage CurrentArtwork => UsesColoringEngine ? (ColoringBridge.ActiveInput != null ? ColoringBridge.ActiveInput.ink : null) : drawingArea;
     private PolygonCollider2D drawingBoundaryCollider;
     private Texture2D drawingTexture;
     private RectTransform drawingRect;
@@ -362,15 +363,21 @@ public class DrawingManager : MonoBehaviour
             HandleDrawing(Input.mousePosition);
     }
 
-    void LateUpdate()
+    public void FlushArtwork()
     {
         if (UsesColoringEngine) return;
-        if (hasDrawnThisFrame)
+        if (hasDrawnThisFrame && drawingTexture != null && drawingPixels != null)
         {
             drawingTexture.SetPixels(drawingPixels);
             drawingTexture.Apply();
             hasDrawnThisFrame = false;
         }
+    }
+
+    void LateUpdate()
+    {
+        if (UsesColoringEngine) return;
+        FlushArtwork();
 
         // FIX #8: Only commit on mouse-up when no touch is active.
         if (!touchActiveThisFrame && Input.GetMouseButtonUp(0) && lastDrawPos != null)

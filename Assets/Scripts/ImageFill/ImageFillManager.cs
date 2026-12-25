@@ -78,6 +78,7 @@ public class ImageFillManager : MonoBehaviour
     // =========================================================================
 
     private RawImage drawingArea;
+    public RawImage CurrentArtwork => UsesColoringEngine ? (ColoringBridge.ActiveInput != null ? ColoringBridge.ActiveInput.ink : null) : drawingArea;
     private Texture2D drawingTexture;
     private RectTransform drawingRect;
     private PolygonCollider2D[] regionColliders;

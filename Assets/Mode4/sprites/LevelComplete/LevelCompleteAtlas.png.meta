@@ -1,0 +1,398 @@
+fileFormatVersion: 2
+guid: 2de27be62e94ccd4a8874d7ae4da2e5e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4875875475403707405
+    second: LevelCompleteAtlas_0
+  - first:
+      213: 8444679041525274879
+    second: LevelCompleteAtlas_1
+  - first:
+      213: -5345690524310929571
+    second: LevelCompleteAtlas_2
+  - first:
+      213: 5899435970094004789
+    second: LevelCompleteAtlas_3
+  - first:
+      213: -7225410122997696041
+    second: LevelCompleteAtlas_4
+  - first:
+      213: 1936930116156705351
+    second: LevelCompleteAtlas_5
+  - first:
+      213: 8667694856831593719
+    second: LevelCompleteAtlas_6
+  - first:
+      213: -3455406750717972260
+    second: LevelCompleteAtlas_7
+  - first:
+      213: 4774588182208799489
+    second: LevelCompleteAtlas_8
+  - first:
+      213: -726587519787379225
+    second: LevelCompleteAtlas_9
+  - first:
+      213: -1810310644102823837
+    second: LevelCompleteAtlas_10
+  - first:
+      213: 96234795086609803
+    second: LevelCompleteAtlas_11
+  - first:
+      213: -1671419566230089321
+    second: LevelCompleteAtlas_12
+  - first:
+      213: -2243012930104443316
+    second: LevelCompleteAtlas_13
+  - first:
+      213: 5820438623241716912
+    second: LevelCompleteAtlas_14
+  - first:
+      213: -243125684144951895
+    second: LevelCompleteAtlas_15
+  - first:
+      213: -1364590685541355237
+    second: LevelCompleteAtlas_16
+  - first:
+      213: -7414852794895083726
+    second: LevelCompleteAtlas_17
+  - first:
+      213: -3429528385019853457
+    second: LevelCompleteAtlas_18
+  - first:
+      213: -6674302600914666460
+    second: LevelCompleteAtlas_19
+  - first:
+      213: -3210529150457201165
+    second: LevelCompleteAtlas_20
+  - first:
+      213: 3690157812828085007
+    second: LevelCompleteAtlas_21
+  - first:
+      213: 2995009622386517778
+    second: LevelCompleteAtlas_22
+  - first:
+      213: 1654470806707292300
+    second: LevelCompleteAtlas_23
+  - first:
+      213: 2339253836539136266
+    second: LevelCompleteAtlas_24
+  - first:
+      213: 3336837866447232805
+    second: LevelCompleteAtlas_25
+  - first:
+      213: -7077177951247531392
+    second: LevelCompleteAtlas_26
+  - first:
+      213: -4740730084916321149
+    second: LevelCompleteAtlas_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Panel
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 861
+        width: 572
+        height: 359
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 82.57, y: 82.57, z: 82.57, w: 82.57}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbda777197ce0a547ad343f361f6d0fd
+      internalID: -697303992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ArtworkFrame
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 883
+        width: 519
+        height: 319
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 60.61, y: 60.61, z: 60.61, w: 60.61}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 130666b2b1048c94d9ed9436015780be
+      internalID: -1857712889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Title
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 642
+        width: 599
+        height: 140
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28fbab9bfae25364faefdfca68de6904
+      internalID: 256107136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Subtitle
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 670
+        width: 590
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20059c9be64742a4ebcaf60625c45620
+      internalID: 211167680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Replay
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 363
+        width: 565
+        height: 184
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 519dc1c51f86d3044b19e64d74889d79
+      internalID: -1676216829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Next
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 361
+        width: 564
+        height: 188
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4f7c855230e31b4993c473bea077394
+      internalID: 359598394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Close
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 29
+        width: 237
+        height: 244
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebe58217bef65f647ac311d1bd78fee9
+      internalID: -1702822227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NextCompact
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 84
+        width: 394
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0f080952604fe4409cb5a13d7332e98
+      internalID: -809535176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 14865b723e4b89d419fab5ab37e53a58
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ArtworkFrame: -1857712889
+      Close: -1702822227
+      Next: 359598394
+      NextCompact: -809535176
+      Panel: -697303992
+      Replay: -1676216829
+      Subtitle: 211167680
+      Title: 256107136
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -29,6 +29,7 @@ public sealed class PaintScreenAnimationController : MonoBehaviour
     [SerializeField] Piece[] palette, brushes, actions;
     [Tooltip("Optional reference previews: fade with the drawing, without moving their content.")]
     [SerializeField] Piece[] companionArt = Array.Empty<Piece>();
+    [SerializeField] Piece[] completionButtons = Array.Empty<Piece>();
 
     [Header("Opening — seconds / design pixels")]
     [SerializeField] bool animationsEnabled = true;
@@ -82,6 +83,7 @@ public sealed class PaintScreenAnimationController : MonoBehaviour
         foreach (var p in brushes) p.Cache();
         foreach (var p in actions) p.Cache();
         foreach (var p in companionArt) p.Cache();
+        foreach (var p in completionButtons) p.Cache();
         selectables = GetComponentsInChildren<UnityEngine.UI.Selectable>(true);
         selectableColors = new UnityEngine.UI.ColorBlock[selectables.Length];
         for (int i = 0; i < selectables.Length; i++) selectableColors[i] = selectables[i].colors;
@@ -103,6 +105,7 @@ public sealed class PaintScreenAnimationController : MonoBehaviour
         foreach (var p in brushes) p.Restore();
         foreach (var p in actions) p.Restore();
         foreach (var p in companionArt) p.Restore();
+        foreach (var p in completionButtons) p.Restore();
     }
     void SetBlocked(bool blocked)
     {
@@ -164,6 +167,7 @@ public sealed class PaintScreenAnimationController : MonoBehaviour
         Enter(paletteBacking, Vector2.left, 0.06f, entranceDuration, entranceEase, 1f, false);
         Enter(brushSize, Vector2.left, 0.1f, entranceDuration, entranceEase, 1f, false);
         Enter(settings, Vector2.right, 0.14f, entranceDuration, entranceEase, actionStartScale, false);
+        foreach (var p in completionButtons) Enter(p, Vector2.right, 0.58f, entranceDuration, entranceEase, actionStartScale, false);
         for (int i = 0; i < palette.Length; i++) Enter(palette[i], Vector2.left, paletteDelay + i * paletteStagger, entranceDuration, entranceEase, 1f, false);
         for (int i = 0; i < brushes.Length; i++) Enter(brushes[i], Vector2.right, brushDelay + i * brushStagger, entranceDuration, bounceEase, 1f, true);
         for (int i = 0; i < actions.Length; i++) Enter(actions[i], Vector2.right, brushDelay + brushes.Length * brushStagger + i * brushStagger, entranceDuration, bounceEase, actionStartScale, false);
@@ -198,6 +202,7 @@ public sealed class PaintScreenAnimationController : MonoBehaviour
         for (int i = palette.Length - 1; i >= 0; i--) Exit(palette[i], Vector2.left, 0.08f + (palette.Length - 1 - i) * exitStagger * 0.35f);
         Exit(brushSize, Vector2.left, 0.1f); Exit(backButton, Vector2.left, 0.12f); Exit(title, Vector2.up, 0.12f);
         Exit(paletteBacking, Vector2.left, 0.16f);
+        foreach (var p in completionButtons) Exit(p, Vector2.right, 0.04f);
         transition.Insert(0f, drawing.group.DOFade(0f, drawingHideDuration).SetEase(exitEase));
         foreach (var p in companionArt) transition.Insert(0f, p.group.DOFade(0f, drawingHideDuration).SetEase(exitEase));
         transition.Insert(drawingHideDuration, board.rect.DOAnchorPos(board.position + Vector2.down * Pixels(board.rect, boardDrop), boardExitDuration).SetEase(Ease.InCubic));

@@ -165,7 +165,7 @@ Tool-specific adapter files, when present, must point back to this file rather t
 - Project name: WeDrawEnhanced
 - Unity version: Unity 6000.5.2f1
 - Active game object:
-  - Name: MainMenuPanel
+  - Name: LevelCompletePanel
   - Tag: Untagged
   - Layer: UI
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

@@ -1,26 +1,24 @@
 # Active Task
-Status: COMPLETE — PREMIUM PICTURE SELECTORS
+Status: COMPLETE — PREMIUM LEVEL COMPLETE TRANSITIONS
 
 ## Result
-- Refined existing PictureSelectionMotion on Paint DrawingModeFruitsPanel,Fill ImageFillModeMainPanel,Drawing Mode3FruitsPanel. Allunder Canvas GuideMode Drawing Panel.
-- Opening.855s:header viewport-top;Back/Close viewport-left/right;board25px rise/.97->1/.4 OutCubic;Drawings rise/fade;10 cards.9->1/rise18/.32/.035 stagger/OutBack.65 plus.018 jelly.
-- Press.96->1.025/.18 thenreverse closing.36,total.54 beforeoriginal navigation. Tiles reverse-stagger scale.94/fade/down;header up,board down,controls outward.
-- Category card exit softened.94;all original categories/wrap,phase-preserving shell ambient andsequential shines retained. No new idle loops.
-- Inspector exposes global enable,easing,shell overshoot,card rise,selection scale plusoriginaltimings. Pointer pressed-state avoids phantom hover-exit feedback;owned handles killed/restored ondisable/reopen/destruction.
+- LevelCompletePanel.cs now owns unscaled DOTween opening/closing and tap sequences; all motion is Inspector configurable.
+- Opening .78s: card soft scale/rise/fade, title/subtitle then drawing slot, Replay/Next/Close stagger. No idle movement.
+- Tap squash/release .17s, then reverse stagger exit .345s (total .515). Replay/Close return to the same drawing. Next hides preview before the original selector navigation; backdrop stays opaque until the source hides, then fades .22s.
+- Competing taps blocked, interrupted transitions killed, authored transforms/CanvasGroup alpha restored. AutoKill explicit. Existing adaptive frame, live colours, Undo, confetti and callbacks preserved. No runtime UI creation.
 
-## Relevant files
-- Assets/Scripts/UI/PictureSelectionMotion.cs
-- Assets/Scripts/UI/PictureSelectionButtonMotion.cs
-- Assets/Scenes/SampleScene2.unity (only3 controller settings blocks)
+## Files / scope
+- Assets/Scripts/UI/LevelCompletePanel.cs
+- Assets/Scenes/SampleScene2.unity: 6 existing piece GO component lists +panel controller; 6 CanvasGroup blocks added. All old Rect/Image/Button-event/gameplay blocks identical to task-start backup.
+- Pieces: LevelCompleteTitle, GreatColouring, ArtworkFrameSlot, ReplayButton, NextButton, CloseButton.
 
-## Verification / limits
--348 isolated Play assertions:116 perpanel. Opening/tile stagger,board no bounce,first+last picture Button on4 categories,category Next/Previous wrap,shell stability,Back/Close defer,rapid-tap lock,cancel/reopen,global disable andpointer cancellation.
--528 native checks+168 button-center hits at2560x1440,1280x720,2340x1080,2048x1536. True CanvasScaler/layout;offscreen shell entry/exit,board/header bounds,settled tiles verified. Entrance/reference andactual Play screenshot reviewed.
-- Actual timeScale0 all3 openings completed. Final destruction-only change compiled;stop/cleanup showed no new errors.
-- Source comparison:exactly3 controller blocks changed,0 added/deleted;all original eventlists,Images,Rects andgameplay config unchanged. Fresh reload verified132 proxy events withnon-nulltargets,120 tiles/12 pages,inactive roots,clean scene.
-- QA destinations used;no user prefs/progress/device/full production navigation tested. Existing intermittent empty-JSON Console error remains.
-- QA deleted,Play stopped,original Splash active clean;TimeManager restored;git diff --check passed.
-- Backup Temp/restore/PremiumSelectors;evidence Temp/PremiumSelectors.
+## Verification
+- 523 isolated Play assertions passed: both mode entry types, staged alpha/pose timing, squash, rapid taps, Replay pixels/input, deferred navigation once, interruption/lifecycle, animation/tap toggles, Inspector timing changes.
+- Native final poses/frame containment verified at2560x1440/1280x720/2340x1080/2048x1536. Test uses synthetic live blue texture, not user artwork.
+- Actual realtime timeScale0 smoke was interrupted when Play stopped and active scene became Splash; not a pass. Independent update is configured in production sequences.
+- No player progress writes; fake managers disabled, isolated scene/proxy routes used. No full production flow/device build.
+- Source scene saved; QA helper/assets archived outside Assets under Temp/LevelCompleteMotion. Current Splash scene preserved, Play stopped,timeScale1.
+- Evidence: Temp/LevelCompleteMotion/verification.txt,scope.json,Ready-*.png; Before.unity and previous controller backup.
 
 ## Next
-- Await feedback/next task. Preserve existing category/page/action wiring.
+- Await feedback. Preserve same-drawing Replay and selector Next semantics.

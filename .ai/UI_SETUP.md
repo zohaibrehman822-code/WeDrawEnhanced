@@ -331,3 +331,25 @@ All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by
 - Category exit.94,thennew-card softer spawn. Original Next/Previous wrap andshell ambient phase preserved;sequential shines unchanged. Global animationsEnabled skipsmotion while retaining immediate original callbacks;additional Inspector easings/rise/overshoot/selection controls. Pointer release requires actualpress.
 -348 isolated Play assertions+528 native checks/168 center hits at4 sizes passed;actual timeScale0 andPlay capture verified. Source3 controller blocks only,0 added/deleted;132 original eventlists/120 thumbnails/all geometry unchanged. Fresh binding reload passed. No user progress/device/full production navigation.
 - Evidence Temp/PremiumSelectors;backup Temp/restore/PremiumSelectors.
+
+## Approved Level Complete (current)
+
+- SampleScene2 / Canvas GuideMode Drawing Panel / LevelCompletePanel. AuthorednestedCanvas sorting200 withopaqueaspect-cover background,responsiveReferenceContent,independentpanel/title/subtitle/frame/Replay/Next/CloseImages andconnectedConfettiFullscreen instance. Initiallyinactive.
+- ONLYPaint/Fill lower-rightLevelCompleteNextButton atdesign(1090,-620),340x125;existinglayout/tools/events retained. Sharedscreenmotion optionalcompletionButtons animatesnewcontrols;Mode3empty.
+- LevelCompleteEntry gatespainting,LevelCompleteArtwork reusesactualcurrentinktexture+configuredoutline/mesh;no screenshot,assetwriting,UIcreation. Readonlymanagergetters handlereentrybeforeasyncinitialization.
+- Replay/Close preserveexistingpixels/Undo/currentselection. PanelNext usesoriginalBack actions aftercardfade;opaqueBG preventsdrawingflash whileoriginalscreenexits,thenfadesoverselector. .35s pop/.22s close,unscaledtweencleanup.
+- Sprites Assets/Mode4/sprites/LevelComplete;seeREADME/PROMPTS. Built-inimagegen,8 stableSpriteEditor slices;no bakedapple/confetti. ApprovedReference retainedonlyasdesignreference.
+- Confetti sourceprefab unchanged;sceneinstance overridesmanual/unscaled/rootloop45/s,side24burstsnonlooping,raycastsoff. Optionaltrailsdisabledonlyhere afterrealvendortrailindexerrors. 3.5s timeScale0 loop129particles/0 errors verified.
+-110 isolatedPlay assertions/0 addedUIobjects;124 nativechecks,20 hits,64 UVmappings at4 sizes passed. Source7 oldblocks/86new/0deleted;originalImages/events/geometry unchanged. No userprogress/device/fullproductionflow. Evidence Temp/LevelComplete;backup Temp/restore/LevelComplete.
+
+### Level Complete latest compact reference
+Latest userreference supersedes previousframeexclusion. InSampleScene2,LevelCompletePanel nowusesReferenceMatch/{Title,Subtitle,Replay,Next}.png sprites withpreservedaspect,wideheader,compactframedpreview andbalancedfooter. Originalatlas/background/frameart retained. Panel2060x1300@(0,-45),frame1330x750@(0,-45);allgameplay/callbacks andliveart unchanged. SeeReferenceMatch/README.md andPROMPTS.md. Native56 layoutchecks passed at4resolutions;Temp/LevelCompleteReference evidence.
+
+### Completion artwork containment
+LevelCompleteArtwork nowcontainsactualcolours withnaturaltextureaspect forlegacyandmatchingpaper/mesh/outlinecomposition forconfiguredpictures. ArtworkArea stretchanchors+50unitinset;FitInParent retained. Previewreferenceslivetextures andflusheslaststroke beforedisplay;Clear doesnotdestroy/reset source. OnlyArtworkArea Rect1940415241 changesinscene;frame andallcontrols unchanged. Native866 checks/32renders at4sizes passed;Temp/LevelCompleteArtwork evidence.
+
+### Adaptive completion frame (latest)
+White side gutters are removed by fitting ArtworkFrame itself around the full live image. Scene-authored ArtworkFrameSlot reserves the previous1330x750 rectangle; frame stays centered within it. LevelCompleteArtwork.frame/frameLimit reference the frame and slot; padding comes from ArtworkArea offsets (50units per edge). Existing FitInParent fills that inner area exactly. Clear restores maximum frame size. No new sprites or runtime UI objects; navigation, player texture, colours and UVs unchanged. Native1073 checks/32renders passed; Temp/LevelCompleteFrameFit evidence.
+
+### Level Complete premium motion
+LevelCompletePanel now has6 serialized motion pieces/CanvasGroups. Opening .78s card pop/rise →title/subtitle→drawing slot→Replay/Next/Close; tap squash/release plus reverse exit .515s. Root/group locks prevent competing taps. Next retains the opaque background until source navigation hides its live texture, then fades .22s. All authored poses restored on hide. Inspector exposes global/tap toggles,timing,easing,offsets,scales and overshoot. Original drawing fit/layout/sprites/events unchanged. 523 isolated Play assertions +4-size native pose checks passed; real-clock pause smoke interrupted,not counted as pass. Temp/LevelCompleteMotion evidence.
