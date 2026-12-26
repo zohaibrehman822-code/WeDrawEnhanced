@@ -1,0 +1,66 @@
+{
+  "files": [
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "31-cat.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "32-deer.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "33-dog.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "34-elephant.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "35-giraffe.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "36-lion.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "37-monkey.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "38-rabbit.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "39-sheep.png"
+    },
+    {
+      "sourceBytesIdentical": true,
+      "height": 1254,
+      "width": 1254,
+      "file": "40-tiger.png"
+    }
+  ],
+  "count": 10,
+  "status": "PREVIEW_ONLY_AWAITING_USER_APPROVAL"
+}

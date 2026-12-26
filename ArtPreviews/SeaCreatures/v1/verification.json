@@ -1,0 +1,69 @@
+{
+  "selectedCount": 10,
+  "validPngs": true,
+  "squareImages": true,
+  "galleryReferencesValid": true,
+  "unityIntegration": "NOT APPLIED",
+  "images": [
+    {
+      "name": "Crab",
+      "file": "21-crab.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Fish",
+      "file": "22-fish.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Jellyfish",
+      "file": "23-jellyfish.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Octopus",
+      "file": "24-octopus.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Shark",
+      "file": "25-shark.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Small Fish",
+      "file": "26-small-fish.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Starfish",
+      "file": "27-starfish.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Stingray",
+      "file": "28-stingray.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Turtle",
+      "file": "29-turtle.png",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "name": "Whale",
+      "file": "30-whale.png",
+      "width": 1254,
+      "height": 1254
+    }
+  ]
+}

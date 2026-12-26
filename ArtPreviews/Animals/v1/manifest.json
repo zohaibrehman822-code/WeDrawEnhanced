@@ -1,0 +1,108 @@
+{
+  "status": "APPROVED_AND_APPLIED",
+  "provider": "built-in image_gen.imagegen",
+  "styleReference": "Assets/WeDrawColoring/FruitsV2/Sources/01-apple.png",
+  "integration": "Approved by user; slots31–40 applied to Paint, Color Fill and Drawing. Byte-identical sources and versioned region boards under Assets/WeDrawColoring/AnimalsV1. Original graph object name at35 preserved for Giraffe. Previous categories, controls and legacy save files unchanged.",
+  "entries": [
+    {
+      "index": 31,
+      "slug": "31-cat",
+      "label": "Cat",
+      "selected": true,
+      "version": 1,
+      "file": "31-cat.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-3c8b36dc-3874-4284-8e61-e27338da837b.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: A sitting kitten in a simple near-front three-quarter view. Two triangular ears with one broad inner shape each, plump head, two simple eyes, tiny nose and gentle smile; rounded chest and two clearly visible front paws, two tucked hind paws, exactly one broad curling tail to the side. One large belly patch, no fur texture, no whisker clutter."
+    },
+    {
+      "index": 32,
+      "slug": "32-deer",
+      "label": "Deer",
+      "selected": true,
+      "version": 1,
+      "file": "32-deer.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-83a187f6-15d2-4b5f-bc64-cc3a6cdfbbef.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: A friendly young deer standing in a gentle side-three-quarter view facing left, head slightly turned toward viewer. Four natural long but chunky legs all clearly separated and attached to one rounded body, two large ears, small branching antlers with only two rounded prongs on each side, a short tail, one broad muzzle patch, three large closed oval spots on its flank. Keep anatomy graceful and simple, hooves broad and outlined."
+    },
+    {
+      "index": 33,
+      "slug": "33-dog",
+      "label": "Dog",
+      "selected": true,
+      "version": 1,
+      "file": "33-dog.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-a1f4ccd0-8d8d-4748-aa42-b0bc493ae69d.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: A cheerful sitting puppy in near-front view, floppy rounded ears, a plump muzzle with small black nose and simple smile, two front paws and two tucked rear paws, one short curved tail visible to the side. One large outlined eye patch and one broad belly patch. No collar, accessories, fur strokes or tiny toe lines."
+    },
+    {
+      "index": 34,
+      "slug": "34-elephant",
+      "label": "Elephant",
+      "selected": true,
+      "version": 1,
+      "file": "34-elephant.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-f362f245-6443-4f2d-b051-b52e287d78e4.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: One friendly baby elephant standing in side-three-quarter view facing left. Big rounded head, one broad visible floppy ear with simple inner curve, a thick gently lifted curling trunk fully connected to face, four short sturdy naturally attached legs visibly separated, round body and one thin but colorable tail ending in an outlined tuft. No tusks, no wrinkles, no toenail clutter; only one large ear contour and a few large closed regions."
+    },
+    {
+      "index": 35,
+      "slug": "35-giraffe",
+      "label": "Giraffe",
+      "selected": true,
+      "version": 1,
+      "file": "35-giraffe.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-bce1357a-062b-4a47-9ddf-4e6bc2e22ccd.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: One friendly baby giraffe standing in a gentle side-three-quarter view facing left. Tall but broad simple neck, small rounded muzzle, two ossicones with round tips, two leaf-shaped ears, four clearly separated naturally attached legs, one tail. Five or six large rounded CLOSED outlined patches spread spaciously across neck and body, white inside. Rounded hooves outlined, no tiny spots, no complex mane, all head and feet in canvas."
+    },
+    {
+      "index": 36,
+      "slug": "36-lion",
+      "label": "Lion",
+      "selected": true,
+      "version": 1,
+      "file": "36-lion.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-3e12d84b-e341-4300-a551-47629991cdcb.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: A cheerful sitting young lion facing viewer, big simple rounded scalloped mane around head, two small rounded ears, simple muzzle and gentle smile, broad chest, two front paws and two tucked hind paws. One curved tail fully connected to body at side with a single broad outlined tuft. One large belly patch. Mane is one broad CLOSED region, no individual hair marks, no fangs, no claws, not scary."
+    },
+    {
+      "index": 37,
+      "slug": "37-monkey",
+      "label": "Monkey",
+      "selected": true,
+      "version": 1,
+      "file": "37-monkey.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-acc18e6e-f361-4fbb-a634-9d358c09f83c.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: One cheerful sitting monkey facing viewer, round head, two round ears with one simple inner shape each, broad CLOSED face patch, small simple eyes, nose and smile. Rounded body with one large belly patch, two naturally attached arms resting beside body, two legs ending in simple rounded feet, exactly one thick colorable tail curling gently to the side. No banana, no props, no fingers or hair texture."
+    },
+    {
+      "index": 38,
+      "slug": "38-rabbit",
+      "label": "Rabbit",
+      "selected": true,
+      "version": 1,
+      "file": "38-rabbit.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-41f1182a-aeba-4333-9f21-da469bf99796.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: One cute sitting rabbit facing slightly left in near-front view. Exactly two tall broad rounded ears, each with a large closed inner-ear shape. A rounded head and small nose with gentle smile, two short front paws and two large tucked hind feet, one small round tail visible on the side. One broad belly patch; no fur texture, no whisker clutter, no grass or carrot."
+    },
+    {
+      "index": 39,
+      "slug": "39-sheep",
+      "label": "Sheep",
+      "selected": true,
+      "version": 1,
+      "file": "39-sheep.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-1b499946-26e6-4bee-9603-c576038a73e1.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: One cheerful lamb standing in a gentle side-three-quarter view facing left. One plump rounded cloud-shaped wool body, smooth rounded face, two floppy ears, four short chunky naturally attached legs clearly visible and separated, one small wool tail. One simple broad forehead tuft. Wool represented only by large smooth scallops on outer silhouette, no internal wool spirals or repeated texture. Hooves are outlined white regions, eyes small black pupils."
+    },
+    {
+      "index": 40,
+      "slug": "40-tiger",
+      "label": "Tiger",
+      "selected": true,
+      "version": 1,
+      "file": "40-tiger.png",
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-8151b316-6186-43dc-9ab6-b77594b0b208.png",
+      "prompt": "Use case: illustration-story. Create ONE premium yet very simple preschool coloring-book illustration, matching the supplied apple image ONLY in its crisp, smooth, bold black linework and uncluttered coloring-page style. Do not draw fruit. Square composition, solid pure white background, white uncolored interiors. A complete single friendly animal, centered at about 78–82% of the canvas with generous safety margins around ears, feet and tail. Thick elegant smooth black outer contours, slightly thinner interior details, rounded joins, no scratchy marks. Large CLOSED coloring regions, very few interior lines, suitable ages3–6. Cute balanced proportions with recognizable anatomy and a warm gentle face. All limbs should attach naturally; no extra or detached limbs, no doubled tails. Pure black and white only: no color, gray, shading, shadows, textures, gradients, scenery, ground lines, plants, props, frames, text, numbers, labels, watermark or logos. Only small pupils and nose may be solid black; all body markings must be CLOSED OUTLINED white shapes that children can color. No tiny decorative details. Full animal entirely visible. SUBJECT: One friendly sitting tiger cub facing viewer. Rounded head with two round ears, broad muzzle, small nose and simple smile, chunky body, two front paws and two tucked hind paws, one thick gently curved tail connected to side. Exactly a few broad CLOSED outlined stripe shapes, white inside: three on forehead, two on each visible side, two broad tail bands. One broad belly patch. No solid black stripes, no dense fur, no fangs, no claws."
+    }
+  ]
+}

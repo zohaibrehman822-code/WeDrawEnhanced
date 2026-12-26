@@ -1,24 +1,25 @@
 # Active Task
-Status: COMPLETE — PREMIUM LEVEL COMPLETE TRANSITIONS
+Status: COMPLETE — APPROVED ANIMAL INTEGRATION
 
 ## Result
-- LevelCompletePanel.cs now owns unscaled DOTween opening/closing and tap sequences; all motion is Inspector configurable.
-- Opening .78s: card soft scale/rise/fade, title/subtitle then drawing slot, Replay/Next/Close stagger. No idle movement.
-- Tap squash/release .17s, then reverse stagger exit .345s (total .515). Replay/Close return to the same drawing. Next hides preview before the original selector navigation; backdrop stays opaque until the source hides, then fades .22s.
-- Competing taps blocked, interrupted transitions killed, authored transforms/CanvasGroup alpha restored. AutoKill explicit. Existing adaptive frame, live colours, Undo, confetti and callbacks preserved. No runtime UI creation.
+All10 approved animals applied to original slots31–40 in Paint/Color Fill/Drawing. Cat,Deer,Dog,Elephant,Giraffe(original graph),Lion,Monkey,Rabbit,Sheep,Tiger. Existing functions and prior categories retained.
 
-## Files / scope
-- Assets/Scripts/UI/LevelCompletePanel.cs
-- Assets/Scenes/SampleScene2.unity: 6 existing piece GO component lists +panel controller; 6 CanvasGroup blocks added. All old Rect/Image/Button-event/gameplay blocks identical to task-start backup.
-- Pieces: LevelCompleteTitle, GreatColouring, ArtworkFrameSlot, ReplayButton, NextButton, CloseButton.
+## Files
+- Assets/WeDrawColoring/AnimalsV1/Sources:10 approved PNGs, byte-identical.
+- BoardsV1:10 versioned maps/data;146 regions,127 required,9 small optional,10 backgrounds.
+- Assets/Scripts/WeDrawColoring/Editor/WeDrawAnimalBoardSetup.cs: reusable versioned authoring; existing maps reused.
+- Assets/Scenes/SampleScene2.unity: bridges30→40,20 scene-authored inputs/meshes,30 thumbnails,10 Mode3 reference sprites. No new GameObjects.
+- ArtPreviews/Animals/v1 manifest/gallery: approved/applied.
 
 ## Verification
-- 523 isolated Play assertions passed: both mode entry types, staged alpha/pose timing, squash, rapid taps, Replay pixels/input, deferred navigation once, interruption/lifecycle, animation/tap toggles, Inspector timing changes.
-- Native final poses/frame containment verified at2560x1440/1280x720/2340x1080/2048x1536. Test uses synthetic live blue texture, not user artwork.
-- Actual realtime timeScale0 smoke was interrupted when Play stopped and active scene became Splash; not a pass. Independent update is configured in production sequences.
-- No player progress writes; fake managers disabled, isolated scene/proxy routes used. No full production flow/device build.
-- Source scene saved; QA helper/assets archived outside Assets under Temp/LevelCompleteMotion. Current Splash scene preserved, Play stopped,timeScale1.
-- Evidence: Temp/LevelCompleteMotion/verification.txt,scope.json,Ready-*.png; Before.unity and previous controller backup.
+- Every region/mode isolation, Undo/Redo, eraser and Paint brushes.
+-1523 native binding/fit/screen/UV/ripple checks at2560x1440,1280x720,2340x1080,1920x1440;273 selector checks at3 sizes;15 corrected renders, representatives inspected.
+-377 Button configs,132 proxy configs,122 RawImages,60 prior inputs unchanged.142 authorized scene blocks changed +40 components; no deletions or unrelated serializer changes.
+- Final reloaded20 inputs/30 selector-index mappings/10 references verified. Temporary helpers removed from Assets. Compilation passed.
+- All5 original artwork saves unchanged. No production runtime code, runtime UI creation or prefs changes. No Play/full flow/device build test.
 
-## Next
-- Await feedback. Preserve same-drawing Replay and selector Next semantics.
+## Resume/constraints
+- New animal-board-v1 IDs start fresh Paint/Fill geometry; old incompatible saves retained. Mode3 free-draw canvas/progress unchanged.
+- Evidence Temp/Animals; scene/save backups Temp/restore/Animals.
+- MCP unavailable; existing Editor remains open on clean Splash, Play stopped. Native temporary helper drove edit-time work; archived to Temp/Animals.
+- Do not rerun obsolete vegetable/sea menus blindly (20/30-only guards); animal authoring handles current40. Await feedback.

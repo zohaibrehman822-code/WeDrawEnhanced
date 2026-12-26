@@ -1,0 +1,138 @@
+{
+  "status": "APPROVED_AND_APPLIED",
+  "provider": "built-in image_gen.imagegen",
+  "styleReference": "Assets/WeDrawColoring/FruitsV2/Sources/01-apple.png",
+  "integration": "Approved by user; slots21–30 applied to Paint, Color Fill and Drawing. Unity sources are byte-identical; maps and versioned saves under SeaCreaturesV1. Original art and legacy save files preserved.",
+  "entries": [
+    {
+      "index": 21,
+      "slug": "21-crab",
+      "label": "Crab",
+      "version": 1,
+      "selected": false,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-e879dbf8-10fd-4371-8a20-a1135e22946c.png",
+      "file": "Drafts/21-crab-v1.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: a cheerful crab in symmetrical front view. One broad oval body; exactly two raised chunky claws and four short walking legs on each side (eight walking legs total), all clearly separated with ample negative space. Two stalk eyes with simple black pupils and a small gentle smile. Thick easy-to-color claw arms and leg shapes, a spacious central body, no shell texture or tiny joint details."
+    },
+    {
+      "index": 22,
+      "slug": "22-fish",
+      "label": "Fish",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-ad22ea2f-0b5a-44a4-a81d-e700dda65018.png",
+      "file": "22-fish.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one elegant friendly tropical angelfish in side view facing left. Broad rounded diamond-shaped body, tall graceful dorsal and lower fins, a distinct broad tail at the right, one large simple eye, small gentle mouth. Two smooth continuous boundaries divide the body into three broad coloring bands. One simple pectoral fin. Keep fins broad, lines few, no small scales or intricate fin rays. Distinct silhouette from a small clownfish."
+    },
+    {
+      "index": 23,
+      "slug": "23-jellyfish",
+      "label": "Jellyfish",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-a6c403cf-1b60-47c0-b173-a6ea995dcb89.png",
+      "file": "23-jellyfish.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one friendly jellyfish in front view, a large rounded dome bell with a simple gently scalloped closed lower edge and exactly four broad gracefully waving ribbon-like arms underneath. Each arm has a complete closed outline, rounded end, and a wide white interior to color. Keep all arms clearly separated without tangled or crossing lines. Two simple small black eyes and a gentle curved smile on the bell. No additional thin hair-like tentacles, no spots or tiny details."
+    },
+    {
+      "index": 24,
+      "slug": "24-octopus",
+      "label": "Octopus",
+      "version": 1,
+      "selected": false,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-0feffc1c-452e-4554-9793-af92f63978d8.png",
+      "file": "Drafts/24-octopus-v1.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one friendly octopus, front view, with a spacious rounded head and EXACTLY EIGHT broad arms, all eight tips separately visible: two outer arms curl upward (one at each side) and SIX short broad arms form a clearly separated fan below the head. Show all eight, not six. Two simple small eyes and a gentle smile. Keep white arm interiors wide enough to color, rounded tips, generous gaps. No rows of suction cups, no tangled overlapping limbs, no little suckers or dots. Rounded organic graceful silhouette."
+    },
+    {
+      "index": 25,
+      "slug": "25-shark",
+      "label": "Shark",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-6d59751c-df0e-4397-9a11-866ae8872e56.png",
+      "file": "25-shark.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one friendly young shark in graceful side view facing left, with a broad smooth body, rounded snout, one round eye, small gentle closed smile, one large triangular dorsal fin, broad pectoral fins and a clear two-lobed tail at the right. A single smooth belly boundary makes one large closed belly region and one spacious upper-body region. At most two short curved gill marks, no scales, no exposed teeth, no angry eyebrows. Every fin and the complete tail inside generous margins."
+    },
+    {
+      "index": 26,
+      "slug": "26-small-fish",
+      "label": "Small Fish",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-940d733b-9a85-4d0a-8795-98e55d4e5563.png",
+      "file": "26-small-fish.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one small cheerful reef clownfish in side view facing right. A rounded compact oval body, broad rounded fan-shaped tail to the left, one simple big eye, tiny gentle smile, rounded dorsal and lower fins and one small broad pectoral fin. Three wide CLOSED band shapes across head/body/tail root, iconic simple clownfish silhouette. No fin-ray stripes or scales. Visibly different from the reference batch's taller diamond-shaped angelfish: this one is short, plump and horizontal. Still make it large and centered for easy coloring."
+    },
+    {
+      "index": 27,
+      "slug": "27-starfish",
+      "label": "Starfish",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-b0266a3c-580e-4bd8-be5e-de6decbcfd07.png",
+      "file": "27-starfish.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one simple sea star, seen from above, with EXACTLY FIVE broad evenly spaced rounded arms and a generous central body. Organic slightly plump star shape, not sharp geometric points. Exactly five large smooth oval patches, one on each arm, white inside so they are easy to color. No tiny dots or skin texture, no face, no extra legs or floating objects. Spacious closed shapes and a balanced upright silhouette."
+    },
+    {
+      "index": 28,
+      "slug": "28-stingray",
+      "label": "Stingray",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-d20f223b-9a4c-4ad5-810a-d61471ec032c.png",
+      "file": "28-stingray.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one friendly stingray seen from above, with an elegant broad diamond-like body, two large sweeping rounded wing fins, a small rounded head at the top, two modest round eyes near the head, and one long gently curving tail pointing down. Tail is a broad CLOSED ribbon shape with a rounded tip and enough white interior to color; it does not touch or cross a wing. A simple large central closed body panel gives three broad coloring areas with the wings. No dangerous barb, no rows of gill dots, no textures or tiny details. Full tail inside the page."
+    },
+    {
+      "index": 29,
+      "slug": "29-turtle",
+      "label": "Turtle",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-6ab2ca52-33f2-48ef-80f1-37c57b6f5cc2.png",
+      "file": "29-turtle.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one graceful friendly sea turtle seen mostly from above, head pointing slightly toward the upper left, oval domed shell centered, exactly four broad paddle-like flippers (two larger front flippers and two smaller rear flippers), and one tiny simple tail. Head has two modest natural eyes and a gentle mouth. Shell pattern is only SEVEN large closed plates: one big central polygon surrounded by six broad plates. No tiny scales, claws or dense patterns. Clear separated limbs, full body visible and centered."
+    },
+    {
+      "index": 30,
+      "slug": "30-whale",
+      "label": "Whale",
+      "version": 1,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-5ec9adc5-e945-4060-b0d0-8373e40d731c.png",
+      "file": "30-whale.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: one friendly rounded whale in side view facing left, with a large smooth oval body, gently rounded broad snout, one modest round eye with black pupil, small gentle smiling mouth, two simple broad flippers (one prominent and one smaller partly behind), and a short tail ending in two wide rounded flukes at the right. One clean curved belly boundary creates two large body coloring areas. No dorsal spike, no throat-ridge stripes, no water spout, no water drops or bubbles. Smooth, calm premium children's-book proportions; every fin and tail fully inside the canvas."
+    },
+    {
+      "index": 21,
+      "slug": "21-crab",
+      "label": "Crab",
+      "version": 2,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-8ae0e115-79dd-4709-b3bd-bc362c71b99e.png",
+      "file": "21-crab.png",
+      "prompt": "EDIT TARGET: the supplied black-and-white crab image. Keep its oval body, raised pair of claws, eyes, smile, thick smooth line style and pure white background. Correct ONLY the walking-leg count: it currently has three walking legs on each side. Redraw the lower leg arrangement to show EXACTLY FOUR clearly separated broad walking legs on the left and FOUR on the right (eight walking legs total), PLUS the two existing raised claw arms. Make all eight walking-leg tips visible and easy to count. Keep them short, chunky, rounded, with large white interiors and clear gaps. No overlap or hidden legs. Maintain a balanced symmetrical composition and generous safety margin; nothing cropped. No text, numbering, shading, colors, tiny details or background objects. This is a simple premium preschool coloring page. Preserve all other parts of this drawing."
+    },
+    {
+      "index": 24,
+      "slug": "24-octopus",
+      "label": "Octopus",
+      "version": 2,
+      "selected": false,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-d5478fb7-6edb-4518-acc7-e73d5d87e49f.png",
+      "file": "Drafts/24-octopus-v2.png",
+      "prompt": "EDIT TARGET: the supplied black-and-white octopus image. Keep the same friendly large head, eyes, smile, TWO outer upward-curling arms and smooth bold black-and-white coloring-page style. Correct the lower arms: the current image has only FIVE downward arms, giving seven total. Replace the single central downward arm with TWO separate broad downward arms, so the lower fan has EXACTLY SIX arms (three on the left of center and three on the right of center), PLUS the TWO upward-curled outer arms = EXACTLY EIGHT arms total. All eight separate rounded tips must be visible and easy to count. Make the arrangement symmetric, with six short broad downward arms separated by clear white gaps. No ninth arm, no hidden or overlapping limbs, no suckers or tiny details. Preserve spacious white interiors, clean closed contours, pure white background, square canvas and full safe margins. No text or numbers anywhere."
+    },
+    {
+      "index": 24,
+      "slug": "24-octopus",
+      "label": "Octopus",
+      "version": 3,
+      "selected": true,
+      "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-3b20ec85-0ac4-44cc-94af-db8812873350.png",
+      "file": "24-octopus.png",
+      "prompt": "Create ONE polished but very simple preschool coloring-book illustration for a premium children's mobile coloring game. STYLE REFERENCE ONLY: use the supplied apple picture solely for its clean bold black linework, smooth curves, large easy-to-color areas and uncluttered composition; do not draw an apple or fruit. Square 1:1 image, solid pure white background. Center a complete single sea creature, taking about 78% of the canvas, with generous white safety margins around every fin, leg and tail. Elegant smooth black outer contours, slightly thinner black interior lines, rounded joins, crisp print-quality edges. White uncolored interiors. Only pupils may be solid black; do not fill any body part black. Use a handful of large CLOSED coloring regions with no accidental gaps or thin slivers; keep details few and easy for ages 3-6. No colored areas, gray shading, gradients, shadows, textures, scenery, bubbles, plants, water, seabed, borders, text, numbers, logos, or watermark. Friendly recognizable anatomy, no scary expressions. All extremities fully visible.\n\nSUBJECT: a simple friendly OCTOPUS with anatomically correct EXACTLY EIGHT arms. This count is essential. Use PERFECT LEFT-RIGHT SYMMETRY: FOUR arms on the left and FOUR mirrored arms on the right, with NO arm on the central vertical axis. There MUST be a clear white V-shaped gap at the very bottom center, separating the left innermost arm from the right innermost arm. A large rounded head is above the arms, with two small black eyes and a gentle smile. Make all eight short thick arms clearly separate, generously spaced, rounded, easy to count and easy to color. Eight visible tips form a broad fan underneath the head, four to either side. Left arm tips point roughly toward 9 o'clock, 8 o'clock, 7 o'clock, 6:30; mirror them on the right at 3 o'clock, 4 o'clock, 5 o'clock, 5:30. Each arm has a wide white interior, not a thin line. Do not merge two arms. Do not draw a single central arm, seven arms, or six arms. No rows of suckers or decorative marks. Maintain the same smooth clean bold contour quality as the apple style reference, white empty background and safe margins. No numbers or diagrams."
+    }
+  ]
+}

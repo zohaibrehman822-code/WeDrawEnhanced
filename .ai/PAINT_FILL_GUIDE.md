@@ -5,12 +5,28 @@ Scene: Assets/Scenes/SampleScene2.unity
 Updated: 2026-12-19
 
 ## Scope
-- Shared coloring engine covers pictures1-20.
+- Shared coloring engine covers pictures1-40.
 - Pictures1-10: approved refined fruits with larger full-paper boards and small-region coloring.
 - Pictures11-20: accepted VegetablesV2, versioned full-board maps under Assets/WeDrawColoring/VegetablesV2/BoardsV1. Sources byte-identical to ArtPreviews/VegetablesV2.141 regions:108 main,23 optional small,10 optional backgrounds. All enclosed white components retained; >=120px interiors count for completion. Same approved ink material and88%/92% art fit as fruit boards.
-- Pictures21+ and third Drawing mode remain legacy coloring/drawing engines. Third-mode UI now lives at Canvas GuideMode Drawing Panel/Mode3Panel/ReferenceContent/BoardReference: original previews in separate card, original free-drawing RawImages inside per-picture rounded masks. Do not apply coloring artwork Align to third mode.
+- Third Drawing mode retains its original free-drawing engine. Third-mode UI now lives at Canvas GuideMode Drawing Panel/Mode3Panel/ReferenceContent/BoardReference: original previews in separate card, original free-drawing RawImages inside per-picture rounded masks. Do not apply coloring artwork Align to third mode.
 - Selection thumbnails are normal static outlines. User explicitly removed saved-color thumbnails.
 - No runtime UI/GameObject creation; original controls, audio, frames and navigation remain.
+
+## Sea Creatures21–30
+- User-approved ArtPreviews/SeaCreatures/v1 finals copied byte-identically into Assets/WeDrawColoring/SeaCreaturesV1/Sources. Crab,Fish,Jellyfish,Octopus,Shark,Small Fish,Starfish,Stingray,Turtle,Whale.
+- BoardsV1 maps768x591, same88%/92% aspect fit/ApprovedInk/3px line ownership. 101 regions: 72 required,19 small optional,10 exterior backgrounds.
+- Save IDs sea-board-v1-<id>, previousArtwork=null. Earlier incompatible legacy dat files remain unchanged; new silhouettes start fresh Paint/Fill progress. Mode3 canvas/progress remains unchanged.
+- WeDrawSeaCreatureBoardSetup.Build configures clean open SampleScene2; existing maps reused without rebaking. Uses PictureSelectionButtonMotion.m_OnClick for slot lookup. Do not rerun old vegetable tool: its20-only bridge guard and Button event lookup predate this setup.
+- Both bridges now30 inputs, normalized sea target scale;40 existing RawImage configs/previous20 inputs retained.30 static thumbnails and10 Mode3 previews updated. No runtime UI creation or production engine changes.
+- Verification/evidence: Temp/SeaCreatures/report.json,layout-report.json,15 native renders.1203 board+273 selector checks, all region/mode isolation/Undo/Redo/eraser/all brushes. Final source refs reloaded. All3 original save hashes unchanged; no Play/device build.
+
+## Animals31–40
+- Approved ArtPreviews/Animals/v1 finals copied byte-identically to Assets/WeDrawColoring/AnimalsV1/Sources. Original graph object at35 is Giraffe; names/index callbacks unchanged.
+- BoardsV1:146 regions (127 required,9 small optional,10 backgrounds),768x591 maps and same aspect-preserving88%/92% art fit/ApprovedInk. All enclosed white components retained.
+- IDs animal-board-v1-<id>, previousArtwork=null. New silhouettes start fresh Paint/Fill progress; incompatible old legacy dat files remain untouched. Mode3 canvas/progress unchanged.
+- WeDrawAnimalBoardSetup.Build handles clean open SampleScene2 with30/40 bridge refs; adds animal slots only. Old sea helper has20/30-only guard, vegetable helper20-only; do not rerun blindly after40.
+- Scene:30 thumbnails/20 inputs+meshes/10 Mode3 previews, normalized animal target magnification; no new GameObjects, no runtime engine changes. All previous30 inputs, RawImages and events unchanged.
+- Verification: Temp/Animals/report.json,layout-report.json,validation-result.json,final-verification.json;1523 native board+273 selector checks,15 corrected renders. Capture fixture respects disabled old layouts. All5 original artwork save hashes unchanged. No Play/device build.
 
 ## Artwork / Region Data
 - Approved PNGs: Assets/WeDrawColoring/FruitsV2/Sources/01-apple.png through10-pineapple.png.
@@ -28,13 +44,13 @@ Updated: 2026-12-19
 
 ## Scene Wiring / Resizing
 - Paint: Canvas Alphabet Selection/DrawingPanel/PaintReference/DrawingManager (approved cyan UI, reference2560x1440; see UI_SETUP.md). Fill: Canvas GuideMode Drawing Panel/FillModePanel/ReferenceContent/BoardReference/FillImageManager.
-- Both retain their original ColoringModeBridge and20 picture/input references. Paint original Drawings and White now live under PaintReference/BG/RoundedPaperContent (scene-authored sliced Image/Mask); original world rectangles/object references unchanged. GlossFrame renders above masked content. Fill now matches approved Paint UI: original Drawings and paper Image under ReferenceContent/BoardReference/BG/RoundedPaperContent, same494.37x302.92 bounds, frame above. GuideMode Canvas scaler unchanged; fixed2560x1440 composition uniformly fits through existing layout. Existing unwired Fill size slider is visual-only.
-- First20 inputs reference versioned board data, existing paper Paint Bounds and a scene-authored ColoringBoardMesh on the original RawImage.
+- Both retain their original ColoringModeBridge and40 picture/input references. Paint original Drawings and White now live under PaintReference/BG/RoundedPaperContent (scene-authored sliced Image/Mask); original world rectangles/object references unchanged. GlossFrame renders above masked content. Fill now matches approved Paint UI: original Drawings and paper Image under ReferenceContent/BoardReference/BG/RoundedPaperContent, same494.37x302.92 bounds, frame above. GuideMode Canvas scaler unchanged; fixed2560x1440 composition uniformly fits through existing layout. Existing unwired Fill size slider is visual-only.
+- First40 inputs reference versioned board data, existing paper Paint Bounds and a scene-authored ColoringBoardMesh on the original RawImage.
 - ColoringPictureInput aligns ink to the full paper and centers/fits the outline after layout changes.
 - ColoringBoardMesh remaps a3x3 quad grid: central art keeps its source aspect while exterior background fills the paper.
 - Pointer coordinates use the inverse of the same mapping. Brush sizing uses the canonical illustration scale.
 - Closing restores original ink texture/material/rectangle and disables the effect.
-- Pictures21+ retain legacy drawing behavior.
+- All40 Paint/Fill pictures now use configured region boards.
 - Vegetables11–20 use new static selection sprites in all3 selectors; separate WhitePaper backing,materials,rectangles and callbacks retained. Mode3 reference sprites updated at the same slots; free drawing texture unchanged. No SavedArtwork or saved-preview components.
 
 ## Runtime / Controls
