@@ -1,0 +1,26 @@
+{
+  "play": {
+    "success": true,
+    "checks": 872,
+    "cases": [
+      "Paint:5 legacy/configured brushes,eraser/white,30 rapid selections,timeScale0,stable UI count,disable/re-enable,Inspector toggle",
+      "Fill:5 legacy/configured brushes,eraser/white,30 rapid selections,timeScale0,stable UI count,disable/re-enable,Inspector toggle",
+      "Drawing:5 brushes,eraser/white,30 rapid selections,timeScale0,stable UI count,disable/re-enable,Inspector toggle"
+    ]
+  },
+  "visual": {
+    "checks": 546,
+    "centerRaycasts": 60,
+    "nativeRenders": 12,
+    "resolutions": [
+      "2560x1440",
+      "1280x720",
+      "2340x1080",
+      "1920x1440"
+    ]
+  },
+  "artworkSaves": {
+    "unchangedBeforeCleanup": 6
+  },
+  "limits": "Isolated Play/native visual tests; no full production drawing flow or device build. Summary retained from completed native tool results; Temp evidence was cleared when Unity tools disconnected."
+}

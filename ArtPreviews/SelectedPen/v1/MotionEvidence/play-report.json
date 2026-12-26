@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "checks": 1212,
+  "cases": [
+    "Paint:all brushes,eraser/white,rapid30,paused time,stable UI count,disable/re-enable,toggle,configured bridge",
+    "Fill:all brushes,eraser/white,rapid30,paused time,stable UI count,disable/re-enable,toggle,configured bridge",
+    "Drawing:all brushes,eraser/white,rapid30,paused time,stable UI count,disable/re-enable,toggle"
+  ],
+  "error": null
+}

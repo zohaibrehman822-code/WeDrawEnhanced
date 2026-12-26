@@ -1,0 +1,1 @@
+546 checks, 60 direct canvas center raycasts, 12 native renders passed

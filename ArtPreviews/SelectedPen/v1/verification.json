@@ -1,0 +1,26 @@
+{
+  "status": "PREVIEW_ONLY_AWAITING_APPROVAL",
+  "encoder": "Native WPF GIF; lossless timing/loop container metadata",
+  "files": [
+    {
+      "file": "SelectedPen-GoldenGlider.gif",
+      "width": 440,
+      "height": 180,
+      "frames": 120,
+      "fps": 25,
+      "durationSeconds": 4.8,
+      "loopCount": 0,
+      "bytes": 3391798
+    },
+    {
+      "file": "SelectedPen-GoldenGlider-Toolbar.gif",
+      "width": 440,
+      "height": 720,
+      "frames": 120,
+      "fps": 25,
+      "durationSeconds": 4.8,
+      "loopCount": 0,
+      "bytes": 14342824
+    }
+  ]
+}

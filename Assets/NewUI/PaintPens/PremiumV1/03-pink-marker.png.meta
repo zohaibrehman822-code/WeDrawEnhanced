@@ -1,0 +1,279 @@
+fileFormatVersion: 2
+guid: 52074765bd719f04a9af30f5c44845c3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4853334941121475262
+    second: 03-pink-marker_0
+  - first:
+      213: 6216823439480316807
+    second: 03-pink-marker_1
+  - first:
+      213: -5571172828380361024
+    second: 03-pink-marker_2
+  - first:
+      213: -6393110205808508944
+    second: 03-pink-marker_3
+  - first:
+      213: -4481185732786073980
+    second: 03-pink-marker_4
+  - first:
+      213: -5006904432256826953
+    second: 03-pink-marker_5
+  - first:
+      213: 7787300528767445132
+    second: 03-pink-marker_6
+  - first:
+      213: -5704060706184409597
+    second: 03-pink-marker_7
+  - first:
+      213: 7461528247446823087
+    second: 03-pink-marker_8
+  - first:
+      213: 7888304002196533370
+    second: 03-pink-marker_9
+  - first:
+      213: -4475190916788178234
+    second: 03-pink-marker_10
+  - first:
+      213: 9200441919996592385
+    second: 03-pink-marker_11
+  - first:
+      213: 7191862175071140475
+    second: 03-pink-marker_12
+  - first:
+      213: 5374998733780052639
+    second: 03-pink-marker_13
+  - first:
+      213: -8617871883840884608
+    second: 03-pink-marker_14
+  - first:
+      213: 8849403921620311505
+    second: 03-pink-marker_15
+  - first:
+      213: -8515340581161558760
+    second: 03-pink-marker_16
+  - first:
+      213: -5762586535690448140
+    second: 03-pink-marker_17
+  - first:
+      213: 5845156623394023501
+    second: 03-pink-marker_18
+  - first:
+      213: 786212740564720026
+    second: 03-pink-marker_19
+  - first:
+      213: -2479815476269251929
+    second: 03-pink-marker_20
+  - first:
+      213: 5444966601095048638
+    second: 03-pink-marker_21
+  - first:
+      213: -7153711796031683610
+    second: 03-pink-marker_22
+  - first:
+      213: -4161787557387970415
+    second: 03-pink-marker_23
+  - first:
+      213: -1140805900737225318
+    second: 03-pink-marker_24
+  - first:
+      213: 2367621139688907760
+    second: 03-pink-marker_25
+  - first:
+      213: -1238164849957856445
+    second: 03-pink-marker_26
+  - first:
+      213: -7070345163191543593
+    second: 03-pink-marker_27
+  - first:
+      213: 8019767474393679379
+    second: 03-pink-marker_28
+  - first:
+      213: -6539392503317165801
+    second: 03-pink-marker_29
+  - first:
+      213: 118632191826812735
+    second: 03-pink-marker_30
+  - first:
+      213: 4939709446438527138
+    second: 03-pink-marker_31
+  - first:
+      213: 3709067032636182903
+    second: 03-pink-marker_32
+  - first:
+      213: -4010073255546409804
+    second: 03-pink-marker_33
+  - first:
+      213: 6847105269209908554
+    second: 03-pink-marker_34
+  - first:
+      213: -851922734819594723
+    second: 03-pink-marker_35
+  - first:
+      213: -1864723055723702635
+    second: 03-pink-marker_36
+  - first:
+      213: -3742537947224058632
+    second: 03-pink-marker_37
+  - first:
+      213: 3143160386387472853
+    second: 03-pink-marker_38
+  - first:
+      213: 7284233358012798608
+    second: 03-pink-marker_39
+  - first:
+      213: -2772139982184980922
+    second: 03-pink-marker_40
+  - first:
+      213: -2801391913506750838
+    second: 03-pink-marker_41
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Paint_MarkerPink
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 209
+        width: 2012
+        height: 308
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e08345624c1857b4ab4b10440b212c6d
+      internalID: 1735161600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 61b69c6405da7174f93979490ff712d2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Paint_MarkerPink: 1735161600
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

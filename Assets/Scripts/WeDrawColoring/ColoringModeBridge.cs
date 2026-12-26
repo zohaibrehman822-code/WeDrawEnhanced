@@ -35,6 +35,8 @@ namespace WeDraw.Coloring
         }
 
         public bool OwnsDrawing { get; private set; }
+        public ColoringBrush SelectedBrush => selectedBrush;
+        public bool IsErasing => erasing;
         public ColoringPictureInput ActiveInput => activeInput;
         public ColoringSurface Surface => surface;
         public bool InteractionAllowed
@@ -176,6 +178,8 @@ namespace WeDraw.Coloring
 
         void Highlight()
         {
+            // The shared selection presenter owns pen movement when configured.
+            if(GetComponentInParent<SelectedPenGoldenGlider>() != null)return;
             var buttons = legacyPaint != null ? legacyPaint.brushButtons : legacyFill.brushButtons;
             int active = (int)selectedBrush;
             // Existing button order is Solid, Crayon, Marker, Spray, Pencil.

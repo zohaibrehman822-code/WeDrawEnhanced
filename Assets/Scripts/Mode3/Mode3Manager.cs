@@ -51,6 +51,7 @@ public class Mode3Manager : MonoBehaviour
     [Header("Brush Settings")]
     public Color brushColor = Color.black;
     public BrushType currentBrush = BrushType.Solid;
+    public bool IsEraserSelected { get; private set; }
 
     [Header("Brush Tuning")]
     [SerializeField] private float sprayDensityMultiplier = 1f;
@@ -689,7 +690,7 @@ public class Mode3Manager : MonoBehaviour
     // PUBLIC API
     // =========================================================================
 
-    public void SetBrushColor(Color color) => brushColor = color;
+    public void SetBrushColor(Color color) { IsEraserSelected = false; brushColor = color; }
 
     public void ClearCanvas()
     {
@@ -716,6 +717,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void UseEraser()
     {
+        IsEraserSelected = true;
         currentBrush = BrushType.Solid;
         brushColor = Color.white;
         HighlightActiveBrush(0);
@@ -728,6 +730,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void SetBrushToNone()
     {
+        IsEraserSelected = false;
         currentBrush = BrushType.None;
         if (soundManager != null) { soundManager.allowBrushingSound = false; soundManager.StopBrushingSound(); }
         HighlightActiveBrush(-1);
@@ -735,6 +738,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void SetBrushToSolid()
     {
+        IsEraserSelected = false;
         brushColor = Color.red;
         currentBrush = BrushType.Solid;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -743,6 +747,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void SetBrushToCrayon()
     {
+        IsEraserSelected = false;
         brushColor = Color.cyan;
         currentBrush = BrushType.Crayon;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -751,6 +756,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void SetBrushToMarker()
     {
+        IsEraserSelected = false;
         brushColor = new Color(1f, 0.4f, 0.7f);
         currentBrush = BrushType.Marker;
         if (soundManager != null) soundManager.allowBrushingSound = true;
@@ -759,6 +765,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void SetBrushToSpray()
     {
+        IsEraserSelected = false;
         brushColor = Color.green;
         currentBrush = BrushType.Spray;
         sprayDensityMultiplier = Application.isMobilePlatform ? 0.75f : 1.1f;
@@ -769,6 +776,7 @@ public class Mode3Manager : MonoBehaviour
 
     public void SetBrushToPencil()
     {
+        IsEraserSelected = false;
         brushColor = Color.yellow;
         currentBrush = BrushType.Pencil;
         pencilScratchinessMultiplier = Application.isMobilePlatform ? 0.8f : 0.6f;
@@ -862,6 +870,8 @@ public class Mode3Manager : MonoBehaviour
 
     private void HighlightActiveBrush(int activeIndex)
     {
+            // The shared selection presenter owns pen movement when configured.
+            if(GetComponentInParent<SelectedPenGoldenGlider>() != null)return;
         for (int i = 0; i < brushButtons.Length; i++)
         {
             if (brushButtons[i] == null) continue;

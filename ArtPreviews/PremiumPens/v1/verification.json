@@ -1,0 +1,72 @@
+{
+  "count": 5,
+  "status": "PREVIEW_ONLY_AWAITING_USER_APPROVAL",
+  "note": "Original RGBA pixels preserved. Some corners contain alpha1/255 (nearly transparent); no cleanup/cropping performed.",
+  "files": [
+    {
+      "file": "01-red-brush.png",
+      "width": 2172,
+      "pixelFormat": "Format32bppArgb",
+      "byteIdentical": true,
+      "cornerAlpha": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "height": 724
+    },
+    {
+      "file": "02-blue-crayon.png",
+      "width": 2079,
+      "pixelFormat": "Format32bppArgb",
+      "byteIdentical": true,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 756
+    },
+    {
+      "file": "03-pink-marker.png",
+      "width": 2149,
+      "pixelFormat": "Format32bppArgb",
+      "byteIdentical": true,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 732
+    },
+    {
+      "file": "04-green-pencil.png",
+      "width": 2172,
+      "pixelFormat": "Format32bppArgb",
+      "byteIdentical": true,
+      "cornerAlpha": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "height": 724
+    },
+    {
+      "file": "05-yellow-crayon.png",
+      "width": 2172,
+      "pixelFormat": "Format32bppArgb",
+      "byteIdentical": true,
+      "cornerAlpha": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "height": 724
+    }
+  ]
+}

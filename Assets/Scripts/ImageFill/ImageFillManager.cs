@@ -821,6 +821,8 @@ public class ImageFillManager : MonoBehaviour
 
     private void HighlightActiveBrush(int activeIndex)
     {
+            // The shared selection presenter owns pen movement when configured.
+            if(GetComponentInParent<SelectedPenGoldenGlider>() != null)return;
         if (brushButtons == null || brushButtons.Length == 0) return;
         for (int i = 0; i < brushButtons.Length; i++)
         {

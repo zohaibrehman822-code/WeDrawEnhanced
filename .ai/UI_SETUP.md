@@ -261,7 +261,7 @@ Editor menu: Tools/WeDraw/Anchor First Three Drawing Panels. Initial authoring r
 Verified all3 modes at2560x1440,1280x720,2340x1080:378 edge rects,81 control hits, no aspect drift. Evidence Temp/EdgeAnchors; backup Temp/restore/EdgeAnchors. Physical-device/notch tests not performed.
 
 ## Shared approved brushes (2026-12-18)
-All3 modes now use PaintPens/ApprovedTools.png sprites with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
+All3 modes now use PaintPens/PremiumV1 named sprites (source PNGs approved2026-12-26) with identical mapping by button name: Solid=Paint_Brush, Crayon=Paint_CrayonBlue, Spray=Paint_PencilGreen, Marker=Paint_MarkerPink, Pencil=Paint_CrayonYellow. Color Fill/Drawing received sprite-reference-only replacements; existing sizes, anchors, offsets and behavior retained. Both native wide toolbar previews checked. Scene diff exactly10 m_Sprite lines.
 
 
 
@@ -353,3 +353,24 @@ White side gutters are removed by fitting ArtworkFrame itself around the full li
 
 ### Level Complete premium motion
 LevelCompletePanel now has6 serialized motion pieces/CanvasGroups. Opening .78s card pop/rise →title/subtitle→drawing slot→Replay/Next/Close; tap squash/release plus reverse exit .515s. Root/group locks prevent competing taps. Next retains the opaque background until source navigation hides its live texture, then fades .22s. All authored poses restored on hide. Inspector exposes global/tap toggles,timing,easing,offsets,scales and overshoot. Original drawing fit/layout/sprites/events unchanged. 523 isolated Play assertions +4-size native pose checks passed; real-clock pause smoke interrupted,not counted as pass. Temp/LevelCompleteMotion evidence.
+
+
+## Premium pen sprite replacement (2026-12-26)
+- Paint/Fill/Mode3 use5 transparent approved PNGs in Assets/NewUI/PaintPens/PremiumV1; original ApprovedTools.png/meta retained unchanged. Source bytes/alpha match ArtPreviews/PremiumPens/v1. Full prompts/source paths in preview manifest; no raster edits.
+- One named Sprite Editor slice per PNG uses content bounds+8px edge padding; provider registers stable name/ID pairs. Metadata removes empty canvas margins while keeping visible tips/ends.4096 max/uncompressed/bilinear/no mipmaps/no readable CPU copy; no silent source resizing.
+-15 existing Image.sprite refs only; preserveAspect=true/Simple unchanged, all original rects/anchors/scales/hit bounds/selection offsets/buttons/controller config untouched. Mapping above remains unchanged. No runtime changes.
+- Persistent authoring: WeDrawPremiumPensSetup.Build on clean SampleScene2 (menu wrapper ApplyMenu); original sprite IDs remain stable on rerun. QA helper archived outside Assets.
+-543 native checks,60 center raycasts,12 renders at4 landscape/tablet sizes; final saved15 refs reloaded,Console0 errors. Native geometry ratios prove no stretch and all pen quads onscreen. Existing2308 RectTransforms/377 Buttons/122 RawImages/11 controller configs unchanged. Exactly15 source m_Sprite lines changed. No Play/device build test. Evidence Temp/PremiumPens; backup Temp/restore/PremiumPens; durable applied preview ArtPreviews/PremiumPens/v1/Applied-Paint-2560x1440.png.
+
+
+## Selected-pen Golden Glider (2026-12-26)
+- First3 drawing panels each have SelectedPenGoldenGlider.15 existing pen Buttons each own preauthored PenSelectionFX root with3 non-raycast halo Images and1 non-raycast glider Image. Roots inactive in serialized scene; controller shows only actual selected index. Existing pen movement carries children automatically.
+- Shader/material templates Assets/NewUI/PaintPens/GoldenGlider; preserves sprite aspect, clips gloss/twinkles to alpha, supports UI stencil/rect clipping and tint. One owned runtime material per active controller; independent DOTween cycle2.4s/sweep1.25s. Cleanup restores templates and kills loop on disable/destroy. Inspector settings exposed. No runtime UI creation.
+- Actual configured/legacy brush state observed without changing Button actions. Read-only bridge queries and semantic eraser flags distinguish eraser from white paint. No drawing algorithms changed. Source pen importer filters Button Images to ignore overlays.
+-872 isolated Play assertions +546 native visual checks/60 center hits/12 renders passed;6 save hashes unchanged.18 prior scene blocks changed only child/component lists +273 new blocks, original sprites/layout/events retained. QA archived outside Assets. No full production drawing/device test. Durable summary/scope ArtPreviews/SelectedPen/v1/AppliedEvidence; final serialized normalization static-verified after Unity connector disconnected.
+
+
+## Selected-pen slide and scale (2026-12-26)
+- SelectedPenGoldenGlider also owns original inner pen transforms. SelectedScale1.2,SelectedSlideDistance64 local units left,SelectionDuration.28,OutCubic slide/OutBack scale(.5 overshoot). All poses cached once/restored on disable; each pen owns its motion sequence, previous pen returns normally, rapid retargets kill only owned sequences.
+- Existing managers/bridge Highlight methods skip their coroutines when presenter configured, so no competing writers; outer screen-entrance Slot animations remain independent. Glider/halos inherit pen transform. Inspector motion toggle/settings independent from glider toggle. No new scene UI or sprite changes.
+-1212 isolated Play assertions +546 native visual checks/60 raycasts/12 renders at4 ratios passed. QA with physical input disabled prevents mouse-hover interference. Captures/reports in ArtPreviews/SelectedPen/v1/MotionEvidence; helpers removed from Assets. No device build/full production flow test.

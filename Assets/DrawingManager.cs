@@ -42,6 +42,7 @@ public class DrawingManager : MonoBehaviour
     [Header("Brush Settings")]
     public Color brushColor = Color.black;
     public BrushType currentBrush = BrushType.Solid;
+    public bool IsEraserSelected { get; private set; }
 
     // --- OPTIMIZATION FIELDS ---
     private Color[] drawingPixels;
@@ -802,12 +803,14 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushColor(Color color)
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectColor(color); return; }
         brushColor = color;
     }
 
     public void SetBrushToNone()
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.Suspend(); return; }
         currentBrush = BrushType.None;
         if (soundManager != null)
@@ -822,6 +825,7 @@ public class DrawingManager : MonoBehaviour
     // re-enabled so the eraser always works regardless of prior state.
     public void UseEraser()
     {
+        IsEraserSelected = true;
         if (UsesColoringEngine) { ColoringBridge.SelectEraser(); return; }
         brushColor = Color.white;
         if (currentBrush == BrushType.None)
@@ -946,6 +950,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToSolid()
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Solid); return; }
         brushColor = Color.red;
         currentBrush = BrushType.Solid;
@@ -955,6 +960,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToCrayon()
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Crayon); return; }
         brushColor = Color.cyan;
         currentBrush = BrushType.Crayon;
@@ -964,6 +970,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToMarker()
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Marker); return; }
         brushColor = new Color(1f, 0.4f, 0.7f);
         currentBrush = BrushType.Marker;
@@ -973,6 +980,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToSpray()
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Spray); return; }
         brushColor = Color.green;
         currentBrush = BrushType.Spray;
@@ -982,6 +990,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToPencil()
     {
+        IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Pencil); return; }
         brushColor = Color.yellow;
         currentBrush = BrushType.Pencil;
@@ -996,6 +1005,8 @@ public class DrawingManager : MonoBehaviour
 
     private void HighlightActiveBrush(int activeIndex)
     {
+            // The shared selection presenter owns pen movement when configured.
+            if(GetComponentInParent<SelectedPenGoldenGlider>() != null)return;
         for (int i = 0; i < brushButtons.Length; i++)
         {
             if (brushButtons[i] == null) continue;

@@ -1,0 +1,6 @@
+{
+  "success": false,
+  "checks": 291,
+  "cases": [],
+  "error": "System.Exception: Wrong active pen: 3 expected 0\r\n  at SelectedPenMotionQA.Check (System.Boolean ok, System.String why) [0x00016] in M:\\FunsolUnity\\WeDrawEnhanced\\Assets\\Scripts\\UI\\Editor\\SelectedPenMotionQA.cs:56 \r\n  at SelectedPenMotionQA.Verify (SelectedPenGoldenGlider state, System.Int32 expected) [0x00000] in M:\\FunsolUnity\\WeDrawEnhanced\\Assets\\Scripts\\UI\\Editor\\SelectedPenMotionQA.cs:104 \r\n  at SelectedPenMotionQA+<Checks>d__20.MoveNext () [0x005a2] in M:\\FunsolUnity\\WeDrawEnhanced\\Assets\\Scripts\\UI\\Editor\\SelectedPenMotionQA.cs:151 \r\n  at SelectedPenMotionQA.Step () [0x00039] in M:\\FunsolUnity\\WeDrawEnhanced\\Assets\\Scripts\\UI\\Editor\\SelectedPenMotionQA.cs:92 "
+}
