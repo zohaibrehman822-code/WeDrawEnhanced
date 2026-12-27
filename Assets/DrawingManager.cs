@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using WeDraw.Coloring;
 using UnityEngine.UI;
 
 public class DrawingManager : MonoBehaviour
@@ -41,6 +42,7 @@ public class DrawingManager : MonoBehaviour
 
     [Header("Brush Settings")]
     public Color brushColor = Color.black;
+    [Tooltip("Saved slots: Solid = Paint, Crayon = Marker, Marker = Pastel, Spray = Pencil, Pencil = Crayon.")]
     public BrushType currentBrush = BrushType.Solid;
     public bool IsEraserSelected { get; private set; }
 
@@ -93,6 +95,7 @@ public class DrawingManager : MonoBehaviour
     private Stack<List<PixelChange>> undoStack = new Stack<List<PixelChange>>();
     private Dictionary<int, Color> currentStrokeSnapshot = new Dictionary<int, Color>();
     private bool isDrawingStroke = false;
+    readonly KidsBrushStroke strokeInk = new KidsBrushStroke();
     // ─────────────────────────────────────────────────────────────────────
 
     // Bump when binary save format changes
@@ -135,6 +138,7 @@ public class DrawingManager : MonoBehaviour
         boundaryMaskReady = false;
         undoStack.Clear();
         currentStrokeSnapshot.Clear();
+        strokeInk.Clear();
         isDrawingStroke = false;
         lastDrawPos = null;
 
@@ -251,6 +255,7 @@ public class DrawingManager : MonoBehaviour
 
         undoStack.Clear();
         currentStrokeSnapshot.Clear();
+        strokeInk.Clear();
         isDrawingStroke = false;
         boundaryMaskReady = false;
 
@@ -406,6 +411,7 @@ public class DrawingManager : MonoBehaviour
                 if (!isDrawingStroke)
                 {
                     currentStrokeSnapshot.Clear();
+                    strokeInk.Clear();
                     isDrawingStroke = true;
                 }
 
@@ -421,7 +427,10 @@ public class DrawingManager : MonoBehaviour
                 {
                     Vector2 prev = lastDrawPos.Value;
                     float distance = Vector2.Distance(prev, curr);
-                    int steps = Mathf.Min(Mathf.CeilToInt(distance * 2), 10);
+                    float nibRadius = Mathf.Max(1f, brushSizeSlider.value * (Application.isMobilePlatform ? .5f : 1f));
+                    if (!IsEraserSelected) nibRadius *= KidsBrushTexture.RadiusScale(KidsBrushTexture.FromSlot((int)currentBrush - 1));
+                    float unitsPerPixel = Mathf.Min(drawingRect.rect.width / drawingTexture.width, drawingRect.rect.height / drawingTexture.height);
+                    int steps = Mathf.Max(1, Mathf.CeilToInt(distance / Mathf.Max(.25f, nibRadius * unitsPerPixel * .3f)));
 
                     for (int i = 0; i <= steps; i++)
                     {
@@ -465,6 +474,7 @@ public class DrawingManager : MonoBehaviour
         if (currentStrokeSnapshot.Count < 5)
         {
             currentStrokeSnapshot.Clear();
+            strokeInk.Clear();
             isDrawingStroke = false;
             return;
         }
@@ -475,6 +485,7 @@ public class DrawingManager : MonoBehaviour
 
         undoStack.Push(changes);
         currentStrokeSnapshot.Clear();
+        strokeInk.Clear();
         isDrawingStroke = false;
 
         SaveDrawingState(PlayerPrefs.GetInt("DrawingImage", 0));
@@ -489,23 +500,10 @@ public class DrawingManager : MonoBehaviour
 
     void DrawCircleAt(Vector2 localPos)
     {
-        float normalizedX = (localPos.x + drawingRect.rect.width / 2f) / drawingRect.rect.width;
-        float normalizedY = (localPos.y + drawingRect.rect.height / 2f) / drawingRect.rect.height;
-
-        int centerX = Mathf.RoundToInt(normalizedX * drawingTexture.width);
-        int centerY = Mathf.RoundToInt(normalizedY * drawingTexture.height);
-        int radius = Mathf.RoundToInt(
-            brushSizeSlider.value * (Application.isMobilePlatform ? 0.5f : 1f));
-
-        switch (currentBrush)
-        {
-            case BrushType.None: return;
-            case BrushType.Solid: DrawSolidBrush(centerX, centerY, radius); return;
-            case BrushType.Crayon: DrawCrayonBrush(centerX, centerY, radius); return;
-            case BrushType.Marker: DrawMarkerBrush(centerX, centerY, radius); return;
-            case BrushType.Pencil: DrawPencilBrush(centerX, centerY, radius); return;
-            case BrushType.Spray: DrawSprayBrush(centerX, centerY, radius); return;
-        }
+        if (presentationBlocked || awaitPointerRelease || currentBrush == BrushType.None) return;
+        float centerX = (localPos.x / drawingRect.rect.width + .5f) * drawingTexture.width;
+        float centerY = (localPos.y / drawingRect.rect.height + .5f) * drawingTexture.height;
+        DrawKidsBrush(centerX, centerY, brushSizeSlider.value * (Application.isMobilePlatform ? .5f : 1f), KidsBrushTexture.FromSlot((int)currentBrush - 1));
     }
 
     int GetIndex(int x, int y) => y * drawingTexture.width + x;
@@ -516,113 +514,60 @@ public class DrawingManager : MonoBehaviour
             currentStrokeSnapshot[index] = drawingPixels[index];
     }
 
-    void DrawSolidBrush(int centerX, int centerY, int radius)
+    void FinishKidsStroke()
     {
-        for (int x = -radius; x <= radius; x++)
-            for (int y = -radius; y <= radius; y++)
+        if (isDrawingStroke) CommitStroke();
+        lastDrawPos = null;
+        strokeInk.Clear();
+    }
+
+    void DrawKidsBrush(float centerX, float centerY, float radius, KidsBrushMedium medium)
+    {
+        radius = Mathf.Max(1f, radius * (IsEraserSelected ? 1f : KidsBrushTexture.RadiusScale(medium)));
+        strokeInk.BeginSample(new Vector2(centerX, centerY), radius);
+        int width = drawingTexture.width, height = drawingTexture.height;
+        for (int py = Mathf.Max(0, Mathf.FloorToInt(centerY - radius)); py <= Mathf.Min(height - 1, Mathf.CeilToInt(centerY + radius)); py++)
+            for (int px = Mathf.Max(0, Mathf.FloorToInt(centerX - radius)); px <= Mathf.Min(width - 1, Mathf.CeilToInt(centerX + radius)); px++)
             {
-                if (x * x + y * y > radius * radius) continue;
-                int px = Mathf.Clamp(centerX + x, 0, drawingTexture.width - 1);
-                int py = Mathf.Clamp(centerY + y, 0, drawingTexture.height - 1);
+                float dx = (px - centerX) / radius, dy = (py - centerY) / radius;
+                float distance = Mathf.Sqrt(dx * dx + dy * dy);
+                if (distance > 1f) continue;
                 if (!IsInsideBoundary(px, py)) continue;
                 int index = GetIndex(px, py);
-                SnapshotPixel(index);
-                drawingPixels[index] = brushColor;
+                if (IsEraserSelected)
+                {
+                    SnapshotPixel(index); drawingPixels[index] = Color.white;
+                    continue;
+                }
+                float coverage = KidsBrushTexture.Coverage(medium, px, py, distance, radius);
+                if (!strokeInk.TryPaint(index, drawingPixels[index], brushColor, coverage, medium, out Color next)) continue;
+                SnapshotPixel(index); drawingPixels[index] = next;
             }
+    }
+
+    void DrawSolidBrush(int centerX, int centerY, int radius)
+    {
+        DrawKidsBrush(centerX, centerY, radius, KidsBrushTexture.FromSlot(0));
     }
 
     void DrawCrayonBrush(int centerX, int centerY, int radius)
     {
-        float baseOpacity = 0.40f;
-        float noiseChance = 0.45f;
-        float sparkleChance = 0.08f;
-
-        for (int x = -radius; x <= radius; x++)
-            for (int y = -radius; y <= radius; y++)
-            {
-                float distSq = x * x + y * y;
-                if (distSq > radius * radius) continue;
-                if (Random.value > noiseChance) continue;
-                int px = Mathf.Clamp(centerX + x, 0, drawingTexture.width - 1);
-                int py = Mathf.Clamp(centerY + y, 0, drawingTexture.height - 1);
-                if (!IsInsideBoundary(px, py)) continue;
-                int index = GetIndex(px, py);
-                SnapshotPixel(index);
-                Color existing = drawingPixels[index];
-                float opacity = baseOpacity + Random.Range(-0.1f, 0.1f);
-                Color finalColor = Color.Lerp(existing, brushColor, opacity);
-                Color.RGBToHSV(finalColor, out float h, out float s, out float v);
-                v = Mathf.Clamp01(v + Random.Range(-0.04f, 0.04f));
-                finalColor = Color.HSVToRGB(h, s, v);
-                if (Random.value < sparkleChance)
-                    finalColor = Color.Lerp(finalColor, Color.white, Random.Range(0.5f, 0.9f));
-                drawingPixels[index] = finalColor;
-            }
+        DrawKidsBrush(centerX, centerY, radius, KidsBrushTexture.FromSlot(1));
     }
 
     void DrawMarkerBrush(int centerX, int centerY, int radius)
     {
-        float markerOpacity = 0.35f;
-        float softEdgeAmount = 0.4f;
-
-        for (int x = -radius; x <= radius; x++)
-            for (int y = -radius; y <= radius; y++)
-            {
-                float distSq = x * x + y * y;
-                if (distSq > radius * radius) continue;
-                int px = Mathf.Clamp(centerX + x, 0, drawingTexture.width - 1);
-                int py = Mathf.Clamp(centerY + y, 0, drawingTexture.height - 1);
-                if (!IsInsideBoundary(px, py)) continue;
-                int index = GetIndex(px, py);
-                SnapshotPixel(index);
-                Color existing = drawingPixels[index];
-                float blendFactor = markerOpacity;
-                float distance = Mathf.Sqrt(distSq);
-                if (distance > radius * (1f - softEdgeAmount))
-                    blendFactor *= 1f - ((distance - radius * (1f - softEdgeAmount)) / (radius * softEdgeAmount));
-                drawingPixels[index] = Color.Lerp(existing, brushColor, Mathf.Clamp01(blendFactor));
-            }
+        DrawKidsBrush(centerX, centerY, radius, KidsBrushTexture.FromSlot(2));
     }
 
     void DrawPencilBrush(int centerX, int centerY, int radius)
     {
-        float pencilOpacity = 0.18f;
-        float skipChance = 0.25f;
-
-        for (int x = -radius; x <= radius; x++)
-            for (int y = -radius; y <= radius; y++)
-            {
-                float distSq = x * x + y * y;
-                if (distSq > radius * radius) continue;
-                if (Random.value < skipChance) continue;
-                int px = Mathf.Clamp(centerX + x, 0, drawingTexture.width - 1);
-                int py = Mathf.Clamp(centerY + y, 0, drawingTexture.height - 1);
-                if (!IsInsideBoundary(px, py)) continue;
-                int index = GetIndex(px, py);
-                SnapshotPixel(index);
-                Color existing = drawingPixels[index];
-                float falloff = Mathf.SmoothStep(1f, 0.3f, Mathf.Sqrt(distSq) / radius);
-                drawingPixels[index] = Color.Lerp(existing, brushColor, pencilOpacity * falloff);
-            }
+        DrawKidsBrush(centerX, centerY, radius, KidsBrushTexture.FromSlot(4));
     }
 
     void DrawSprayBrush(int centerX, int centerY, int radius)
     {
-        int sprayCount = radius * (Application.isMobilePlatform ? 6 : 10);
-        float baseOpacity = 0.2f;
-
-        for (int i = 0; i < sprayCount; i++)
-        {
-            Vector2 offset = Random.insideUnitCircle * radius;
-            float dist = offset.magnitude / radius;
-            float falloff = Mathf.SmoothStep(1f, 0f, dist);
-            int px = Mathf.Clamp(centerX + Mathf.RoundToInt(offset.x), 0, drawingTexture.width - 1);
-            int py = Mathf.Clamp(centerY + Mathf.RoundToInt(offset.y), 0, drawingTexture.height - 1);
-            if (!IsInsideBoundary(px, py)) continue;
-            int index = GetIndex(px, py);
-            SnapshotPixel(index);
-            drawingPixels[index] = Color.Lerp(drawingPixels[index], brushColor, baseOpacity * falloff);
-        }
+        DrawKidsBrush(centerX, centerY, radius, KidsBrushTexture.FromSlot(3));
     }
 
 
@@ -803,6 +748,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushColor(Color color)
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectColor(color); return; }
         brushColor = color;
@@ -810,6 +756,7 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToNone()
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.Suspend(); return; }
         currentBrush = BrushType.None;
@@ -825,6 +772,7 @@ public class DrawingManager : MonoBehaviour
     // re-enabled so the eraser always works regardless of prior state.
     public void UseEraser()
     {
+        FinishKidsStroke();
         IsEraserSelected = true;
         if (UsesColoringEngine) { ColoringBridge.SelectEraser(); return; }
         brushColor = Color.white;
@@ -950,9 +898,10 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToSolid()
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Solid); return; }
-        brushColor = Color.red;
+        brushColor = KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(0));
         currentBrush = BrushType.Solid;
         if (soundManager != null) soundManager.allowBrushingSound = true;
         HighlightActiveBrush((int)BrushType.Solid - 1);
@@ -960,9 +909,10 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToCrayon()
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Crayon); return; }
-        brushColor = Color.cyan;
+        brushColor = KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(1));
         currentBrush = BrushType.Crayon;
         if (soundManager != null) soundManager.allowBrushingSound = true;
         HighlightActiveBrush((int)BrushType.Crayon - 1);
@@ -970,9 +920,10 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToMarker()
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Marker); return; }
-        brushColor = new Color(1f, 0.4f, 0.7f);
+        brushColor = KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(2));
         currentBrush = BrushType.Marker;
         if (soundManager != null) soundManager.allowBrushingSound = true;
         HighlightActiveBrush((int)BrushType.Marker - 1);
@@ -980,9 +931,10 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToSpray()
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Spray); return; }
-        brushColor = Color.green;
+        brushColor = KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(3));
         currentBrush = BrushType.Spray;
         if (soundManager != null) soundManager.allowBrushingSound = true;
         HighlightActiveBrush((int)BrushType.Spray - 1);
@@ -990,9 +942,10 @@ public class DrawingManager : MonoBehaviour
 
     public void SetBrushToPencil()
     {
+        FinishKidsStroke();
         IsEraserSelected = false;
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Pencil); return; }
-        brushColor = Color.yellow;
+        brushColor = KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(4));
         currentBrush = BrushType.Pencil;
         if (soundManager != null) soundManager.allowBrushingSound = true;
         HighlightActiveBrush((int)BrushType.Pencil - 1);

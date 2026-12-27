@@ -374,3 +374,9 @@ LevelCompletePanel now has6 serialized motion pieces/CanvasGroups. Opening .78s 
 - SelectedPenGoldenGlider also owns original inner pen transforms. SelectedScale1.2,SelectedSlideDistance64 local units left,SelectionDuration.28,OutCubic slide/OutBack scale(.5 overshoot). All poses cached once/restored on disable; each pen owns its motion sequence, previous pen returns normally, rapid retargets kill only owned sequences.
 - Existing managers/bridge Highlight methods skip their coroutines when presenter configured, so no competing writers; outer screen-entrance Slot animations remain independent. Glider/halos inherit pen transform. Inspector motion toggle/settings independent from glider toggle. No new scene UI or sprite changes.
 -1212 isolated Play assertions +546 native visual checks/60 raycasts/12 renders at4 ratios passed. QA with physical input disabled prevents mouse-hover interference. Captures/reports in ArtPreviews/SelectedPen/v1/MotionEvidence; helpers removed from Assets. No device build/full production flow test.
+
+## Smooth kids brush presets
+- Paint, Color Fill and free Drawing use KidsBrushTexture/KidsBrushStroke: rounded dense strokes, subtle grain, preview-matched defaults and stable stationary ink; marker loop revisits can layer.
+- Five swatches per palette now match approved kids defaults: paint red #F72320, marker blue #0190FD, pastel pink #FD53A1, pencil green #5AC42D, crayon yellow #FDD40B. Exactly 15 Image.m_Color lines changed in SampleScene2; other 60 swatches, authored poses/actions and all selection/entrance motion retained.
+- Legacy pen slot names/enum values remain Solid, Crayon(or Fill Glitter), Marker, Spray, Pencil. Later manual colour selection keeps the medium. Free Drawing renders the first validated tap immediately.
+- ArtPreviews/KidsBrushes/README.md contains the current actual Unity preview, approved concept, tests and limits.

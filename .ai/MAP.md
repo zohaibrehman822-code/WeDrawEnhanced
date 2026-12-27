@@ -92,3 +92,7 @@
 - Paint drawing-screen motion: Assets/Scripts/UI/PaintScreenAnimationController.cs + PaintScreenNavigation.cs; input gates in Assets/DrawingManager.cs and Assets/Scripts/WeDrawColoring/ColoringModeBridge.cs. Only Canvas Alphabet Selection/DrawingPanel wired. See UI_SETUP.md.
 
 - Fill/Drawing screen presentation: shared PaintScreenAnimationController and PaintScreenNavigation now also wired on Canvas GuideMode Drawing Panel/FillModePanel andMode3Panel. Input gates in ImageFillManager/Mode3Manager;optional companionArt handles static reference preview. See UI_SETUP.md.
+
+## Smooth kids brushes
+- Assets/Scripts/WeDrawColoring/KidsBrushTexture.cs: five media, preview-matched defaults, round nib AA and KidsBrushStroke coverage/marker overlap cache; integrated with Paint/Fill/free Drawing.
+- ArtPreviews/KidsBrushes/README.md: current approved concept, native renderer preview, exact preset/swatch mapping and focused verification.

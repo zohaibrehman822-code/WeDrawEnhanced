@@ -1,0 +1,54 @@
+var flags=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Public;
+var results=new System.Collections.Generic.List<string>(); int checks=0;
+foreach(var p in UnityEngine.Resources.FindObjectsOfTypeAll<SatinPaletteSelection>()){
+ if(!p.gameObject.scene.IsValid())continue;
+ var so=new UnityEditor.SerializedObject(p);
+ var paint=so.FindProperty("painting").objectReferenceValue as DrawingManager;
+ var fill=so.FindProperty("filling").objectReferenceValue as ImageFillManager;
+ var draw=so.FindProperty("drawing").objectReferenceValue as Mode3Manager;
+ var bridge=so.FindProperty("coloring").objectReferenceValue as WeDraw.Coloring.ColoringModeBridge;
+ var buttons=paint!=null?paint.brushButtons:fill!=null?fill.brushButtons:draw.brushButtons;
+ bool active=p.gameObject.activeSelf;
+ var disabled=new System.Collections.Generic.List<UnityEngine.MonoBehaviour>();
+ foreach(var m in p.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true))
+  if(m.enabled&&m!=p&&!(m is UnityEngine.EventSystems.UIBehaviour)){m.enabled=false;disabled.Add(m);}
+ try{
+  p.gameObject.SetActive(true);
+  typeof(SatinPaletteSelection).GetMethod("CapturePoses",flags).Invoke(p,null);
+  var custom=so.FindProperty("swatches").GetArrayElementAtIndex(5).FindPropertyRelative("button").objectReferenceValue as UnityEngine.UI.Button;
+  UnityEngine.MonoBehaviour helper=custom.GetComponent<ColorButton>();
+  if(helper==null)helper=custom.GetComponent<ColorButtonFillMode>();
+  if(helper==null)helper=custom.GetComponent<Mode3ColorButton>();
+  if(helper==null)throw new System.Exception("Missing palette colour helper");
+  helper.GetType().GetMethod("Start",flags).Invoke(helper,null);
+  int branches=bridge!=null?2:1;
+  for(int branch=0;branch<branches;branch++){
+   if(bridge!=null)typeof(WeDraw.Coloring.ColoringModeBridge).GetField("<OwnsDrawing>k__BackingField",flags).SetValue(bridge,branch==1);
+   for(int slot=0;slot<5;slot++){
+    buttons[slot].GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+    var expected=WeDraw.Coloring.KidsBrushTexture.DefaultColor(WeDraw.Coloring.KidsBrushTexture.FromSlot(slot));
+    var actual=paint!=null?paint.brushColor:fill!=null?fill.brushColor:draw.brushColor;
+    if(actual!=expected)throw new System.Exception("Wrong default "+p.name+"/"+branch+"/"+slot); checks++;
+    p.RefreshSelection();
+    if(p.ActiveSwatchIndex<0)throw new System.Exception("No selected swatch "+p.name+"/"+slot); checks++;
+    var sw=so.FindProperty("swatches").GetArrayElementAtIndex(p.ActiveSwatchIndex);
+    var image=sw.FindPropertyRelative("colourSource").objectReferenceValue as UnityEngine.UI.Image;
+    if(image.color!=expected)throw new System.Exception("Swatch mismatch"); checks++;
+    int oldTool=paint!=null?(int)paint.currentBrush:fill!=null?(int)fill.currentMarkerType:(int)draw.currentBrush;
+    custom.onClick.Invoke();
+    int tool=paint!=null?(int)paint.currentBrush:fill!=null?(int)fill.currentMarkerType:(int)draw.currentBrush;
+    if(tool!=oldTool)throw new System.Exception("Palette changed medium"); checks++;
+    actual=paint!=null?paint.brushColor:fill!=null?fill.brushColor:draw.brushColor;
+    var target=custom.GetComponent<UnityEngine.UI.Image>();
+    if(actual!=target.color)throw new System.Exception("Manual colour failed "+p.name); checks++;
+   }
+   results.Add(p.name+" "+(branch==1?"configured":"legacy")+": 5 pen defaults, palette highlights and custom colours PASS");
+  }
+ }finally{
+  if(bridge!=null)typeof(WeDraw.Coloring.ColoringModeBridge).GetField("<OwnsDrawing>k__BackingField",flags).SetValue(bridge,false);
+  p.gameObject.SetActive(active);foreach(var m in disabled)m.enabled=true;
+ }
+}
+if(checks!=125)throw new System.Exception("Expected 125 checks; got "+checks);
+var result=checks+" live selection checks PASS\n"+string.Join("\n",results);
+System.IO.File.WriteAllText("ArtPreviews/KidsBrushes/LiveSelections.txt",result);return result;

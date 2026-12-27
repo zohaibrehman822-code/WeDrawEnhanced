@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace WeDraw.Coloring
 {
+    // Serialized slot names retained; KidsBrushTexture maps these to the visible media.
     public enum ColoringBrush { Solid, Crayon, Spray, Marker, Pencil }
 
     // Shared region-locked painting/tap-fill backend; it creates no UI objects.
@@ -19,8 +20,8 @@ namespace WeDraw.Coloring
         readonly bool fillMode;
         readonly Color32[] pixels;
         readonly Dictionary<int, Color32> pending = new Dictionary<int, Color32>();
+        readonly KidsBrushStroke strokeInk = new KidsBrushStroke();
         readonly List<Change> undo = new List<Change>(), redo = new List<Change>();
-        readonly FillGlitter glitter;
         readonly Texture2D previousTexture;
         readonly Material ripple;
         Vector2 previousUv, displaySize = Vector2.one;
@@ -53,7 +54,6 @@ namespace WeDraw.Coloring
             Texture.Apply(false);
             if (fillMode)
             {
-                glitter = new FillGlitter(data.Width, data.Height);
                 Shader shader = Shader.Find("WeDraw/ColoringRipple");
                 if (shader != null)
                 {
@@ -80,7 +80,7 @@ namespace WeDraw.Coloring
             FinishRipple();
             activeRegion = picture.Resolve(ref uv);
             if (activeRegion == 0) return false;
-            pending.Clear();
+            pending.Clear(); strokeInk.Clear();
             previousUv = uv;
             segmentValid = true;
             Stamp(uv);
@@ -93,7 +93,8 @@ namespace WeDraw.Coloring
             if (!IsStrokeActive) return;
             if (!segmentValid) { Stamp(uv); previousUv = uv; segmentValid = true; return; }
             float distance = Vector2.Scale(uv - previousUv, displaySize).magnitude;
-            float spacing = Mathf.Max(.25f, Mathf.Min(displaySize.x, displaySize.y) * radius * .4f);
+            float scale = IsErasing ? 1f : KidsBrushTexture.RadiusScale(KidsBrushTexture.FromBrush(Brush));
+            float spacing = Mathf.Max(.25f, Mathf.Min(displaySize.x, displaySize.y) * radius * scale * .3f);
             int steps = Mathf.Max(1, Mathf.CeilToInt(distance / spacing));
             for (int i = 1; i <= steps; i++) Stamp(Vector2.Lerp(previousUv, uv, i / (float)steps));
             previousUv = uv;
@@ -120,58 +121,27 @@ namespace WeDraw.Coloring
             saveAt = Time.unscaledTime + .6f;
         }
 
-        Color Under(int index) => pixels[index].a == 0 ? UnityEngine.Color.white : (Color)pixels[index];
-
         void Stamp(Vector2 uv)
         {
             if (uv.x < 0 || uv.y < 0 || uv.x > 1 || uv.y > 1) return;
-            int cx = Mathf.Min((int)(uv.x * picture.Width), picture.Width - 1);
-            int cy = Mathf.Min((int)(uv.y * picture.Height), picture.Height - 1);
+            float cx = uv.x * picture.Width - .5f, cy = uv.y * picture.Height - .5f;
+            var medium = KidsBrushTexture.FromBrush(Brush);
             float localRadius = Mathf.Min(displaySize.x, displaySize.y) * radius;
-            int rx = Mathf.Max(1, Mathf.CeilToInt(localRadius / displaySize.x * picture.Width));
-            int ry = Mathf.Max(1, Mathf.CeilToInt(localRadius / displaySize.y * picture.Height));
-            if (Brush == ColoringBrush.Spray && !IsErasing)
+            float scale = IsErasing ? 1f : KidsBrushTexture.RadiusScale(medium);
+            float rx = Mathf.Max(1f, localRadius / displaySize.x * picture.Width * scale);
+            float ry = Mathf.Max(1f, localRadius / displaySize.y * picture.Height * scale);
+            float pixelRadius = Mathf.Min(rx, ry);
+            strokeInk.BeginSample(new Vector2(cx, cy), Mathf.Max(rx, ry));
+            for (int y = Mathf.Max(0, Mathf.FloorToInt(cy - ry)); y <= Mathf.Min(picture.Height - 1, Mathf.CeilToInt(cy + ry)); y++)
+            for (int x = Mathf.Max(0, Mathf.FloorToInt(cx - rx)); x <= Mathf.Min(picture.Width - 1, Mathf.CeilToInt(cx + rx)); x++)
             {
-                int count = Mathf.Min(rx, ry) * (Application.isMobilePlatform ? 6 : 10);
-                for (int i = 0; i < count; i++)
-                {
-                    Vector2 offset = UnityEngine.Random.insideUnitCircle;
-                    int x = Mathf.Clamp(cx + Mathf.RoundToInt(offset.x * rx), 0, picture.Width - 1);
-                    int y = Mathf.Clamp(cy + Mathf.RoundToInt(offset.y * ry), 0, picture.Height - 1);
-                    int at = y * picture.Width + x;
-                    if (picture.LabelAt(at) == activeRegion)
-                        SetPixel(at, UnityEngine.Color.Lerp(Under(at), Color, .2f * (1 - offset.magnitude)));
-                }
-                return;
-            }
-            for (int y = Mathf.Max(0, cy - ry); y <= Mathf.Min(picture.Height - 1, cy + ry); y++)
-            for (int x = Mathf.Max(0, cx - rx); x <= Mathf.Min(picture.Width - 1, cx + rx); x++)
-            {
-                float dx = (x - cx) / (float)rx, dy = (y - cy) / (float)ry;
+                float dx = (x - cx) / rx, dy = (y - cy) / ry;
                 float square = dx * dx + dy * dy;
                 int at = y * picture.Width + x;
-                if (square > 1 || picture.LabelAt(at) != activeRegion) continue;
+                if (square > 1f || picture.LabelAt(at) != activeRegion) continue;
                 if (IsErasing) { SetPixel(at, UnityEngine.Color.clear); continue; }
-                Color next = Color;
-                if (Brush == ColoringBrush.Crayon)
-                {
-                    if (UnityEngine.Random.value > .45f) continue;
-                    next = UnityEngine.Color.Lerp(Under(at), Color, .4f + UnityEngine.Random.Range(-.1f, .1f));
-                    UnityEngine.Color.RGBToHSV(next, out float hue, out float saturation, out float value);
-                    next = UnityEngine.Color.HSVToRGB(hue, saturation, Mathf.Clamp01(value + UnityEngine.Random.Range(-.04f, .04f)));
-                    if (UnityEngine.Random.value < .08f) next = UnityEngine.Color.Lerp(next, UnityEngine.Color.white, UnityEngine.Random.Range(.5f, .9f));
-                }
-                else if (Brush == ColoringBrush.Marker)
-                {
-                    float edge = Mathf.Clamp01((1 - Mathf.Sqrt(square)) / .4f);
-                    next = UnityEngine.Color.Lerp(Under(at), Color, .35f * edge);
-                }
-                else if (Brush == ColoringBrush.Pencil)
-                {
-                    if (UnityEngine.Random.value < .25f) continue;
-                    next = UnityEngine.Color.Lerp(Under(at), Color, .18f * Mathf.SmoothStep(1f, .3f, Mathf.Sqrt(square)));
-                }
-                SetPixel(at, next);
+                float coverage = KidsBrushTexture.Coverage(medium, x, y, Mathf.Sqrt(square), pixelRadius);
+                if (strokeInk.TryPaint(at, pixels[at], Color, coverage, medium, out Color next)) SetPixel(at, next);
             }
         }
 
@@ -183,18 +153,12 @@ namespace WeDraw.Coloring
             if (region == 0) return false;
             if (previousTexture != null)
             { previousTexture.SetPixels32(pixels); previousTexture.Apply(false); }
-            pending.Clear();
+            pending.Clear(); strokeInk.Clear();
             float maximum = 0;
             foreach (int at in picture.Cells[region - 1])
             {
-                Color next = Color;
-                if (IsErasing) next = UnityEngine.Color.clear;
-                else if (Brush == ColoringBrush.Crayon) next = glitter.Sample(at % picture.Width, at / picture.Width, Color);
-                else if (Brush == ColoringBrush.Marker) next = UnityEngine.Color.Lerp(Under(at), Color, .6f);
-                else if (Brush == ColoringBrush.Spray)
-                { if (UnityEngine.Random.value < .35f) continue; next = UnityEngine.Color.Lerp(Under(at), Color, .45f); }
-                else if (Brush == ColoringBrush.Pencil)
-                { if (UnityEngine.Random.value < .15f) continue; next = UnityEngine.Color.Lerp(Under(at), Color, UnityEngine.Random.Range(.25f, .45f)); }
+                Color next = IsErasing ? UnityEngine.Color.clear : KidsBrushTexture.Composite(pixels[at], Color,
+                    KidsBrushTexture.Coverage(KidsBrushTexture.FromBrush(Brush), at % picture.Width, at / picture.Width, 0f, 1f, true));
                 SetPixel(at, next);
                 Vector2 delta = new Vector2((at % picture.Width + .5f) / picture.Width - uv.x,
                     (at / picture.Width + .5f) / picture.Height - uv.y);
@@ -223,7 +187,7 @@ namespace WeDraw.Coloring
             foreach (var pair in pending)
             { change.indices[i] = pair.Key; change.before[i] = pair.Value; change.after[i++] = pixels[pair.Key]; }
             undo.Add(change); if (undo.Count > 10) undo.RemoveAt(0);
-            redo.Clear(); pending.Clear();
+            redo.Clear(); pending.Clear(); strokeInk.Clear();
         }
 
         void Apply(Change change, Color32[] values)
@@ -256,7 +220,7 @@ namespace WeDraw.Coloring
 
         public void Clear()
         {
-            EndStroke(); FinishRipple(); pending.Clear();
+            EndStroke(); FinishRipple(); pending.Clear(); strokeInk.Clear();
             for (int i = 0; i < pixels.Length; i++)
                 if (picture.LabelAt(i) > 0) SetPixel(i, UnityEngine.Color.clear);
             Commit();

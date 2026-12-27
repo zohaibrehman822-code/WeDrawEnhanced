@@ -1,0 +1,6 @@
+125 live selection checks PASS
+FillModePanel legacy: 5 pen defaults, palette highlights and custom colours PASS
+FillModePanel configured: 5 pen defaults, palette highlights and custom colours PASS
+Mode3Panel legacy: 5 pen defaults, palette highlights and custom colours PASS
+DrawingPanel legacy: 5 pen defaults, palette highlights and custom colours PASS
+DrawingPanel configured: 5 pen defaults, palette highlights and custom colours PASS

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using WeDraw.Coloring;
 using UnityEngine.UI;
 
 /// <summary>
@@ -61,6 +62,7 @@ public class ImageFillManager : MonoBehaviour
 
     [Header("Brush Settings")]
     public Color brushColor = Color.black;
+    [Tooltip("Saved slots: Solid = Paint, Glitter = Marker, Marker = Pastel, Spray = Pencil, Pencil = Crayon.")]
     public MarkerType currentMarkerType = MarkerType.Solid;
 
     [Header("UI References")]
@@ -389,31 +391,9 @@ public class ImageFillManager : MonoBehaviour
             }
             else
             {
-                switch (currentMarkerType)
-                {
-                    case MarkerType.Solid:
-                        newColor = brushColor;
-                        break;
-
-                    case MarkerType.Glitter:
-                        // Reconstruct x,y from flat index for sparkle lookup
-                        newColor = ComputeGlitterColor(idx % texW, idx / texW, oldColor);
-                        break;
-
-                    case MarkerType.Marker:
-                        newColor = Color.Lerp(oldColor, brushColor, 0.6f);
-                        break;
-
-                    case MarkerType.Spray:
-                        if (Random.value >= 0.35f)
-                            newColor = Color.Lerp(oldColor, brushColor, 0.45f);
-                        break;
-
-                    case MarkerType.Pencil:
-                        if (Random.value >= 0.15f)
-                            newColor = Color.Lerp(oldColor, brushColor, Random.Range(0.25f, 0.45f));
-                        break;
-                }
+                var medium = KidsBrushTexture.FromSlot((int)currentMarkerType - 1);
+                newColor = KidsBrushTexture.Composite(oldColor, brushColor,
+                    KidsBrushTexture.Coverage(medium, idx % texW, idx / texW, 0f, 1f, true));
             }
 
             if (newColor != oldColor)
@@ -775,35 +755,35 @@ public class ImageFillManager : MonoBehaviour
     public void SelectSolid()
     {
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Solid); return; }
-        SetMarkerAndColor(MarkerType.Solid, Color.red, 0);
+        SetMarkerAndColor(MarkerType.Solid, KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(0)), 0);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectGlitter()
     {
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Crayon); return; }
-        SetMarkerAndColor(MarkerType.Glitter, new Color32(0x64, 0x95, 0xED, 255), 1);
+        SetMarkerAndColor(MarkerType.Glitter, KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(1)), 1);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectMarker()
     {
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Marker); return; }
-        SetMarkerAndColor(MarkerType.Marker, new Color(1f, 0.4f, 0.7f), 2);
+        SetMarkerAndColor(MarkerType.Marker, KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(2)), 2);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectSpray()
     {
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Spray); return; }
-        SetMarkerAndColor(MarkerType.Spray, Color.green, 3);
+        SetMarkerAndColor(MarkerType.Spray, KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(3)), 3);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 
     public void SelectPencil()
     {
         if (UsesColoringEngine) { ColoringBridge.SelectBrush(WeDraw.Coloring.ColoringBrush.Pencil); return; }
-        SetMarkerAndColor(MarkerType.Pencil, new Color(1f, 0.92f, 0.2f, 1f), 4);
+        SetMarkerAndColor(MarkerType.Pencil, KidsBrushTexture.DefaultColor(KidsBrushTexture.FromSlot(4)), 4);
         if (soundManager != null) soundManager.allowFillSound = true;
     }
 

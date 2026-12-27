@@ -20,7 +20,7 @@ namespace WeDraw.Coloring
 
         ColoringSurface surface;
         readonly HashSet<int> visited = new HashSet<int>();
-        Color selectedColor = Color.red;
+        Color selectedColor = KidsBrushTexture.DefaultColor(KidsBrushMedium.Paint);
         ColoringBrush selectedBrush;
         bool erasing, wasBlocked;
         ColoringPictureInput activeInput;
@@ -125,6 +125,7 @@ namespace WeDraw.Coloring
         }
         public void SelectBrush(ColoringBrush brush)
         {
+            selectedColor = KidsBrushTexture.DefaultColor(KidsBrushTexture.FromBrush(brush));
             selectedBrush = brush; erasing = false; surface?.SetBrush(brush);
             surface?.SetColor(selectedColor); SyncLegacyState(); Highlight();
         }

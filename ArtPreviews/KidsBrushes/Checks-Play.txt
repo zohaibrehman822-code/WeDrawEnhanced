@@ -1,0 +1,6 @@
+PASS: 10418 checks; Play Mode
+Paint: PASS; #F72320; centre pigment 0.974..0.993
+Marker: PASS; #0190FD; centre pigment 0.920..0.920
+Pastel: PASS; #FD53A1; centre pigment 0.880..0.980
+Pencil: PASS; #5AC42D; centre pigment 0.857..0.974
+Crayon: PASS; #FDD40B; centre pigment 0.895..0.982

@@ -1,0 +1,206 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using UnityEngine;
+using WeDraw.Coloring;
+
+public static class KidsBrushChecks
+{
+    const BindingFlags Flags = BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public;
+    static int checks;
+    static void Check(bool ok, string reason) { checks++; if (!ok) throw new Exception(reason); }
+    static void Set(object o, string name, object value) => o.GetType().GetField(name, Flags).SetValue(o, value);
+    static T Get<T>(object o, string name) => (T)o.GetType().GetField(name, Flags).GetValue(o);
+    static readonly ColoringBrush[] Brushes = { ColoringBrush.Solid, ColoringBrush.Crayon, ColoringBrush.Marker, ColoringBrush.Spray, ColoringBrush.Pencil };
+
+    static void Release(ColoringSurface surface)
+    {
+        Set(surface, "dirtySave", false);
+        if (Application.isPlaying) surface.Dispose();
+        else
+        {
+            UnityEngine.Object.DestroyImmediate(surface.Texture);
+            UnityEngine.Object.DestroyImmediate(Get<Texture2D>(surface, "previousTexture"));
+            UnityEngine.Object.DestroyImmediate(Get<Material>(surface, "ripple"));
+        }
+    }
+
+    public static string Run()
+    {
+        checks = 0;
+        Check(!UnityEditor.EditorUtility.scriptCompilationFailed, "Compilation failed");
+        var paper = ScriptableObject.CreateInstance<ColoringPicture>();
+        paper.saveId = "__kids_fixture_" + Guid.NewGuid().ToString("N");
+        paper.regions = new Texture2D(256, 128, TextureFormat.RGBA32, false);
+        var labels = new Color32[256 * 128];
+        for (int i = 0; i < labels.Length; i++) labels[i] = new Color32((byte)(i % 256 < 128 ? 1 : 2), 0, 0, 255);
+        paper.regions.SetPixels32(labels); paper.regions.Apply();
+        var sheet = Enumerable.Repeat(Color.white, 1200 * 950).ToArray();
+        var reports = new List<string>();
+        try
+        {
+            for (int slot = 0; slot < 5; slot++)
+            {
+                var medium = KidsBrushTexture.FromSlot(slot);
+                var colour = KidsBrushTexture.DefaultColor(medium);
+                Check(KidsBrushTexture.FromBrush(Brushes[slot]) == medium, "Saved slot mapping");
+                float low = 1, high = 0;
+                for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
+                {
+                    float coverage = KidsBrushTexture.Coverage(medium, x, y, 0, 28, true);
+                    Check(coverage >= .80f && coverage <= 1f, "Faded/holed pigment returned");
+                    Check(coverage == KidsBrushTexture.Coverage(medium, x, y, 0, 28, true), "Unstable texture");
+                    low = Mathf.Min(low, coverage); high = Mathf.Max(high, coverage);
+                }
+                Check(KidsBrushTexture.Coverage(medium, 12, 15, 1.1f, 28) == 0, "Outside nib");
+                Check(KidsBrushTexture.Coverage(medium, 12, 15, .99f, 28) < .30f, "Harsh unfiltered edge");
+                var alpha = KidsBrushTexture.Composite(Color.clear, colour, .5f);
+                Check(Mathf.Abs(alpha.a - .5f) < .001f && Mathf.Abs(alpha.r - colour.r) < .001f, "White alpha fringe");
+                var surface = new ColoringSurface(paper, false);
+                try
+                {
+                    surface.SetDisplaySize(new Vector2(256, 128)); surface.SetRadius(.08f);
+                    surface.SetBrush(Brushes[slot]); surface.SetColor(colour);
+                    Check(surface.BeginStroke(new Vector2(.47f, .5f)), "Stroke not accepted");
+                    surface.ContinueStroke(new Vector2(.55f, .5f)); surface.Upload();
+                    var first = surface.Texture.GetPixels32();
+                    Check(first.Any(c => c.a > 0), "No pigment");
+                    Check(first.Where((c, i) => i % 256 >= 128).All(c => c.a == 0), "Region leak");
+                    for (int repeat = 0; repeat < 20; repeat++) surface.ContinueStroke(new Vector2(.55f, .5f));
+                    surface.Upload(); Check(first.SequenceEqual(surface.Texture.GetPixels32()), "Stationary blob");
+                    surface.EndStroke(); surface.Undo(); surface.Upload();
+                    Check(surface.Texture.GetPixels32().All(c => c.a == 0), "Undo did not clear stroke");
+                    surface.Redo(); surface.Upload(); Check(first.SequenceEqual(surface.Texture.GetPixels32()), "Redo mismatch");
+                    surface.SetEraser(); surface.BeginStroke(new Vector2(.47f, .5f));
+                    surface.ContinueStroke(new Vector2(.55f, .5f)); surface.EndStroke(); surface.Upload();
+                    Check(surface.Texture.GetPixels32().All(c => c.a == 0), "Eraser residue");
+                    surface.Undo(); surface.Upload(); Check(first.SequenceEqual(surface.Texture.GetPixels32()), "Eraser undo mismatch");
+                    surface.Clear(); surface.Upload(); Check(surface.Texture.GetPixels32().All(c => c.a == 0), "Clear mismatch");
+                }
+                finally { Release(surface); }
+                var fill = new ColoringSurface(paper, true);
+                try
+                {
+                    fill.SetBrush(Brushes[slot]); fill.SetColor(colour);
+                    int filled = 0; fill.RegionFilled += _ => filled++;
+                    Check(fill.Fill(new Vector2(.25f, .5f)), "Fill not accepted");
+                    var first = fill.Texture.GetPixels32();
+                    Check(first.Where((c, i) => i % 256 >= 128).All(c => c.a == 0), "Fill leaked region");
+                    Check(first.Where((c, i) => i % 256 < 128).All(c => c.a > 200), "Fill has sparse white holes");
+                    Check(filled == 1 && fill.IsRegionColored(1), "Fill completion signal");
+                    fill.Undo(); fill.Upload(); Check(fill.Texture.GetPixels32().All(c => c.a == 0), "Fill undo");
+                    fill.Redo(); fill.Upload(); Check(first.SequenceEqual(fill.Texture.GetPixels32()), "Fill redo");
+                }
+                finally { Release(fill); }
+                foreach (Type type in new[] { typeof(DrawingManager), typeof(Mode3Manager) })
+                {
+                    var go = new GameObject("Kids brush fixture"); go.SetActive(false);
+                    var manager = go.AddComponent(type);
+                    var texture = new Texture2D(1200, 190, TextureFormat.RGBA32, false);
+                    var pixels = Enumerable.Repeat(Color.white, 1200 * 190).ToArray();
+                    var draw = type.GetMethod("DrawKidsBrush", Flags);
+                    Action<float, float> dab = (x, y) => draw.Invoke(manager, new object[] { x, y, 28f, medium });
+                    try
+                    {
+                        Set(manager, "drawingTexture", texture); Set(manager, "drawingPixels", pixels); Set(manager, "brushColor", colour);
+                        if (manager is DrawingManager)
+                        {
+                            Set(manager, "boundaryMaskWidth", 1200); Set(manager, "boundaryMaskHeight", 190);
+                            Set(manager, "boundaryMaskCache", Enumerable.Range(0, pixels.Length).Select(i => i % 1200 < 960).ToArray());
+                        }
+                        for (float x = 70; x <= 660; x += 3f) dab(x, 70 + Mathf.Sin((x - 70) / 75f) * 13f);
+                        for (float x = 660; x < 730; x += 2.5f) dab(x, Mathf.Lerp(83, 68, (x - 660) / 70));
+                        for (float a = -Mathf.PI * .5f; a <= Mathf.PI * 1.5f; a += .035f) dab(730 + Mathf.Cos(a) * 56, 110 + Mathf.Sin(a) * 42);
+                        for (float x = 730; x <= 920; x += 2.5f) dab(x, Mathf.Lerp(68, 75, (x - 730) / 190));
+                        var first = (Color[])pixels.Clone();
+                        for (int repeat = 0; repeat < 20; repeat++) dab(920, 75);
+                        Check(first.SequenceEqual(pixels), "Legacy stationary blob");
+                        var snapshot = Get<Dictionary<int, Color>>(manager, "currentStrokeSnapshot");
+                        Check(snapshot.Count > 0 && snapshot.Values.All(c => c == Color.white), "Undo original pixels changed");
+                        if (manager is DrawingManager)
+                        {
+                            dab(955, 75); Check(pixels.Where((c, i) => i % 1200 >= 960).All(c => c == Color.white), "Legacy boundary leak");
+                        }
+                        else
+                        {
+                            for (int y = 0; y < 190; y++) Array.Copy(pixels, y * 1200, sheet, ((4 - slot) * 190 + y) * 1200, 1200);
+                        }
+                    }
+                    finally { Set(manager, "drawingTexture", null); UnityEngine.Object.DestroyImmediate(go); UnityEngine.Object.DestroyImmediate(texture); }
+                }
+                foreach (Type type in new[] { typeof(DrawingManager), typeof(Mode3Manager) })
+                {
+                    var go = new GameObject("Kids pointer fixture"); go.SetActive(false);
+                    var manager = go.AddComponent(type);
+                    var rectGo = new GameObject("Fixture board", typeof(RectTransform));
+                    var sliderGo = new GameObject("Fixture slider", typeof(RectTransform), typeof(UnityEngine.UI.Slider));
+                    var rect = rectGo.GetComponent<RectTransform>(); rect.sizeDelta = new Vector2(500, 500); rect.position = new Vector3(500, 300, 0);
+                    var slider = sliderGo.GetComponent<UnityEngine.UI.Slider>(); slider.minValue = 4; slider.maxValue = 20; slider.value = 10;
+                    var texture = new Texture2D(128, 128, TextureFormat.RGBA32, false);
+                    var pixels = Enumerable.Repeat(Color.white, 128 * 128).ToArray();
+                    try
+                    {
+                        Set(manager, "drawingTexture", texture); Set(manager, "drawingPixels", pixels);
+                        Set(manager, "drawingRect", rect); Set(manager, "brushSizeSlider", slider); Set(manager, "brushColor", colour);
+                        var brushField = type.GetField("currentBrush"); brushField.SetValue(manager, Enum.ToObject(brushField.FieldType, slot + 1));
+                        if (manager is DrawingManager)
+                        {
+                            Set(manager, "boundaryMaskWidth", 128); Set(manager, "boundaryMaskHeight", 128);
+                            Set(manager, "boundaryMaskCache", Enumerable.Repeat(true, 128 * 128).ToArray());
+                            var handle = type.GetMethod("HandleDrawing", Flags);
+                            handle.Invoke(manager, new object[] { new Vector2(400, 300) });
+                            handle.Invoke(manager, new object[] { new Vector2(600, 300) });
+                            Check(Enumerable.Range(39, 50).All(x => pixels[64 * 128 + x] != Color.white), "Fast pointer left gaps");
+                            var first = (Color[])pixels.Clone();
+                            handle.Invoke(manager, new object[] { new Vector2(600, 300) });
+                            Check(first.SequenceEqual(pixels), "Stationary pointer changed stroke");
+                        }
+                        else
+                        {
+                            type.GetMethod("DrawStrokeAt", Flags).Invoke(manager, new object[] { Vector2.zero });
+                            Check(pixels[64 * 128 + 64] != Color.white, "Tap at valid centre drew no ink");
+                        }
+                        Check(pixels[0] == Color.white, "Phantom origin dot");
+                        Check(pixels.All(c => !float.IsNaN(c.r) && !float.IsNaN(c.a)), "Non-finite pointer pigment");
+                    }
+                    finally
+                    {
+                        Set(manager, "isDrawingStroke", false); Set(manager, "drawingTexture", null);
+                        UnityEngine.Object.DestroyImmediate(go); UnityEngine.Object.DestroyImmediate(rectGo);
+                        UnityEngine.Object.DestroyImmediate(sliderGo); UnityEngine.Object.DestroyImmediate(texture);
+                    }
+                }
+                // Small filled heart demonstrates the same material used by region fill.
+                for (int y = 20; y < 140; y++) for (int x = 1010; x < 1140; x++)
+                {
+                    float u = (x - 1075) / 47f, v = (y - 68) / 47f;
+                    float body = u * u + v * v - 1f;
+                    if (body * body * body - u * u * v * v * v <= 0)
+                        sheet[((4 - slot) * 190 + y) * 1200 + x] = KidsBrushTexture.Composite(Color.white, colour,
+                            KidsBrushTexture.Coverage(medium, x, y, 0, 28, true));
+                }
+                reports.Add(medium + ": PASS; #" + ColorUtility.ToHtmlStringRGB(colour) + "; centre pigment " + low.ToString("F3") + ".." + high.ToString("F3"));
+            }
+            var cache = new KidsBrushStroke();
+            Color a1; cache.BeginSample(Vector2.zero, 4);
+            Check(cache.TryPaint(0, Color.clear, Color.blue, .92f, KidsBrushMedium.Marker, out a1), "Marker first ink");
+            for (int i = 0; i < 20; i++)
+            {
+                cache.BeginSample(Vector2.zero, 4);
+                Check(!cache.TryPaint(0, a1, Color.blue, .92f, KidsBrushMedium.Marker, out Color ignored), "Marker held darkened");
+            }
+            cache.BeginSample(new Vector2(30, 0), 4); cache.BeginSample(Vector2.zero, 4);
+            Check(cache.TryPaint(0, a1, Color.blue, .92f, KidsBrushMedium.Marker, out Color a2) && a2.a > a1.a, "Marker loop did not overlap");
+            var preview = new Texture2D(1200, 950, TextureFormat.RGBA32, false);
+            preview.SetPixels(sheet); preview.Apply(); Directory.CreateDirectory("ArtPreviews/KidsBrushes");
+            File.WriteAllBytes("ArtPreviews/KidsBrushes/ActualUnityStrokes.png", preview.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(preview);
+            string result = "PASS: " + checks + " checks; " + (Application.isPlaying ? "Play" : "Edit") + " Mode\n" + string.Join("\n", reports);
+            File.WriteAllText("ArtPreviews/KidsBrushes/Checks-" + (Application.isPlaying ? "Play" : "Edit") + ".txt", result);
+            return result;
+        }
+        finally { UnityEngine.Object.DestroyImmediate(paper.regions); UnityEngine.Object.DestroyImmediate(paper); }
+    }
+}
