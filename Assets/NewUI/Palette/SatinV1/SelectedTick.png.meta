@@ -1,0 +1,219 @@
+fileFormatVersion: 2
+guid: 03da67766cc3bc74d851807fef8dbe86
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 821812445750812223
+    second: SelectedTick_0
+  - first:
+      213: 6573448924264938876
+    second: SelectedTick_1
+  - first:
+      213: -697983378939967297
+    second: SelectedTick_2
+  - first:
+      213: 1195909114712217798
+    second: SelectedTick_3
+  - first:
+      213: -4823616152860653568
+    second: SelectedTick_4
+  - first:
+      213: 8667968652885140150
+    second: SelectedTick_5
+  - first:
+      213: 538684005823943890
+    second: SelectedTick_6
+  - first:
+      213: -6464978180663454983
+    second: SelectedTick_7
+  - first:
+      213: -4309111518422962830
+    second: SelectedTick_8
+  - first:
+      213: 2881604163151502334
+    second: SelectedTick_9
+  - first:
+      213: -4860601329089033763
+    second: SelectedTick_10
+  - first:
+      213: -6738661342985622058
+    second: SelectedTick_11
+  - first:
+      213: -435856983195395670
+    second: SelectedTick_12
+  - first:
+      213: -2765113100640631339
+    second: SelectedTick_13
+  - first:
+      213: -814106263329025768
+    second: SelectedTick_14
+  - first:
+      213: 4566924019727216405
+    second: SelectedTick_15
+  - first:
+      213: 5145012838943505430
+    second: SelectedTick_16
+  - first:
+      213: -1456926515421410568
+    second: SelectedTick_17
+  - first:
+      213: -3891879359831506673
+    second: SelectedTick_18
+  - first:
+      213: -1664411213163845295
+    second: SelectedTick_19
+  - first:
+      213: 1215205787576981275
+    second: SelectedTick_20
+  - first:
+      213: -4910667704067987185
+    second: SelectedTick_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SelectedTick
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 386
+        width: 575
+        height: 438
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15d5dc19f6ebab44184dee381945d111
+      internalID: 435756382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d95e39dc4358a984cb85f6b62b88b928
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SelectedTick: 435756382
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

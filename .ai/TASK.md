@@ -1,19 +1,28 @@
 # Active Task
-Status: COMPLETE — SELECTED PEN SLIDE +1.2 SCALE
+Status: COMPLETE — SELECTED COLOUR 1.1x SOFT POP / SCALE CONFLICT FIXED
 
-## Result
-Shared SelectedPenGoldenGlider owns pen motion in all3 drawing modes:1.2x scale,64 local units left toward board,.28s independent DOTween (OutCubic slide/soft OutBack scale). Selected pen glider follows child transforms; previous pen returns to baseline. Inspector motion toggle/scale/distance/duration/eases exposed.
+## Outcome
+Paint, Color Fill and Drawing: selected colour pops softly to1.1x in.24s (DOTween OutBack,overshoot.5), then remains stable. Previous colour returns to its authored size immediately; all other swatches stay still. Gold ring/tick follow selected scale, matte faces remain unchanged.
 
-## Changes
-- Assets/Scripts/UI/SelectedPenGoldenGlider.cs: per-pen rest pose/owned sequence, selection-aware retarget/reset, no runtime UI construction.
-- Existing HighlightActiveBrush in Paint/Fill/Mode3 and ColoringModeBridge.Highlight delegate movement to configured presenter. Legacy fallback remains where presenter absent; original button actions unchanged.
-- No new production UI/art/scene changes in this refinement. Existing3 controllers consume new default settings.
+## Conflict fix
+-75 scene-authored PaletteEntrance wrappers separate existing screen entrance transforms from original colour-button selection transforms.
+- Existing opening/closing code, timing, stagger and CanvasGroup fades unchanged. Wrapper copies original pose/anchors/size/pivot/sibling location; original button fits its wrapper.
+- Runtime UI creation: none. Owned selection tween killed/reset on replacement/disable/destroy. Inspector scale/toggle/duration/overshoot exposed. No change to actual colour callbacks, eraser semantics, artwork, saves or selected-pen effects.
 
-## Validation
--1212 isolated Play assertions passed: every brush/legacy+configured,1.2 ratios/64 offsets,baseline return,rapid30 changes,timeScale0,lifecycle andglider toggles/eraser-white separation.
--546 native visual checks,60 center raycasts,12 renders at2560x1440,1280x720,2340x1080,1920x1440. Selected-scale clipping/aspect checks passed.
-- First attempt was affected by physical hover input; isolated EventSystem rerun passed.
-- Native compile succeeded. Temporary QA scene/helpers removed from Assets; source SampleScene2 restored after Play. No full production drawing/device build test.
+## Relevant files
+- Assets/Scripts/UI/SatinPaletteSelection.cs
+- Assets/Scripts/UI/Editor/WeDrawPaletteMotionSetup.cs
+- Assets/Scripts/UI/Editor/WeDrawSatinPaletteSetup.cs
+- Assets/Scenes/SampleScene2.unity
+- ArtPreviews/Palette/SoftPop/README.md, reports, screenshots and archived QA
 
-## Resume
-Complete; await feedback. Evidence/captures/archived QA: ArtPreviews/SelectedPen/v1/MotionEvidence. Movement and gold effect share lifecycle; no duplicate slide writers or cumulative scale.
+## Verification
+-27925 isolated Play checks passed:75 actual colour callbacks across legacy/configured backends,duplicates,scale ratios,still unselected swatches,intermediate pop,rapid switches,eraser,disable/re-enable,paused time,no new UI,actual opening/closing preserving selected scale.
+-3234 native visual assertions,300 centre raycasts,12 renders at2560x1440,1280x720,2340x1080,1920x1440 passed.
+- Saved scene reload verifies75 separate animation targets,baseline scales and hidden markers. Source clean,Play stopped;temporary QA removed from Assets.
+- Per-fix scene scope84 existing blocks/150 new wrapper blocks/0 deleted. Unrelated serializer drift excluded;Button/Image/RawImage configs preserved.
+- Unrelated Unity Editor SearchDatabase empty-JSON startup exception remains;no palette compile/runtime errors. No full production drawing/save/device-build test.
+- Post-QA-cleanup refresh triggered but MCP readiness timed out; final post-cleanup Console read unavailable. Native Unity window responds. Functional tests and clean saved reload passed before cleanup; recheck Editor connection if continuing.
+
+## Next action
+Await user feedback. Maintain all earlier uncommitted palette work and preserve legacy Fill eraser behaviour (colour click alone leaves that legacy eraser selected).

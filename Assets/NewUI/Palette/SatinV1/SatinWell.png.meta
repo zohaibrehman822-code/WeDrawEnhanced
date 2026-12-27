@@ -1,0 +1,252 @@
+fileFormatVersion: 2
+guid: 2583ba54424eba040bed1841183a4190
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7752062698843849184
+    second: SatinWell_0
+  - first:
+      213: 4412252322505504433
+    second: SatinWell_1
+  - first:
+      213: 2077715664350713185
+    second: SatinWell_2
+  - first:
+      213: 8701818974998943331
+    second: SatinWell_3
+  - first:
+      213: 6062558673489001300
+    second: SatinWell_4
+  - first:
+      213: -7267774554826424808
+    second: SatinWell_5
+  - first:
+      213: 8514095842029787761
+    second: SatinWell_6
+  - first:
+      213: -3831037313225965700
+    second: SatinWell_7
+  - first:
+      213: -4776182437923573353
+    second: SatinWell_8
+  - first:
+      213: -2124617508527125454
+    second: SatinWell_9
+  - first:
+      213: -5344672399533684784
+    second: SatinWell_10
+  - first:
+      213: 6916567802612676474
+    second: SatinWell_11
+  - first:
+      213: 3633676101319175537
+    second: SatinWell_12
+  - first:
+      213: 3798195494265440166
+    second: SatinWell_13
+  - first:
+      213: -779746624392862233
+    second: SatinWell_14
+  - first:
+      213: -1375657084029624865
+    second: SatinWell_15
+  - first:
+      213: 7271193307037398085
+    second: SatinWell_16
+  - first:
+      213: 2492873906105143887
+    second: SatinWell_17
+  - first:
+      213: -794584133969770119
+    second: SatinWell_18
+  - first:
+      213: 380435822479958159
+    second: SatinWell_19
+  - first:
+      213: 9099838899017376841
+    second: SatinWell_20
+  - first:
+      213: -2564537501911137176
+    second: SatinWell_21
+  - first:
+      213: -6595763294103675758
+    second: SatinWell_22
+  - first:
+      213: 2963746365066738846
+    second: SatinWell_23
+  - first:
+      213: -5942788614895114854
+    second: SatinWell_24
+  - first:
+      213: 7051408925158709118
+    second: SatinWell_25
+  - first:
+      213: 5244840525656759861
+    second: SatinWell_26
+  - first:
+      213: 3306668523994553071
+    second: SatinWell_27
+  - first:
+      213: 246912277816098381
+    second: SatinWell_28
+  - first:
+      213: -1496189861063575086
+    second: SatinWell_29
+  - first:
+      213: -1982510109316909407
+    second: SatinWell_30
+  - first:
+      213: -5962977574159592503
+    second: SatinWell_31
+  - first:
+      213: -8225329955999670437
+    second: SatinWell_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SatinWell
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 88
+        width: 1072
+        height: 1072
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ca693be76ceba440ab35522c3a54b2f
+      internalID: 951845155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 35bda7f5bf3752a48a3fbc6ee0c8e879
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SatinWell: 951845155
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

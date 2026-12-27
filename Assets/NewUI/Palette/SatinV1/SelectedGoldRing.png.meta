@@ -1,0 +1,288 @@
+fileFormatVersion: 2
+guid: 5f7ad9be94fc00f4780c2920542940dd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2344925412919541551
+    second: SelectedGoldRing_0
+  - first:
+      213: 1852210935970395987
+    second: SelectedGoldRing_1
+  - first:
+      213: -5899655902308864060
+    second: SelectedGoldRing_2
+  - first:
+      213: -5023352408191927237
+    second: SelectedGoldRing_3
+  - first:
+      213: -452301340377395675
+    second: SelectedGoldRing_4
+  - first:
+      213: 8300136156560406336
+    second: SelectedGoldRing_5
+  - first:
+      213: -6678429970028588330
+    second: SelectedGoldRing_6
+  - first:
+      213: 6699876415989350615
+    second: SelectedGoldRing_7
+  - first:
+      213: -4878348831361560778
+    second: SelectedGoldRing_8
+  - first:
+      213: 3670455473693529779
+    second: SelectedGoldRing_9
+  - first:
+      213: 8796945551074358772
+    second: SelectedGoldRing_10
+  - first:
+      213: 869368550981868685
+    second: SelectedGoldRing_11
+  - first:
+      213: 2468055475181005603
+    second: SelectedGoldRing_12
+  - first:
+      213: -4539897702821927628
+    second: SelectedGoldRing_13
+  - first:
+      213: 272970285539428938
+    second: SelectedGoldRing_14
+  - first:
+      213: -3549257558536570909
+    second: SelectedGoldRing_15
+  - first:
+      213: -2544564980422861113
+    second: SelectedGoldRing_16
+  - first:
+      213: -6121497444769335651
+    second: SelectedGoldRing_17
+  - first:
+      213: 4149034198890153456
+    second: SelectedGoldRing_18
+  - first:
+      213: 3160197910073110548
+    second: SelectedGoldRing_19
+  - first:
+      213: -3658256866195090910
+    second: SelectedGoldRing_20
+  - first:
+      213: -7987309242579743395
+    second: SelectedGoldRing_21
+  - first:
+      213: -3090323551526257445
+    second: SelectedGoldRing_22
+  - first:
+      213: -1591716263645294973
+    second: SelectedGoldRing_23
+  - first:
+      213: -1836072735951385542
+    second: SelectedGoldRing_24
+  - first:
+      213: -7278122191525409295
+    second: SelectedGoldRing_25
+  - first:
+      213: -1428500925918661471
+    second: SelectedGoldRing_26
+  - first:
+      213: 3710266512913543531
+    second: SelectedGoldRing_27
+  - first:
+      213: 8190814835388168875
+    second: SelectedGoldRing_28
+  - first:
+      213: -6076894777181661050
+    second: SelectedGoldRing_29
+  - first:
+      213: 6378870866005710810
+    second: SelectedGoldRing_30
+  - first:
+      213: -6055812754528748664
+    second: SelectedGoldRing_31
+  - first:
+      213: 1183240270946658298
+    second: SelectedGoldRing_32
+  - first:
+      213: -1594821958957307051
+    second: SelectedGoldRing_33
+  - first:
+      213: 8055284481989865111
+    second: SelectedGoldRing_34
+  - first:
+      213: -6595738334001960867
+    second: SelectedGoldRing_35
+  - first:
+      213: -2240051129059949926
+    second: SelectedGoldRing_36
+  - first:
+      213: -8786771806383665436
+    second: SelectedGoldRing_37
+  - first:
+      213: 3015073169669558888
+    second: SelectedGoldRing_38
+  - first:
+      213: 6046377712544382240
+    second: SelectedGoldRing_39
+  - first:
+      213: 8291503612738897466
+    second: SelectedGoldRing_40
+  - first:
+      213: 5326952267268103965
+    second: SelectedGoldRing_41
+  - first:
+      213: -8116776090603696576
+    second: SelectedGoldRing_42
+  - first:
+      213: 6372556391813588294
+    second: SelectedGoldRing_43
+  - first:
+      213: 4565065080443469714
+    second: SelectedGoldRing_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SelectedGoldRing
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 60
+        width: 1118
+        height: 1118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f80d152cacdc8c4995e38a5f560faf9
+      internalID: 615476500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 05556573a146a5b4eb98d9f65e4719e3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SelectedGoldRing: 615476500
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

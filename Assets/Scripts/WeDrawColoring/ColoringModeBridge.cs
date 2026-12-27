@@ -36,6 +36,7 @@ namespace WeDraw.Coloring
 
         public bool OwnsDrawing { get; private set; }
         public ColoringBrush SelectedBrush => selectedBrush;
+        public Color SelectedColor => selectedColor;
         public bool IsErasing => erasing;
         public ColoringPictureInput ActiveInput => activeInput;
         public ColoringSurface Surface => surface;

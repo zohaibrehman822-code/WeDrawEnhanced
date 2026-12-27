@@ -1,7 +1,7 @@
 # Project Overview
 
-- WeDraw2.0 is a children's drawing, colouring and alphabet-writing Unity project.
-- Workspace: M:/FunsolUnity/WeDraw2.0.
+- WeDrawEnhanced is a children's drawing, colouring and alphabet-writing Unity project.
+- Workspace: M:/FunsolUnity/WeDrawEnhanced.
 - Unity 6000.5.2f1, verified in ProjectSettings/ProjectVersion.txt.
 - Packages include URP 17.5.0, Input System 1.19.0, uGUI 2.5.0 and Coplay Unity MCP v10.3.0.
 

@@ -1,0 +1,32 @@
+{
+  "status": "APPROVED_AND_APPLIED",
+  "approvedReference": "ArtPreviews/Palette/v2/PremiumPalette-Satin-v2.png",
+  "provider": "built-in image_gen.imagegen",
+  "assets": [
+    {
+      "id": "SatinWell",
+      "source": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-424c7e4e-89c9-4fc3-87d8-45f1c5fbfeea.png",
+      "destination": "Assets/NewUI/Palette/SatinV1/SatinWell.png",
+      "prompt": "Create ONE standalone production UI sprite derived from the supplied approved satin palette concept for a premium children's colouring game. GENUINE transparent alpha background, no painted checkerboard or scene background, no text, no labels, no other objects. Front-on orthographic view, square canvas, centered complete circular composition with small equal transparent safety margins. Clean polished2.5D game art, refined satin material, no specular highlight blobs, no glitter, no shiny spots. Subject: exactly ONE NEUTRAL ivory circular colour well, NOT an entire palette. A perfectly circular off-white/pearl bezel with fine chamfer and restrained warm-gray inner recess shading. CENTER must be filled with pure WHITE matte paint, not transparent and not colored, for tinting in Unity. The face is broad (about86% of circle diameter), smoothly even white at center, only a tiny neutral gray darkening at its very edge. Outer ivory rim is thin, elegantly sculpted, no gold. No white glare or oval reflection anywhere. Only the background outside the entire circular well is transparent. Soft contact shadow tight to outer circumference included, no detached shadow. This single neutral white well will be reused/tinted for every color, so preserve monochrome face and quiet ivory bezel."
+    },
+    {
+      "id": "SelectedGoldRing",
+      "source": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-be76f999-2790-4d4b-a57d-50a4f70f24d1.png",
+      "destination": "Assets/NewUI/Palette/SatinV1/SelectedGoldRing.png",
+      "prompt": "Create ONE standalone production UI sprite derived from the supplied approved satin palette concept for a premium children's colouring game. GENUINE transparent alpha background, no painted checkerboard or scene background, no text, no labels, no other objects. Front-on orthographic view, square canvas, centered complete circular composition with small equal transparent safety margins. Clean polished2.5D game art, refined satin material, no specular highlight blobs, no glitter, no shiny spots. Subject: exactly ONE thin circular selection ring, with its entire CENTER HOLE TRANSPARENT. Refined champagne-gold double-beveled rim, slightly richer amber inner edge, delicate pale-gold edge illumination limited to the ring, crisp smooth perfect circle, generous large open central hole occupying at least88% of outer diameter. No coloured button face, no disk, no tick, no stars, no fog/halo, no surrounding glow beyond a tiny antialias edge. Match the approved gold selection ring around the red well. Both center hole and outside must be transparent."
+    },
+    {
+      "id": "SelectedTick",
+      "source": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-aa192ce8-507b-401d-a857-7770c8c5d82d.png",
+      "destination": "Assets/NewUI/Palette/SatinV1/SelectedTick.png",
+      "prompt": "Create ONE standalone small WHITE CHECK MARK UI sprite for the selected-colour indicator in the supplied premium children's game palette reference. Genuinely transparent alpha background. Chunky friendly rounded check silhouette, a short lower-left arm joining a longer rising right arm, pristine white satin finish, tiny subtle warm-gray bevel/contact shadow to stay visible on any bright colour. No gloss blob, no glare, no sparkle, no circle, no badge, no outline ring, no text, no coloured background or extra objects. Square canvas, centered complete shape with modest transparent margins. Crisp clean polished2.5D mobile UI, very readable at24pixels."
+    },
+    {
+      "id": "PaletteDock",
+      "source": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-a287239a-196d-4b46-9556-8083d631ea88.png",
+      "destination": "Assets/NewUI/Palette/SatinV1/PaletteDock.png",
+      "prompt": "Empty satin turquoise/gold/ivory dock, no colours or text. See generated result preview."
+    }
+  ],
+  "notes": "Original generated PNG bytes copied unchanged. Transparent margins trimmed by Sprite metadata only. SatinColourWell shader keeps the original Image.color paint values and renders a matte face; no colour shine. Existing Gloss objects disabled. Selection decorations authored in scene, no runtime UI construction."
+}

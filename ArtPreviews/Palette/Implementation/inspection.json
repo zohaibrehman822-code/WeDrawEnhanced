@@ -1,0 +1,626 @@
+[
+  {
+    "panel": "DrawingPanel",
+    "dock": "PaletteBacking",
+    "dockRect": "(x:-130.00, y:-530.00, width:260.00, height:1060.00)",
+    "dockImage": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"UnityEngine.UI::UnityEngine.UI.Image\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":1.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":false,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":3084860935974043912,\"guid\":\"6c959ad25ad33994cb7f8bfc42c9b0ba\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+    "slots": [
+      {
+        "name": "Button (Legacy)",
+        "id": 2641374430807169485,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.20000000298023225,\"g\":0.20000000298023225,\"b\":0.20000000298023225,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (23)",
+        "id": 7599405885794984713,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.20000000298023225,\"g\":0.20000000298023225,\"b\":0.20000000298023225,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (20)",
+        "id": 5144635248103410405,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.7137255072593689,\"b\":0.7568628191947937,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (21)",
+        "id": 6104521542950597410,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.6901960968971252,\"g\":0.1882352977991104,\"b\":0.3764705955982208,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (22)",
+        "id": 6957584754688719016,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.0,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (1)",
+        "id": 5908787542960920322,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.5490195751190186,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (2)",
+        "id": 3686629483745841573,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.6274510025978088,\"b\":0.4784314036369324,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (3)",
+        "id": 8002755169914220524,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.9215686321258545,\"b\":0.01568627543747425,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (4)",
+        "id": 8446852633743522033,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.48627451062202456,\"g\":0.9882354140281677,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (5)",
+        "id": 8742036497243118185,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.3921568989753723,\"g\":0.5843138098716736,\"b\":0.9294118285179138,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (6)",
+        "id": 6216963198743612424,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.29411768913269045,\"g\":0.0,\"b\":0.5098040103912354,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (7)",
+        "id": 4599910690096468109,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.9372550249099731,\"b\":0.8352941870689392,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (8)",
+        "id": 8321441318385653297,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.13333329558372498,\"g\":0.5450981259346008,\"b\":0.13333329558372498,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (9)",
+        "id": 1845220324108088990,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.5450981259346008,\"g\":0.2705881893634796,\"b\":0.07450980693101883,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (10)",
+        "id": 2319340037465845176,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.38823530077934267,\"b\":0.27843138575553896,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (11)",
+        "id": 3445444762253773422,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.8156862854957581,\"g\":0.125490203499794,\"b\":0.5647059082984924,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (12)",
+        "id": 5103015747294342121,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (13)",
+        "id": 8142018379225618118,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.729411780834198,\"g\":0.3333333134651184,\"b\":0.8274511098861694,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (14)",
+        "id": 7836629303364959699,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.8039215803146362,\"g\":0.5215687155723572,\"b\":0.24705879390239716,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (15)",
+        "id": 8470172781324679249,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.6470587849617004,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (16)",
+        "id": 3099441255683426046,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.0,\"g\":0.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (17)",
+        "id": 8912860004514470302,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.6039215922355652,\"g\":0.8039215803146362,\"b\":0.19607840478420258,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (18)",
+        "id": 7211160299028525756,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.501960813999176,\"g\":0.501960813999176,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (19)",
+        "id": 6790548368768882902,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.125490203499794,\"g\":0.698039174079895,\"b\":0.6666666865348816,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (24)",
+        "id": 439101845605525034,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.125490203499794,\"g\":0.698039174079895,\"b\":0.6666666865348816,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      }
+    ]
+  },
+  {
+    "panel": "FillModePanel",
+    "dock": "PaletteBacking",
+    "dockRect": "(x:-130.00, y:-530.00, width:260.00, height:1060.00)",
+    "dockImage": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"UnityEngine.UI::UnityEngine.UI.Image\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":1.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":false,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":3084860935974043912,\"guid\":\"6c959ad25ad33994cb7f8bfc42c9b0ba\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+    "slots": [
+      {
+        "name": "Button (Legacy)",
+        "id": 4702446073186274263,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.20000000298023225,\"g\":0.20000000298023225,\"b\":0.20000000298023225,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (23)",
+        "id": 908881217673228563,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.20000000298023225,\"g\":0.20000000298023225,\"b\":0.20000000298023225,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (20)",
+        "id": 2490234704122681599,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.7137255072593689,\"b\":0.7568628191947937,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (21)",
+        "id": 3557249716611146040,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.6901960968971252,\"g\":0.1882352977991104,\"b\":0.3764705955982208,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (22)",
+        "id": 388492357275331250,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.0,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (1)",
+        "id": 4029111105229751576,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.5490195751190186,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (2)",
+        "id": 6252109257825207231,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.6274510025978088,\"b\":0.4784314036369324,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (3)",
+        "id": 785036631086546422,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.9215686321258545,\"b\":0.01568627543747425,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (4)",
+        "id": 1212385785255799531,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.48627451062202456,\"g\":0.9882354140281677,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (5)",
+        "id": 2070404744665385075,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.3921568989753723,\"g\":0.5843138098716736,\"b\":0.9294118285179138,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (6)",
+        "id": 3723749917323648530,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.29411768913269045,\"g\":0.0,\"b\":0.5098040103912354,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (7)",
+        "id": 6502168322107605655,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.9372550249099731,\"b\":0.8352941870689392,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (8)",
+        "id": 1626308605485499435,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.13333329558372498,\"g\":0.5450981259346008,\"b\":0.13333329558372498,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (9)",
+        "id": 8967220868383401092,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.5450981259346008,\"g\":0.2705881893634796,\"b\":0.07450980693101883,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (10)",
+        "id": 5027581501072703394,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.38823530077934267,\"b\":0.27843138575553896,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (11)",
+        "id": 5348816225333975156,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.8156862854957581,\"g\":0.125490203499794,\"b\":0.5647059082984924,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (12)",
+        "id": 2538886749955389939,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (13)",
+        "id": 1518908616366392540,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.729411780834198,\"g\":0.3333333134651184,\"b\":0.8274511098861694,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (14)",
+        "id": 660675723379437513,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.8039215803146362,\"g\":0.5215687155723572,\"b\":0.24705879390239716,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (15)",
+        "id": 1181742460225153611,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.6470587849617004,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (16)",
+        "id": 5686094299675940068,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.0,\"g\":0.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (17)",
+        "id": 2187248819763301252,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.6039215922355652,\"g\":0.8039215803146362,\"b\":0.19607840478420258,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (18)",
+        "id": 142230422296977574,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.501960813999176,\"g\":0.501960813999176,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (19)",
+        "id": 4311811841420331724,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.125490203499794,\"g\":0.698039174079895,\"b\":0.6666666865348816,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (24)",
+        "id": 7201956229499089968,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.125490203499794,\"g\":0.698039174079895,\"b\":0.6666666865348816,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      }
+    ]
+  },
+  {
+    "panel": "Mode3Panel",
+    "dock": "PaletteBacking",
+    "dockRect": "(x:-130.00, y:-530.00, width:260.00, height:1060.00)",
+    "dockImage": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"UnityEngine.UI::UnityEngine.UI.Image\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":1.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":false,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":3084860935974043912,\"guid\":\"6c959ad25ad33994cb7f8bfc42c9b0ba\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+    "slots": [
+      {
+        "name": "Button (Legacy)",
+        "id": 853563377,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.20000000298023225,\"g\":0.20000000298023225,\"b\":0.20000000298023225,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (23)",
+        "id": 1596415305,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.20000000298023225,\"g\":0.20000000298023225,\"b\":0.20000000298023225,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (20)",
+        "id": 2047493111,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.7137255072593689,\"b\":0.7568628191947937,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (21)",
+        "id": 735119035,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.6901960968971252,\"g\":0.1882352977991104,\"b\":0.3764705955982208,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (22)",
+        "id": 1630634874,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.0,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (1)",
+        "id": 1002686829,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.5490195751190186,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (2)",
+        "id": 954018559,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.6274510025978088,\"b\":0.4784314036369324,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (3)",
+        "id": 1765045197,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.9215686321258545,\"b\":0.01568627543747425,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (4)",
+        "id": 1568732435,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.48627451062202456,\"g\":0.9882354140281677,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (5)",
+        "id": 894880103,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.3921568989753723,\"g\":0.5843138098716736,\"b\":0.9294118285179138,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (6)",
+        "id": 761240815,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.29411768913269045,\"g\":0.0,\"b\":0.5098040103912354,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (7)",
+        "id": 1772856698,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.9372550249099731,\"b\":0.8352941870689392,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (8)",
+        "id": 245154893,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.13333329558372498,\"g\":0.5450981259346008,\"b\":0.13333329558372498,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (9)",
+        "id": 1310376309,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.5450981259346008,\"g\":0.2705881893634796,\"b\":0.07450980693101883,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (10)",
+        "id": 1855280301,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.38823530077934267,\"b\":0.27843138575553896,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (11)",
+        "id": 1901252689,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.8156862854957581,\"g\":0.125490203499794,\"b\":0.5647059082984924,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (12)",
+        "id": 2119684644,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (13)",
+        "id": 852647872,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.729411780834198,\"g\":0.3333333134651184,\"b\":0.8274511098861694,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (14)",
+        "id": 2051846815,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.8039215803146362,\"g\":0.5215687155723572,\"b\":0.24705879390239716,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (15)",
+        "id": 397608757,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":1.0,\"g\":0.6470587849617004,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (16)",
+        "id": 56222215,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.0,\"g\":0.0,\"b\":1.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (17)",
+        "id": 1853150303,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.6039215922355652,\"g\":0.8039215803146362,\"b\":0.19607840478420258,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (18)",
+        "id": 603573632,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.501960813999176,\"g\":0.501960813999176,\"b\":0.0,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (19)",
+        "id": 899951433,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.125490203499794,\"g\":0.698039174079895,\"b\":0.6666666865348816,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      },
+      {
+        "name": "Button (Legacy) (24)",
+        "id": 903545728,
+        "image": "{\"MonoBehaviour\":{\"m_Enabled\":true,\"m_EditorHideFlags\":0,\"m_Name\":\"\",\"m_EditorClassIdentifier\":\"\",\"m_Material\":{\"instanceID\":0},\"m_Color\":{\"r\":0.125490203499794,\"g\":0.698039174079895,\"b\":0.6666666865348816,\"a\":1.0},\"m_RaycastTarget\":true,\"m_RaycastPadding\":{\"x\":0.0,\"y\":0.0,\"z\":0.0,\"w\":0.0},\"m_Maskable\":true,\"m_OnCullStateChanged\":{\"m_PersistentCalls\":{\"m_Calls\":[]}},\"m_Sprite\":{\"fileID\":21300000,\"guid\":\"4b406f2592cd48f4b8c9aa6294a74e90\",\"type\":3},\"m_Type\":0,\"m_PreserveAspect\":true,\"m_FillCenter\":true,\"m_FillMethod\":4,\"m_FillAmount\":1.0,\"m_FillClockwise\":true,\"m_FillOrigin\":0,\"m_UseSpriteMesh\":false,\"m_PixelsPerUnitMultiplier\":1.0}}",
+        "rect": "(x:-36.00, y:-36.00, width:72.00, height:72.00)",
+        "children": 1,
+        "parent": "LeftPaletteAnchor"
+      }
+    ]
+  }
+]

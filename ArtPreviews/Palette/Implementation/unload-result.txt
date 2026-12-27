@@ -1,0 +1,1 @@
+Source scene unloaded cleanly. Satin shader has no compiler errors.
