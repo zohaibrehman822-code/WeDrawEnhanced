@@ -1,0 +1,20 @@
+var panel=Resources.FindObjectsOfTypeAll<WeDraw.Mode4.AlphabetLessonPanel>().Single(x=>x.gameObject.scene.IsValid()&&x.name=="Mode4DrawingPanel");
+panel.OpenLesson(AssetDatabase.LoadAssetAtPath<WeDraw.Mode4.AlphabetLesson>("Assets/Mode4/Data/Letter_C.asset"));
+var c=panel.GetComponentInChildren<WeDraw.Mode4.AlphabetTracingController>(true);var g=panel.GetComponentInChildren<WeDraw.Mode4.AlphabetTraceGraphic>(true);
+var ev=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current){pointerId=-1,button=UnityEngine.EventSystems.PointerEventData.InputButton.Left};
+int step=-1,last=-1,logs=0;bool released=false;double start=EditorApplication.timeSinceStartup;
+Application.LogCallback log=null;log=(msg,stack,type)=>{if(msg=="Trace Complete")logs++;};Application.logMessageReceived+=log;
+EditorApplication.CallbackFunction tick=null;tick=()=>{
+try{
+if(!EditorApplication.isPlaying||EditorApplication.timeSinceStartup-start>25)throw new Exception("C test timed out");
+if(last==Time.frameCount)return;last=Time.frameCount;
+if(c.IsDemonstrating)return; if(step<0&&!panel.GetComponent<WeDraw.Mode4.TracingScreenAnimationController>().IsReady)return;
+if(step<0){var m=panel.GetComponent<WeDraw.Mode4.TracingScreenAnimationController>();m.enabled=false;m.enabled=true;step=0;ev.position=RectTransformUtility.WorldToScreenPoint(null,g.transform.TransformPoint(g.GetStart(0)));c.OnPointerDown(ev);return;}
+if(!released&&step<=60){float t=step/60f;ev.position=RectTransformUtility.WorldToScreenPoint(null,g.transform.TransformPoint(g.GetPointAt(0,t)));c.OnDrag(ev);step++;return;}
+if(!released){c.OnPointerUp(ev);released=true;}
+if(!c.IsComplete)return;
+var card=panel.transform.Find("Content/CompletionReward").gameObject; if(!card.activeInHierarchy||card.GetComponent<CanvasGroup>().alpha<.99f)return; if(logs!=1)throw new Exception("Expected one Trace Complete log, got "+logs);
+System.IO.File.WriteAllText("ArtPreviews/Mode4Completion/OffsetRegression/lifecycle-completion-test.txt","PASS: Real presentation disabled/re-enabled before tracing (Inactive state); reward visible alpha1, exact log once. C traced via frame-by-frame Down/Drag/Up on original scene. Normal Update/completion, no forced progress/Update/tween completion. Exact Trace Complete log count=1; IsComplete=True.");
+EditorApplication.update-=tick;Application.logMessageReceived-=log;
+}catch(Exception e){System.IO.File.WriteAllText("ArtPreviews/Mode4Completion/OffsetRegression/exact-log-test.txt","FAIL: "+e);EditorApplication.update-=tick;Application.logMessageReceived-=log;}
+};EditorApplication.update+=tick;return "C frame-by-frame test running; listening for exact Trace Complete log";

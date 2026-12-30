@@ -1,0 +1,1 @@
+PASS: C traced via frame-by-frame Down/Drag/Up on original scene. Normal Update/completion, no forced progress/Update/tween completion. Exact Trace Complete log count=1; IsComplete=True.

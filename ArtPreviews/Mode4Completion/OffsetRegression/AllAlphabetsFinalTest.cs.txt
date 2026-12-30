@@ -1,0 +1,29 @@
+var panel=Resources.FindObjectsOfTypeAll<WeDraw.Mode4.AlphabetLessonPanel>().Single(x=>x.gameObject.scene.IsValid()&&x.name=="Mode4DrawingPanel");
+var c=panel.GetComponentInChildren<WeDraw.Mode4.AlphabetTracingController>(true);var g=panel.GetComponentInChildren<WeDraw.Mode4.AlphabetTraceGraphic>(true);var m=panel.GetComponent<WeDraw.Mode4.TracingScreenAnimationController>();
+var lessons=Enumerable.Range(0,26).Select(i=>AssetDatabase.LoadAssetAtPath<WeDraw.Mode4.AlphabetLesson>("Assets/Mode4/Data/Letter_"+(char)('A'+i)+".asset")).ToArray();
+var card=panel.transform.Find("Content/CompletionReward").gameObject;var opacity=card.GetComponent<CanvasGroup>();
+var ev=new UnityEngine.EventSystems.PointerEventData(UnityEngine.EventSystems.EventSystem.current){pointerId=-1,button=UnityEngine.EventSystems.PointerEventData.InputButton.Left};
+int letter=-1,stroke=0,point=0,stage=0,last=-1,logs=0;double started=0;bool savedBackground=Application.runInBackground;Application.runInBackground=true;
+var report=new System.Collections.Generic.List<string>();string file="ArtPreviews/Mode4Completion/OffsetRegression/all-alphabets-final.txt";
+Application.LogCallback log=null;log=(msg,stack,type)=>{if(msg=="Trace Complete")logs++;};Application.logMessageReceived+=log;
+EditorApplication.CallbackFunction tick=null;tick=()=>{
+try{
+if(!EditorApplication.isPlaying)throw new Exception("Play stopped during A-Z check");
+if(last==Time.frameCount)return;last=Time.frameCount;
+if(stage==0){letter++;if(letter==26){System.IO.File.WriteAllText(file,"PASS: 26/26 letters\n"+string.Join("\n",report));EditorApplication.update-=tick;Application.logMessageReceived-=log;Application.runInBackground=savedBackground;return;}logs=0;started=EditorApplication.timeSinceStartup;panel.OpenLesson(lessons[letter]);stage=1;return;}
+if(EditorApplication.timeSinceStartup-started>20)throw new Exception(lessons[letter].letter+" timed out: stroke="+c.CurrentStroke+" progress="+c.StrokeProgress+" complete="+c.IsComplete+" card="+card.activeSelf);
+if(stage==1){if(!m.IsReady)return;c.ResetTracing();m.enabled=false;m.enabled=true;stroke=0;point=0;stage=2;return;}
+if(stage==2){
+if(c.IsComplete){stage=3;return;}
+if(c.CurrentStroke>stroke){c.OnPointerUp(ev);stroke=c.CurrentStroke;point=0;}
+if(point>32)return;
+ev.position=RectTransformUtility.WorldToScreenPoint(null,g.transform.TransformPoint(g.GetPointAt(stroke,Mathf.Min(1,point/31f))));
+if(point==0)c.OnPointerDown(ev);else if(point<=31)c.OnDrag(ev);else c.OnPointerUp(ev);
+point++;return;
+}
+if(stage==3){if(!card.activeInHierarchy||opacity.alpha<.99f||!opacity.interactable)return;if(logs!=1)throw new Exception("Log count "+logs);
+var hand=panel.GetComponentsInChildren<RectTransform>(true).FirstOrDefault(x=>x.name=="GuideHand");
+report.Add(lessons[letter].letter+": PASS complete=True Trace Complete logs=1 rewardVisible=True alpha="+opacity.alpha+" interactable=True (presentation Inactive before tracing)");
+System.IO.File.WriteAllText(file,"RUNNING "+report.Count+"/26\n"+string.Join("\n",report));stage=0;}
+}catch(Exception e){System.IO.File.WriteAllText(file,"FAIL: "+e+"\n"+string.Join("\n",report));EditorApplication.update-=tick;Application.logMessageReceived-=log;Application.runInBackground=savedBackground;}
+};EditorApplication.update+=tick;return "A-Z real-scene frame-by-frame test started; includes Inactive presentation regression on every letter; tutorial skipped via ResetTracing after entrance, no forced input progress/Update/tween completion.";

@@ -84,7 +84,16 @@ namespace WeDraw.Mode4
             for (int i = 0; i < sparkles.Length; i++) { sparklePositions[i] = sparkles[i].anchoredPosition; sparkleScales[i] = sparkles[i].localScale; }
             initialized = true;
         }
-        void OnEnable() => Initialize();
+        void OnEnable()
+        {
+            Initialize();
+            // Resume a finished lesson after re-enabling/reloading the presentation.
+            if (tracing != null && tracing.IsComplete)
+            {
+                var reward = GetComponent<AlphabetCompletionReward>();
+                if (reward != null) PlayCompletion(reward.ShowReward);
+            }
+        }
         void OnDisable()
         {
             phase = Phase.Inactive; StopOwned();
@@ -211,7 +220,10 @@ namespace WeDraw.Mode4
         }
         public void PlayCompletion(UnityAction afterCompletion)
         {
-            if (!tracing.IsComplete || tracing.IsDemonstrating || phase != Phase.Ready) return;
+            // Genuine completion must still reveal its reward if a lifecycle reset left
+            // the active screen Inactive. Do not drop the callback on a visual-state gate.
+            if (!tracing.IsComplete || tracing.IsDemonstrating || !isActiveAndEnabled ||
+                phase == Phase.Completing || phase == Phase.Closing) return;
             phase = Phase.Completing; Block(); ClearEffects();
             if (!animationsEnabled || !completionEnabled) { Ready(); afterCompletion?.Invoke(); return; }
             celebration = DOTween.Sequence().SetUpdate(true).SetId(this);

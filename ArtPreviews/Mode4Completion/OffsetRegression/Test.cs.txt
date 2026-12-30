@@ -1,0 +1,22 @@
+var p=Resources.FindObjectsOfTypeAll<WeDraw.Mode4.AlphabetLessonPanel>().Single(x=>x.gameObject.scene.IsValid()&&x.name=="Mode4DrawingPanel");
+var c=p.GetComponentInChildren<WeDraw.Mode4.AlphabetTracingController>(true); var g=p.GetComponentInChildren<WeDraw.Mode4.AlphabetTraceGraphic>(true);
+var f=System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance; var ev=UnityEngine.EventSystems.EventSystem.current;
+var pd=new UnityEngine.EventSystems.PointerEventData(ev){pointerId=-1,button=UnityEngine.EventSystems.PointerEventData.InputButton.Left};
+var report=new System.Collections.Generic.List<string>(); var hits=new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+foreach(float offset in new float[]{0,25,40,50,-25,-40,-50}) {
+c.ResetTracing(); var motion=p.GetComponentInChildren<WeDraw.Mode4.TracingScreenAnimationController>(true);
+var seq=(DG.Tweening.Sequence)typeof(WeDraw.Mode4.TracingScreenAnimationController).GetField("celebration",f).GetValue(motion);
+if(seq!=null) DG.Tweening.TweenExtensions.Kill(seq,false);
+c.SetPresentationBlocked(false);
+for(int i=0;i<=194 && !c.IsComplete;i++){
+float t=i/200f; var a=g.GetPointAt(0,t); var tangent=(g.GetPointAt(0,Mathf.Min(1,t+.002f))-g.GetPointAt(0,Mathf.Max(0,t-.002f))).normalized;
+var local=a+new Vector2(-tangent.y,tangent.x)*offset;pd.position=RectTransformUtility.WorldToScreenPoint(null,g.rectTransform.TransformPoint(local));
+if(i==0){hits.Clear();ev.RaycastAll(pd,hits);if(hits.Count==0||UnityEngine.EventSystems.ExecuteEvents.GetEventHandler<UnityEngine.EventSystems.IPointerDownHandler>(hits[0].gameObject)!=c.gameObject)throw new Exception("Original scene input obstructed: "+string.Join(",",hits.Select(h=>h.gameObject.name))); UnityEngine.EventSystems.ExecuteEvents.Execute(c.gameObject,pd,UnityEngine.EventSystems.ExecuteEvents.pointerDownHandler);}
+else UnityEngine.EventSystems.ExecuteEvents.Execute(c.gameObject,pd,UnityEngine.EventSystems.ExecuteEvents.dragHandler);
+}
+UnityEngine.EventSystems.ExecuteEvents.Execute(c.gameObject,pd,UnityEngine.EventSystems.ExecuteEvents.pointerUpHandler);
+typeof(WeDraw.Mode4.AlphabetTracingController).GetMethod("Update",f).Invoke(c,null);
+report.Add("C offset="+offset+" complete="+c.IsComplete+" handVisible="+((RectTransform)typeof(WeDraw.Mode4.AlphabetTracingController).GetField("guideHand",f).GetValue(c)).gameObject.activeSelf);
+if(!c.IsComplete)throw new Exception(report.Last());
+}
+System.IO.File.WriteAllLines("ArtPreviews/Mode4Completion/OffsetRegression/after-C.txt",report);return report;

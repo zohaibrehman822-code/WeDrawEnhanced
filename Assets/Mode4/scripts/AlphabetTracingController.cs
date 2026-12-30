@@ -279,7 +279,12 @@ namespace WeDraw.Mode4
 
             // A fast continuous swipe is accepted. Small backward movements never erase progress.
             progress = Mathf.Max(progress, projected);
-            if ((!closed || progress >= 0.8f) && Vector2.Distance(position, end) <= Scaled(finishRadius)) progress = 1f;
+            // Use the same forgiving path corridor at the end as along the stroke.
+            // A valid trace beside the centre line must not get stuck at an otherwise filled tip.
+            float remaining = (1f - projected) * traceGraphic.GetStrokeLength(strokeIndex);
+            if ((!closed || progress >= 0.8f) &&
+                (remaining <= Scaled(finishRadius) || Vector2.Distance(position, end) <= Scaled(finishRadius)))
+                progress = 1f;
             RefreshInstruction();
         }
 
@@ -325,7 +330,7 @@ namespace WeDraw.Mode4
                 activePointer = null;
                 awaitingLift = false;
                 pendingPositions.Clear();
-                Debug.Log("Alphabet " + traceGraphic.Letter + " tracing complete.", this);
+                Debug.Log("Trace Complete", this);
             }
             else if (!newTouch)
             {

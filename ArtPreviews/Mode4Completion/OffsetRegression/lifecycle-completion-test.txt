@@ -1,0 +1,1 @@
+PASS: Real presentation disabled/re-enabled before tracing (Inactive state); reward visible alpha1, exact log once. C traced via frame-by-frame Down/Drag/Up on original scene. Normal Update/completion, no forced progress/Update/tween completion. Exact Trace Complete log count=1; IsComplete=True.

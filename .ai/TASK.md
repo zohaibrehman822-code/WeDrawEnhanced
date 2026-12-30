@@ -1,23 +1,8 @@
 # Active Task
-Status: COMPLETE — MODE4 ALPHABET COMPLETION
+Status: COMPLETE — A-Z final verification
 
-## Objective
-Fix every alphabet remaining unfinished after tracing, with the hand/start dot still visible.
+User requested every alphabet tested once after reward lifecycle fix. All26 real scene lessons PASS: actual frame-by-frame pointer Down/Drag/Up and natural Update, one exact Trace Complete log per letter, reward visible alpha1 and interactable. Presentation disabled/re-enabled before each trace to exercise actual Inactive-state bug. Opening tutorial skipped via ResetTracing after entrance; correct lifts at stroke transitions. No forced progress, Update invocation or tween completion.
 
-## Change
-Assets/Mode4/scripts/AlphabetTracingController.cs now validates the final PointerUp position, queues it across pending connected strokes, and completes on validated progress rather than waiting for display smoothing.
-Existing path tolerance, pointer ownership, closed-loop and required-lift rules retained.
+Evidence: ArtPreviews/Mode4Completion/OffsetRegression/all-alphabets-final.txt and archived AllAlphabetsFinalTest.cs.txt. First harness attempt missed required lift on A; corrected harness and restarted whole26 sweep, final run passed. No further production edits needed this turn; shared fixes cover all alphabet lessons.
 
-## Verification
-- 26/26 letter assets: release-at-end trace, completion and visible reward passed in automated Play checks on a clone of the real panel.
-- 10 negative-input checks, fast joined A diagonals, and paused-time A passed.
-- Final import/compile passed; Console errors 0; Play stopped; active Splash scene clean.
-- Scene/project settings/all 26 letter hashes unchanged. User colour edits preserved.
-- QA scripts/prefabs archived as text outside Assets and removed from Assets.
-- Evidence: ArtPreviews/Mode4Completion/README.md and after-fix-all-letters.txt.
-- No physical-device/full game-flow validation.
-
-## Constraints / next action
-No changes to artwork, colours, layout or unrelated audio/Settings work. Await user feedback.
-Earlier Settings animation implementation also verified and QA cleanup finished; see STATE and ArtPreviews/Settings/Animation.
-Read-only UI size audit from another task retained in STATE and ArtPreviews/UISizeAudit/report.json; no deletion authorized by that audit.
+Compile passed; Console errors0. Background override restored false. User Play left running with completed Z reward. No scene or data edits, unrelated HeaderDrawing importer change preserved. No physical-device test. Next: await user feedback.
