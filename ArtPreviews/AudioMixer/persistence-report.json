@@ -1,0 +1,16 @@
+{
+  "musicSources": 4,
+  "sfxSources": 13,
+  "backendReadyForSettings": true,
+  "cleanReload": true,
+  "playing": false,
+  "parameters": [
+    "MusicVolume",
+    "SfxVolume"
+  ],
+  "groups": [
+    "Master",
+    "BG Music",
+    "Gameplay SFX"
+  ]
+}

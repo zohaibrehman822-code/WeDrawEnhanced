@@ -1,0 +1,227 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using DG.Tweening;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+public static class SettingsAnimationQA
+{
+    const string Fixture = "Assets/Scripts/UI/Editor/SettingsAnimationFixture.prefab";
+    const string Dir = "ArtPreviews/Settings/Animation/";
+    const BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic;
+    static IEnumerator routine;
+    static GameObject canvasObject, cameraObject, eventObject;
+    static SettingsPanelAnimationController motion;
+    static Camera camera;
+    static Canvas canvas;
+    static EventSystem events;
+    static int checks, frames, closes, lastFrame;
+    static float savedTimeScale;
+    static string preferenceSnapshot;
+    static readonly string[] Keys = { "Music.Volume", "Music.Muted", "Music.LastVolume", "SFX.Volume", "SFX.Muted", "SFX.LastVolume" };
+    static readonly Dictionary<RectTransform, (Vector2, Vector3)> poses = new Dictionary<RectTransform, (Vector2, Vector3)>();
+    static readonly Dictionary<Button, ColorBlock> colours = new Dictionary<Button, ColorBlock>();
+    static void Check(bool ok, string reason) { checks++; if (!ok) throw new Exception(reason); }
+    static void Near(float value, float expected, string reason) => Check(Mathf.Abs(value - expected) < .0001f, reason + ": " + value + " expected " + expected);
+    static T Read<T>(object target, string field) => (T)target.GetType().GetField(field, F).GetValue(target);
+    static Sequence Transition() => Read<Sequence>(motion, "transition");
+    static string Prefs() => string.Join("|", Keys.Select(k => PlayerPrefs.HasKey("WeDraw.Audio." + k) + ":" + PlayerPrefs.GetFloat("WeDraw.Audio." + k, -987f) + ":" + PlayerPrefs.GetInt("WeDraw.Audio." + k, -987)));
+
+    public static string Prepare()
+    {
+        if (EditorApplication.isPlaying) throw new Exception("Prepare in Edit Mode");
+        var source = UnityEngine.Resources.FindObjectsOfTypeAll<SettingsPanelView>().Single(p => p.gameObject.scene.IsValid());
+        var sourceCanvas = source.transform.parent.GetComponentInParent<Canvas>();
+        var root = new GameObject("Settings animation QA", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        root.SetActive(false);
+        try
+        {
+            EditorUtility.CopySerialized(sourceCanvas, root.GetComponent<Canvas>());
+            EditorUtility.CopySerialized(sourceCanvas.GetComponent<CanvasScaler>(), root.GetComponent<CanvasScaler>());
+            var clone = UnityEngine.Object.Instantiate(source.gameObject, root.transform, false);
+            clone.name = "SettingOpenPanel"; clone.SetActive(false);
+            var view = clone.GetComponent<SettingsPanelView>(); view.enabled = false;
+            var data = new SerializedObject(view); data.FindProperty("audioMixer").objectReferenceValue = null;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            // Match the existing reference capture without touching any real mixer or saved state.
+            foreach (string row in new[] { "music", "sound" })
+            {
+                var image = (Image)data.FindProperty(row + ".background").objectReferenceValue;
+                image.sprite = (Sprite)data.FindProperty(row == "music" ? "buttonOn" : "buttonOff").objectReferenceValue;
+                image.material = (Material)data.FindProperty(row == "music" ? "buttonOnMaterial" : "buttonOffMaterial").objectReferenceValue;
+            }
+            PrefabUtility.SaveAsPrefabAsset(root, Fixture);
+            return "Isolated animation fixture saved; production mixer and preferences excluded.";
+        }
+        finally { UnityEngine.Object.DestroyImmediate(root); }
+    }
+
+    public static string Start()
+    {
+        if (!EditorApplication.isPlaying || routine != null) throw new Exception("Run once in Play Mode");
+        checks = frames = closes = 0; poses.Clear(); colours.Clear(); savedTimeScale = Time.timeScale; preferenceSnapshot = Prefs();
+        routine = Run(); lastFrame = -1; EditorApplication.update += Tick;
+        return "Settings animation checks started";
+    }
+
+    static void Tick()
+    {
+        if (Time.frameCount == lastFrame) return;
+        lastFrame = Time.frameCount;
+        try
+        {
+            if (routine.MoveNext()) return;
+            File.WriteAllText(Dir + "play-report.txt", "PASS: " + checks + " checks; " + frames + " native captures; unscaled real-time open/close passed; preferences unchanged.");
+            Cleanup();
+        }
+        catch (Exception e)
+        {
+            File.WriteAllText(Dir + "play-report.txt", "FAIL: " + e);
+            Cleanup();
+        }
+    }
+
+    static void AssertRest()
+    {
+        foreach (var entry in poses)
+        {
+            Check(entry.Key.anchoredPosition == entry.Value.Item1, "Position drift: " + entry.Key.name);
+            Check(entry.Key.localScale == entry.Value.Item2, "Scale drift: " + entry.Key.name);
+        }
+        Near(Read<CanvasGroup>(motion, "contentGroup").alpha, 1f, "Content not opaque");
+        Near(Read<CanvasGroup>(motion, "skyGroup").alpha, 1f, "Sky not opaque");
+        Near(Read<CanvasGroup>(motion, "dimmer").alpha, 0f, "Dimmer left visible");
+        Near(Read<CanvasGroup>(motion, "backfill").alpha, 0f, "Transition backing left visible");
+        foreach (var item in colours) Check(item.Key.colors == item.Value, "Control tint settings not restored");
+    }
+
+    static void Layout(int width, int height, RenderTexture rt)
+    {
+        camera.targetTexture = rt; camera.pixelRect = new Rect(0, 0, width, height);
+        camera.Render();
+        typeof(CanvasScaler).GetMethod("Handle", F).Invoke(canvasObject.GetComponent<CanvasScaler>(), null);
+        Canvas.ForceUpdateCanvases();
+        foreach (var fitter in motion.GetComponentsInChildren<AspectRatioFitter>(true)) { fitter.SetLayoutHorizontal(); fitter.SetLayoutVertical(); }
+        LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)motion.transform); Canvas.ForceUpdateCanvases();
+    }
+
+    static void Capture(string name, int width, int height, bool compare)
+    {
+        var rt = new RenderTexture(width, height, 24);
+        var previous = RenderTexture.active;
+        Texture2D actual = null, expected = null;
+        try
+        {
+            Layout(width, height, rt); camera.Render(); RenderTexture.active = rt;
+            actual = new Texture2D(width, height, TextureFormat.RGB24, false);
+            actual.ReadPixels(new Rect(0, 0, width, height), 0, 0); actual.Apply();
+            File.WriteAllBytes(Dir + name + ".png", actual.EncodeToPNG()); frames++;
+            if (compare)
+            {
+                expected = new Texture2D(2, 2);
+                ImageConversion.LoadImage(expected, File.ReadAllBytes("ArtPreviews/Settings/ExactMatch/Settings-" + width + "x" + height + ".png"));
+                var a = actual.GetPixels32(); var b = expected.GetPixels32();
+                Check(a.Length == b.Length, "Reference resolution changed");
+                long difference = 0;
+                for (int i = 0; i < a.Length; i++) difference += Math.Abs(a[i].r - b[i].r) + Math.Abs(a[i].g - b[i].g) + Math.Abs(a[i].b - b[i].b);
+                Check(difference == 0, "Settled artwork changed: RGB difference " + difference + " at " + width + "x" + height);
+                foreach (var button in motion.transform.Find("PremiumContent").GetComponentsInChildren<Button>(true))
+                {
+                    var r = (RectTransform)button.transform; var point = RectTransformUtility.WorldToScreenPoint(camera, r.TransformPoint(r.rect.center));
+                    var results = new List<RaycastResult>(); motion.GetComponent<GraphicRaycaster>().Raycast(new PointerEventData(events) { position = point }, results);
+                    Check(results.Count > 0 && results[0].gameObject == button.gameObject, "Control blocked at rest: " + button.name);
+                }
+            }
+        }
+        finally
+        {
+            RenderTexture.active = previous; camera.targetTexture = null;
+            UnityEngine.Object.DestroyImmediate(rt); if (actual != null) UnityEngine.Object.DestroyImmediate(actual);
+            if (expected != null) UnityEngine.Object.DestroyImmediate(expected);
+        }
+    }
+
+    static IEnumerator Run()
+    {
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(Fixture);
+        canvasObject = UnityEngine.Object.Instantiate(asset); UnityEngine.Object.DontDestroyOnLoad(canvasObject);
+        motion = canvasObject.GetComponentInChildren<SettingsPanelAnimationController>(true);
+        canvas = canvasObject.GetComponent<Canvas>(); canvas.renderMode = RenderMode.ScreenSpaceCamera;
+        cameraObject = new GameObject("Settings QA camera", typeof(Camera)); UnityEngine.Object.DontDestroyOnLoad(cameraObject);
+        camera = cameraObject.GetComponent<Camera>(); camera.orthographic = true; camera.transform.position = new Vector3(0, 0, -100);
+        camera.nearClipPlane = .1f; camera.farClipPlane = 300; camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color32(94,173,255,255);
+        foreach (Transform t in canvasObject.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = 31;
+        camera.cullingMask = 1 << 31; canvas.worldCamera = camera; canvas.planeDistance = 10;
+        motion.GetComponent<Canvas>().worldCamera = camera;
+        eventObject = new GameObject("Settings QA events", typeof(EventSystem)); UnityEngine.Object.DontDestroyOnLoad(eventObject);
+        events = eventObject.GetComponent<EventSystem>(); canvasObject.SetActive(true);
+        foreach (string key in new[] { "frame", "heading", "music", "sound", "close" })
+        {
+            var part = Read<SettingsPanelAnimationController.Part>(motion, key);
+            poses.Add(part.rect, (part.rect.anchoredPosition, part.rect.localScale));
+        }
+        var close = motion.transform.Find("PremiumContent/Close").GetComponent<Button>();
+        var buttons = motion.transform.Find("PremiumContent").GetComponentsInChildren<Button>(true);
+        foreach (var button in buttons) colours.Add(button, button.colors);
+        Read<Button.ButtonClickedEvent>(motion, "m_OnClick").AddListener(() => closes++);
+        motion.gameObject.SetActive(true); Transition().Pause();
+        Check(!motion.IsReady && buttons.All(b => !b.IsInteractable()), "Input enabled during entrance");
+        foreach (var button in buttons) Check(button.colors.disabledColor == button.colors.normalColor, "Transition dimmed a button");
+        Near(Read<float>(motion, "panelFactor"), .88f, "Initial scale");
+        Near(Read<float>(motion, "panelY"), -20f, "Initial rise");
+        Transition().Goto(.24f, false); Capture("Opening-024", 1672, 941, false);
+        Check(Read<SettingsPanelAnimationController.Part>(motion, "music").group.alpha > Read<SettingsPanelAnimationController.Part>(motion, "sound").group.alpha, "Row stagger missing");
+        Transition().Goto(.5f, false); Check(motion.IsReady, "Entrance not ready at .5s"); AssertRest();
+        Check(buttons.All(b => b.IsInteractable()), "Controls not restored");
+        Capture("Settled-1672x941", 1672, 941, true);
+        Capture("Settled-1280x720", 1280, 720, true);
+        Capture("Settled-2340x1080", 2340, 1080, true);
+        int uiCount = motion.GetComponentsInChildren<Transform>(true).Length;
+        close.onClick.Invoke(); var exit = Transition(); exit.Pause();
+        Check(motion.IsClosing && closes == 0 && motion.gameObject.activeSelf, "Close action was not deferred");
+        exit.Goto(.06f, false); Near(Read<float>(motion, "closeFactor"), .92f, "Close press");
+        close.onClick.Invoke(); Check(Transition() == exit, "Rapid close restarted exit");
+        exit.Goto(.27f, false); Check(closes == 0 && motion.gameObject.activeSelf, "Closed before exit finished");
+        Capture("Closing-027", 1672, 941, false);
+        exit.Goto(.36f, false); Check(!motion.gameObject.activeSelf && closes == 1, "Original Close action missing/duplicated"); AssertRest();
+        close.onClick.Invoke(); Check(closes == 1, "Inactive close invoked again");
+        for (int attempt = 0; attempt < 6; attempt++)
+        {
+            motion.gameObject.SetActive(true); var open = Transition(); open.Pause(); open.Goto(.13f + attempt * .03f, false);
+            motion.gameObject.SetActive(false); Check(!open.IsActive(), "Disabled entrance left a tween"); AssertRest();
+            motion.gameObject.SetActive(true); Transition().Pause(); Transition().Goto(.5f, false);
+            motion.Close(); var interrupted = Transition(); interrupted.Pause(); interrupted.Goto(.18f, false);
+            motion.PlayOpening(); var reopened = Transition(); reopened.Pause();
+            Check(!interrupted.IsActive(), "Interrupted exit left a tween"); reopened.Goto(.5f, false); AssertRest();
+            Check(closes == 1, "Cancelled exit invoked Close");
+            motion.gameObject.SetActive(false);
+        }
+        Check(motion.GetComponentsInChildren<Transform>(true).Length == uiCount, "Runtime UI created");
+        Time.timeScale = 0f;
+        motion.gameObject.SetActive(true);
+        double until = EditorApplication.timeSinceStartup + .75;
+        while (EditorApplication.timeSinceStartup < until) yield return null;
+        Check(motion.IsReady, "Opening stalled at timeScale zero"); AssertRest();
+        close.onClick.Invoke();
+        until = EditorApplication.timeSinceStartup + .55;
+        while (EditorApplication.timeSinceStartup < until) yield return null;
+        Check(!motion.gameObject.activeSelf && closes == 2, "Closing stalled at timeScale zero");
+        Check(Prefs() == preferenceSnapshot, "Player audio preferences changed");
+    }
+
+    static void Cleanup()
+    {
+        EditorApplication.update -= Tick; routine = null; Time.timeScale = savedTimeScale;
+        if (canvasObject != null) UnityEngine.Object.DestroyImmediate(canvasObject);
+        if (cameraObject != null) UnityEngine.Object.DestroyImmediate(cameraObject);
+        if (eventObject != null) UnityEngine.Object.DestroyImmediate(eventObject);
+    }
+}
+#endif

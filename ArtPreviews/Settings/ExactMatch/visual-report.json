@@ -1,0 +1,92 @@
+{
+  "checks": 1089,
+  "hits": 21,
+  "renders": 7,
+  "referencePositions": [
+    {
+      "name": "SkyTop",
+      "x": 0.5,
+      "y": 0.9128586
+    },
+    {
+      "name": "SkyLeft",
+      "x": 0.07296648,
+      "y": 0.4484591
+    },
+    {
+      "name": "SkyRight",
+      "x": 0.927930653,
+      "y": 0.4484591
+    },
+    {
+      "name": "SkyBottom",
+      "x": 0.5,
+      "y": 0.0356004722
+    },
+    {
+      "name": "PanelFrame",
+      "x": 0.500897169,
+      "y": 0.4484591
+    },
+    {
+      "name": "TitlePlaque",
+      "x": 0.5017942,
+      "y": 0.7943677
+    },
+    {
+      "name": "MusicRow/RowBacking",
+      "x": 0.499700963,
+      "y": 0.5515409
+    },
+    {
+      "name": "MusicRow/Medallion",
+      "x": 0.26345697,
+      "y": 0.548884153
+    },
+    {
+      "name": "MusicRow/AudioButton",
+      "x": 0.6913876,
+      "y": 0.5520722
+    },
+    {
+      "name": "MusicRow/AudioButton/Speaker",
+      "x": 0.65176487,
+      "y": 0.551525652
+    },
+    {
+      "name": "MusicRow/PaintedLabel",
+      "x": 0.387858868,
+      "y": 0.5568544
+    },
+    {
+      "name": "SoundRow/RowBacking",
+      "x": 0.499700963,
+      "y": 0.2975558
+    },
+    {
+      "name": "SoundRow/Medallion",
+      "x": 0.26345697,
+      "y": 0.294899076
+    },
+    {
+      "name": "SoundRow/AudioButton",
+      "x": 0.6913876,
+      "y": 0.29808715
+    },
+    {
+      "name": "SoundRow/AudioButton/Speaker",
+      "x": 0.65176487,
+      "y": 0.297540516
+    },
+    {
+      "name": "SoundRow/PaintedLabel",
+      "x": 0.389653116,
+      "y": 0.3018066
+    },
+    {
+      "name": "Close",
+      "x": 0.7927632,
+      "y": 0.777895868
+    }
+  ]
+}

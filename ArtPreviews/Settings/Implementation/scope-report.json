@@ -1,0 +1,9 @@
+{
+  "addedAuthoredUIBlocks": 77,
+  "scope": "Settings viewport/input image;legacy child parents;original close visual/fit;new authored UI and SettingsPanelView only",
+  "oldDirectChildrenRetained": 12,
+  "unrelatedSerializationExcluded": 514,
+  "changedExistingBlocks": 16,
+  "preserved": "All original Button actions/callers,Canvas Scalers and sorting,audio backend/sources,gameplay/brush/navigation components and other UI",
+  "deletedBlocks": 0
+}

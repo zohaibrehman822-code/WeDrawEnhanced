@@ -1,0 +1,7 @@
+{
+  "status": "APPROVED_AND_APPLIED",
+  "sourceFile": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-689d323e-7453-4dcb-98e2-7c91189b46dc.png",
+  "reference": "ArtPreviews/Settings/v1/Settings-Premium-Preview.png",
+  "prompt": "Edit the supplied Settings design preview. Change ONLY the two row text labels: replace 'BG MUSIC' with EXACTLY 'Music' (capital M, lowercase usic); replace 'GAMEPLAY SFX' with EXACTLY 'Sound' (capital S, lowercase ound). Keep the same bold rounded dark royal-blue type style, size and left alignment of the labels. Preserve everything else: exact landscape framing, sky/cloud/rainbow background, turquoise and gold ivory panel, SETTINGS header, red X close button, music-note and speaker medallions, first green ON button, second coral OFF button, all positions, spacing, materials, lighting and proportions. No additional words, sliders, controls or decorations. Return one complete revised preview image.",
+  "notes": "Approved artwork now extracted into exact sprite parts with authored masks. Reference-size Unity render matches RGB exactly; actual QHD Game View and independent Music/Sound controls verified. See ArtPreviews/Settings/ExactMatch. Rejected generic-font implementation must not be restored."
+}

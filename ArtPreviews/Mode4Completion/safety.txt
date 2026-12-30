@@ -1,0 +1,1 @@
+PASS: 10 negative-input checks: foreign/no pointer, off-path, partial, blocked/demo, closed-loop start and required-lift boundary.

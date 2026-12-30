@@ -1,0 +1,8 @@
+{
+  "changedExistingSettingsBlocks": 30,
+  "newAuthoredArtBlocks": 24,
+  "deletedBlocks": 0,
+  "unrelatedSerializerChangesExcluded": 514,
+  "scope": "Settings subtree visual/layout/art references only;original Button components retained byte-for-byte",
+  "outsideSettings": "All original blocks preserved,including audio,gameplay,brushes,other UI and navigation"
+}

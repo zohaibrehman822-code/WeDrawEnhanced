@@ -1,0 +1,10 @@
+{
+  "preserved": "All clips,source gains,loops,UI layout,existing callbacks,brushes,artwork and other controllers",
+  "unrelatedSerializerChangesExcluded": 514,
+  "existingPrefabRootReferencesMaterialized": 1,
+  "changedExistingBlocks": 21,
+  "deletedBlocks": 0,
+  "scope": "17 mixer outputs;BG autoplay ownership;SoundManager backend/component;two selection SFX legacy-volume references;Unity serialized the already-existing prefab root transform",
+  "newAudioComponentBlocks": 1,
+  "totalNewBlocks": 2
+}

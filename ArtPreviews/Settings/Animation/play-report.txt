@@ -1,0 +1,1 @@
+PASS: 307 checks; 5 native captures; unscaled real-time open/close passed; preferences unchanged.

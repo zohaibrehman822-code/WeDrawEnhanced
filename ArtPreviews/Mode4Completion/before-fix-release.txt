@@ -1,0 +1,7 @@
+FAIL: System.Exception: Stroke did not advance: A
+  at Mode4CompletionQA+<Run>d__17.MoveNext () [0x005ba] in M:\FunsolUnity\WeDrawEnhanced\Assets\Mode4\scripts\Editor\Mode4CompletionQA.cs:126 
+  at Mode4CompletionQA.Tick () [0x00017] in M:\FunsolUnity\WeDrawEnhanced\Assets\Mode4\scripts\Editor\Mode4CompletionQA.cs:68 
+A stroke=0 next=1 progress=0.0441146 display=0 phase=Ready
+A stroke=1 next=2 progress=0 display=0 phase=Ready
+A endpoint delivered on release: before=0.8400002 after=0.8400002
+A stroke=2 next=2 progress=0.8400002 display=0.84 phase=Ready

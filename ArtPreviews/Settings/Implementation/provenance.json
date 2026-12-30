@@ -1,0 +1,19 @@
+{
+  "status": "APPROVED_AND_APPLIED",
+  "reference": "ArtPreviews/Settings/v2/Settings-Premium-Preview.png",
+  "assets": [
+    {
+      "id": "SettingsParts-v1",
+      "source": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-d1458950-fd86-4b66-8ac6-3057d177c66e.png",
+      "destination": "Assets/Mode4/sprites/SettingsPanel/SettingsParts-v1.png",
+      "prompt": "Reference is the approved Settings mockup. Match its exact premium children's game 2.5D turquoise/cyan, thin gold trim, warm ivory, royal blue, green/coral style. Production sprite artwork, straight-on orthographic view, no perspective, no typography unless explicitly requested. Clean smooth antialiased shapes, controlled polished depth, no sparkles or extra decorations. Create ONE transparent sprite atlas, LANDSCAPE 3 columns by 3 rows, 9 equal generously spaced cells, every asset isolated with plenty of fully transparent separation. Exactly 9 assets in strict reading order. Row1 col1: EMPTY warm ivory rounded rectangular popup body with thick turquoise outer rim and thin gold inset, wide aspect 1.7:1, NO title, NO controls, NO icons inside. Row1 col2: EMPTY royal blue header plaque with cyan outer rim and thin gold inset, aspect 3.7:1, NO words. Row1 col3: EMPTY horizontal cream inset row with thin turquoise rim, aspect 4.8:1, no icons or text. Row2 col1: circular blue gold medallion with golden musical note as reference. Row2 col2: circular purple gold medallion with golden speaker/sound waves as reference. Row2 col3: circular coral/pink gold rim CLOSE button with white X, as reference. Row3 col1: EMPTY green ON-state capsule button with gold rim, aspect 2.3:1, no speaker, no text. Row3 col2: EMPTY coral/pink OFF-state capsule button with gold rim, aspect 2.3:1, no speaker, no text. Row3 col3: two separate WHITE speaker symbols side by side with plenty of transparent space: left a white speaker with sound waves, right a white speaker crossed out with one slash, exactly matching button icon style from reference. No extra symbols anywhere. All backgrounds outside artwork and between cells transparent. Do not repeat controls, do not assemble a full panel; each cell is an independent reusable UI component. Strong equal 3x3 grid. Entire artwork has transparent outer margins."
+    },
+    {
+      "id": "SettingsBackground-v1",
+      "source": "C:\\Users\\Zohaib\\.codex\\generated_images\\01a29974-9165-7fe2-bdb6-f27aeb9b2349\\exec-14b58850-1a4c-4963-b164-a9966ea6aa8d.png",
+      "destination": "Assets/Mode4/sprites/SettingsPanel/SettingsBackground-v1.png",
+      "prompt": "Reference is the approved Settings mockup. Match its exact premium children's game 2.5D turquoise/cyan, thin gold trim, warm ivory, royal blue, green/coral style. Production sprite artwork, straight-on orthographic view, no perspective, no typography unless explicitly requested. Clean smooth antialiased shapes, controlled polished depth, no sparkles or extra decorations. Create ONLY the clean background from the reference. Landscape 16:9 blue sky smoothly fading to pale lavender near bottom, exactly a few soft white clouds near upper left and upper right edges, soft rainbow bands confined to lower left and lower right corners, roomy clear center. REMOVE the entire Settings panel, header, controls, frame, labels and close button. Absolutely no text, icons, buttons or UI. Background only. No noise or sparkles. Match original reference's soft simple colours and visual arrangement."
+    }
+  ],
+  "notes": "Modular production art generated from approved style reference. Original PNG bytes preserved. Sprite metadata slices only. Editable TMP labels. No runtime UI creation."
+}

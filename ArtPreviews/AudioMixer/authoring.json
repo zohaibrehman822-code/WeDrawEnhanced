@@ -1,0 +1,168 @@
+{
+  "musicSources": 4,
+  "sfxSources": 13,
+  "selectionControllers": 2,
+  "allowedOriginalBlocks": [
+    1235033209,
+    1591847893,
+    1383744818,
+    595967567,
+    1883359081,
+    332239491,
+    609314597,
+    972357009,
+    1951743933,
+    155361972,
+    1123549441,
+    256809144,
+    1018707465,
+    234646301,
+    1138179403,
+    1624797382,
+    802467807,
+    1275068612,
+    1275068611,
+    1275068614,
+    1964435920,
+    892009377
+  ],
+  "sourceVolumesPreserved": true,
+  "routes": [
+    {
+      "name": "LoadingDrawing",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "DrawingEntry",
+      "loop": false,
+      "playOnAwake": true
+    },
+    {
+      "name": "BackgroundMusic",
+      "group": "BG Music",
+      "volume": 0.467,
+      "clip": "Game-background-music",
+      "loop": true,
+      "playOnAwake": false
+    },
+    {
+      "name": "DrawingModeMusic",
+      "group": "BG Music",
+      "volume": 0.467,
+      "clip": "DrawingModeMusic",
+      "loop": true,
+      "playOnAwake": false
+    },
+    {
+      "name": "ImageFillModeMusic",
+      "group": "BG Music",
+      "volume": 0.467,
+      "clip": "ColorFillModeMusic",
+      "loop": true,
+      "playOnAwake": false
+    },
+    {
+      "name": "PaintingModeMusic",
+      "group": "BG Music",
+      "volume": 0.467,
+      "clip": "PaintingModeMusic",
+      "loop": true,
+      "playOnAwake": false
+    },
+    {
+      "name": "RewardVoice",
+      "group": "Gameplay SFX",
+      "volume": 0.8,
+      "clip": null,
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "RewardEffects",
+      "group": "Gameplay SFX",
+      "volume": 0.8,
+      "clip": null,
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "RewardVoice",
+      "group": "Gameplay SFX",
+      "volume": 0.8,
+      "clip": null,
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "RewardEffects",
+      "group": "Gameplay SFX",
+      "volume": 0.8,
+      "clip": null,
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "FillModePanel",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "clear-the screen",
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "BubbleSound",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "Bubble Pop Sound",
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "CompletedSound",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "completed-the color of picture (1)",
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "Mode3Panel",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "clear-the screen",
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "brushSound",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "BrushingSound3",
+      "loop": true,
+      "playOnAwake": false
+    },
+    {
+      "name": "DrawingPanel",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "clear-the screen",
+      "loop": false,
+      "playOnAwake": false
+    },
+    {
+      "name": "BrushSound",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": "BrushingSound3",
+      "loop": true,
+      "playOnAwake": false
+    },
+    {
+      "name": "ChooseLetterSelectionAudio",
+      "group": "Gameplay SFX",
+      "volume": 1.0,
+      "clip": null,
+      "loop": false,
+      "playOnAwake": false
+    }
+  ]
+}

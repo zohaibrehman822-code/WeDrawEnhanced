@@ -1,0 +1,36 @@
+{
+  "status": "READ_ONLY_NO_DELETIONS",
+  "buildOutput": "M:/Unity/builts/WeDraw/WeDraw.apk",
+  "buildDate": "2026-12-29T03:38:39",
+  "actualApkBytes": 379207240,
+  "reportTotalBytes": 1532607949,
+  "candidates": [
+    {
+      "path": "Assets/NewUI/Background.png",
+      "sourceBytes": 2460264,
+      "sceneDependency": false,
+      "latestBuildPackedBytes": 0
+    },
+    {
+      "path": "Assets/NewUI/LoadingPage/Background.png",
+      "sourceBytes": 1756766,
+      "sceneDependency": false,
+      "latestBuildPackedBytes": 0
+    },
+    {
+      "path": "Assets/Mode4/sprites/LevelComplete/ApprovedReference.png",
+      "sourceBytes": 1510295,
+      "sceneDependency": false,
+      "latestBuildPackedBytes": 0
+    },
+    {
+      "path": "Assets/Mode4/sprites/SettingsPanel/SettingsBackground-v1.png",
+      "sourceBytes": 1189321,
+      "sceneDependency": false,
+      "latestBuildPackedBytes": 0
+    }
+  ],
+  "legacySettingsAtlasPackedBytes": 6293296,
+  "tracingFoldersPackedBytes": 866890972,
+  "notes": "Source file sizes and packed data are not APK savings. Listed candidates absent from enabled-scene deps and latest build; deleting them cleans project only. Legacy Settings atlas remains referenced;unlink before removal. Tracing masks/templates are functional assets;optimize rather than delete."
+}

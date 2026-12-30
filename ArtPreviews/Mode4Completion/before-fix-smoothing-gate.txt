@@ -1,0 +1,35 @@
+FAIL: System.Exception: Stroke did not advance: H
+  at Mode4CompletionQA+<Run>d__17.MoveNext () [0x005ba] in M:\FunsolUnity\WeDrawEnhanced\Assets\Mode4\scripts\Editor\Mode4CompletionQA.cs:126 
+  at Mode4CompletionQA.Tick () [0x00017] in M:\FunsolUnity\WeDrawEnhanced\Assets\Mode4\scripts\Editor\Mode4CompletionQA.cs:68 
+A stroke=0 next=1 progress=0.0441146 display=0 phase=Ready
+A stroke=1 next=2 progress=0 display=0 phase=Ready
+A endpoint delivered on release: before=0.8400002 after=1
+A stroke=2 next=3 progress=0 display=0 phase=Completing
+A complete=True showing=True reward=True phase=Ready active=True
+B stroke=0 next=1 progress=0 display=0 phase=Ready
+B stroke=1 next=2 progress=0.03967232 display=0 phase=Ready
+B endpoint delivered on release: before=0.9300001 after=1
+B stroke=2 next=3 progress=0 display=0 phase=Completing
+B complete=True showing=True reward=True phase=Ready active=True
+C endpoint delivered on release: before=0.9500001 after=1
+C stroke=0 next=1 progress=0 display=0 phase=Completing
+C complete=True showing=True reward=True phase=Ready active=True
+D stroke=0 next=1 progress=0 display=0 phase=Ready
+D endpoint delivered on release: before=0.9500001 after=1
+D stroke=1 next=2 progress=0 display=0 phase=Completing
+D complete=True showing=True reward=True phase=Ready active=True
+E stroke=0 next=1 progress=0 display=0 phase=Ready
+E stroke=1 next=2 progress=0 display=0 phase=Ready
+E stroke=2 next=3 progress=0 display=0 phase=Ready
+E endpoint delivered on release: before=0.8050004 after=1
+E stroke=3 next=4 progress=0 display=0 phase=Completing
+E complete=True showing=True reward=True phase=Ready active=True
+F stroke=0 next=1 progress=0 display=0 phase=Ready
+F stroke=1 next=2 progress=0 display=0 phase=Ready
+F endpoint delivered on release: before=0.7850001 after=1
+F stroke=2 next=3 progress=0 display=0 phase=Completing
+F complete=True showing=True reward=True phase=Ready active=True
+G endpoint delivered on release: before=0.9600002 after=1
+G stroke=0 next=1 progress=0 display=0 phase=Completing
+G complete=True showing=True reward=True phase=Ready active=True
+H stroke=0 next=0 progress=1 display=0.9974862 phase=Ready

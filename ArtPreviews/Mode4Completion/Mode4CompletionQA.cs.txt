@@ -1,0 +1,146 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using DG.Tweening;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using WeDraw.Mode4;
+
+public static class Mode4CompletionQA
+{
+    const string Fixture = "Assets/Mode4/scripts/Editor/Mode4CompletionFixture.prefab";
+    const string Dir = "ArtPreviews/Mode4Completion/";
+    const BindingFlags F = BindingFlags.Instance | BindingFlags.NonPublic;
+    static IEnumerator routine;
+    static GameObject root, eventObject;
+    static int lastFrame;
+    static bool savedBackground, releaseCase;
+    static float savedTimeScale;
+    static readonly List<string> report = new List<string>();
+    static T Get<T>(object o, string field) => (T)o.GetType().GetField(field, F).GetValue(o);
+    static void Set(object o, string field, object value) => o.GetType().GetField(field, F).SetValue(o, value);
+    static void Check(bool ok, string reason) { if (!ok) throw new Exception(reason); }
+
+    public static string Prepare()
+    {
+        Check(!EditorApplication.isPlaying, "Prepare outside Play");
+        var source = Resources.FindObjectsOfTypeAll<AlphabetLessonPanel>().Single(p => p.gameObject.scene.IsValid() && p.name == "Mode4DrawingPanel");
+        var canvas = source.transform.parent.GetComponentInParent<Canvas>();
+        var holder = new GameObject("Mode4 completion fixture", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+        holder.SetActive(false);
+        try
+        {
+            EditorUtility.CopySerialized(canvas, holder.GetComponent<Canvas>());
+            EditorUtility.CopySerialized(canvas.GetComponent<CanvasScaler>(), holder.GetComponent<CanvasScaler>());
+            var clone = UnityEngine.Object.Instantiate(source.gameObject, holder.transform, false);
+            clone.SetActive(false);
+            foreach (var layout in clone.GetComponentsInChildren<AlphabetBoardLayout>(true)) layout.enabled = false;
+            foreach (var audio in clone.GetComponentsInChildren<AudioSource>(true)) audio.mute = true;
+            Set(clone.GetComponentInChildren<AlphabetTracingController>(true), "selectionPanel", null);
+            PrefabUtility.SaveAsPrefabAsset(holder, Fixture);
+            return "Isolated real Mode4 panel fixture prepared; original lesson assets remain read-only.";
+        }
+        finally { UnityEngine.Object.DestroyImmediate(holder); }
+    }
+
+    public static string Start(bool all = false, bool release = false, bool paused = false)
+    {
+        Check(EditorApplication.isPlaying && routine == null, "Start once in Play");
+        savedBackground = Application.runInBackground; savedTimeScale = Time.timeScale;
+        Application.runInBackground = true; if (paused) Time.timeScale = 0f;
+        releaseCase = release;
+        report.Clear(); lastFrame = -1; routine = Run(all, release); EditorApplication.update += Tick;
+        return "Actual-pointer completion reproduction started";
+    }
+
+    static void Tick()
+    {
+        if (lastFrame == Time.frameCount) return;
+        lastFrame = Time.frameCount;
+        try
+        {
+            if (routine.MoveNext()) return;
+            File.WriteAllText(Dir + (releaseCase ? "result-release.txt" : "result.txt"), "PASS\n" + string.Join("\n", report)); Cleanup();
+        }
+        catch (Exception e) { File.WriteAllText(Dir + (releaseCase ? "result-release.txt" : "result.txt"), "FAIL: " + e + "\n" + string.Join("\n", report)); Cleanup(); }
+    }
+
+    static IEnumerator Run(bool all, bool release)
+    {
+        root = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(Fixture));
+        UnityEngine.Object.DontDestroyOnLoad(root);
+        root.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+        root.GetComponent<Canvas>().sortingOrder = 900;
+        var lessons = root.GetComponentInChildren<AlphabetLessonPanel>(true);
+        var tracing = root.GetComponentInChildren<AlphabetTracingController>(true);
+        var graphic = root.GetComponentInChildren<AlphabetTraceGraphic>(true);
+        var motion = root.GetComponentInChildren<TracingScreenAnimationController>(true);
+        var reward = root.GetComponentInChildren<AlphabetCompletionReward>(true);
+        var rewardPanel = Get<GameObject>(reward, "rewardPanel");
+        eventObject = new GameObject("Mode4 pointer events", typeof(EventSystem));
+        UnityEngine.Object.DontDestroyOnLoad(eventObject);
+        var pointer = new PointerEventData(eventObject.GetComponent<EventSystem>()) { pointerId = -1, button = PointerEventData.InputButton.Left };
+        root.SetActive(true);
+        var data = Get<AlphabetLesson[]>(lessons, "lessons");
+        foreach (var lesson in data.Take(all ? 26 : 1))
+        {
+            lessons.OpenLesson(lesson); Canvas.ForceUpdateCanvases();
+            Get<Sequence>(motion, "transition")?.Complete(true);
+            tracing.ResetTracing();
+            Check(motion.IsReady && !tracing.IsDemonstrating, "Not ready after real entrance: " + lesson.letter);
+            for (int stroke = 0; stroke < graphic.StrokeCount; stroke++)
+            {
+                if (graphic.RequiresLiftBefore(stroke)) tracing.OnPointerUp(pointer);
+                pointer.position = RectTransformUtility.WorldToScreenPoint(null, graphic.rectTransform.TransformPoint(graphic.GetStart(stroke)));
+                if (!Get<int?>(tracing, "activePointer").HasValue) tracing.OnPointerDown(pointer);
+                Check(Get<int?>(tracing, "activePointer").HasValue, lesson.letter + ": start rejected at " + stroke);
+                bool releaseEnd = release && stroke == graphic.StrokeCount - 1;
+                float stopAt = 1f;
+                if (releaseEnd)
+                {
+                    float outsideFinish = (Get<float>(tracing, "finishRadius") + 8f) * graphic.rectTransform.rect.width / 600f;
+                    do { stopAt -= .005f; } while (stopAt > .1f && Vector2.Distance(graphic.GetPointAt(stroke, stopAt), graphic.GetEnd(stroke)) < outsideFinish);
+                }
+                for (int i = 1; i <= 120; i++)
+                {
+                    pointer.position = RectTransformUtility.WorldToScreenPoint(null, graphic.rectTransform.TransformPoint(graphic.GetPointAt(stroke, i / 120f * stopAt)));
+                    tracing.OnDrag(pointer);
+                }
+                if (releaseEnd)
+                {
+                    Check(tracing.StrokeProgress < 1f, "Release fixture already finished");
+                    float before = tracing.StrokeProgress;
+                    pointer.position = RectTransformUtility.WorldToScreenPoint(null, graphic.rectTransform.TransformPoint(graphic.GetEnd(stroke)));
+                    tracing.OnPointerUp(pointer);
+                    report.Add(lesson.letter + " endpoint delivered on release: before=" + before + " after=" + tracing.StrokeProgress);
+                }
+                double until = EditorApplication.timeSinceStartup + 1.3;
+                while (tracing.CurrentStroke == stroke && !tracing.IsComplete && EditorApplication.timeSinceStartup < until) yield return null;
+                report.Add(lesson.letter + " stroke=" + stroke + " next=" + tracing.CurrentStroke + " progress=" + tracing.StrokeProgress + " display=" + Get<float>(tracing, "displayedProgress") + " phase=" + Get<object>(motion, "phase"));
+                Check(tracing.CurrentStroke > stroke || tracing.IsComplete, "Stroke did not advance: " + lesson.letter);
+            }
+            tracing.OnPointerUp(pointer);
+            double wait = EditorApplication.timeSinceStartup + 2.6;
+            while ((!rewardPanel.activeSelf || Get<CanvasGroup>(reward, "rewardOpacity").alpha < .99f) && EditorApplication.timeSinceStartup < wait) yield return null;
+            report.Add(lesson.letter + " complete=" + tracing.IsComplete + " showing=" + Get<bool>(reward, "showing") + " reward=" + rewardPanel.activeSelf + " phase=" + Get<object>(motion, "phase") + " active=" + tracing.gameObject.activeInHierarchy);
+            Check(tracing.IsComplete, "Completed letter not detected");
+            Check(rewardPanel.activeSelf && Get<CanvasGroup>(reward, "rewardOpacity").alpha > .99f, "Finished letter never revealed reward: " + lesson.letter);
+            lessons.gameObject.SetActive(false);
+        }
+    }
+
+    static void Cleanup()
+    {
+        EditorApplication.update -= Tick; routine = null;
+        Application.runInBackground = savedBackground; Time.timeScale = savedTimeScale;
+        if (root != null) UnityEngine.Object.DestroyImmediate(root);
+        if (eventObject != null) UnityEngine.Object.DestroyImmediate(eventObject);
+    }
+}
+#endif

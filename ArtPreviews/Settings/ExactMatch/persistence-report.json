@@ -1,0 +1,14 @@
+{
+  "scene": "Assets/Scenes/SampleScene2.unity",
+  "clean": true,
+  "playing": false,
+  "shaderErrors": 0,
+  "panelIdentity": 156308435,
+  "sourceAudioCount": 17,
+  "paintedLabels": [
+    "MusicLabel",
+    "SoundLabel"
+  ],
+  "sprites": 15,
+  "contentAspect": 1.77683318
+}

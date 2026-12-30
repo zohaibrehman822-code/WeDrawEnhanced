@@ -1,0 +1,15 @@
+{
+  "panelIdentity": 156308435,
+  "callersPreserved": 4,
+  "sourceAudioCount": 17,
+  "spriteCount": 11,
+  "labels": [
+    "SETTINGS",
+    "Music",
+    "ON",
+    "Sound",
+    "ON"
+  ],
+  "sourceClean": true,
+  "playing": false
+}

@@ -1,0 +1,1 @@
+FAIL: fast joined A diagonals; endpoint only on release; stroke=1 progress=0.9000001 (expected 1)

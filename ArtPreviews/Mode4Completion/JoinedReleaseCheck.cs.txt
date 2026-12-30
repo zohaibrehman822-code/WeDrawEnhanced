@@ -1,0 +1,24 @@
+var f=System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic;
+var root=UnityEngine.Object.Instantiate(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>("Assets/Mode4/scripts/Editor/Mode4CompletionFixture.prefab"));
+var ev=new UnityEngine.GameObject("Joined release events",typeof(UnityEngine.EventSystems.EventSystem));
+try{
+ var panel=root.GetComponentInChildren<WeDraw.Mode4.AlphabetLessonPanel>(true);
+ var t=root.GetComponentInChildren<WeDraw.Mode4.AlphabetTracingController>(true);
+ var g=root.GetComponentInChildren<WeDraw.Mode4.AlphabetTraceGraphic>(true);
+ var motion=root.GetComponentInChildren<WeDraw.Mode4.TracingScreenAnimationController>(true);
+ typeof(WeDraw.Mode4.TracingScreenAnimationController).GetField("animationsEnabled",f).SetValue(motion,false);
+ var data=(WeDraw.Mode4.AlphabetLesson[])typeof(WeDraw.Mode4.AlphabetLessonPanel).GetField("lessons",f).GetValue(panel);
+ root.SetActive(true);panel.OpenLesson(data.First(x=>x.letter=="A"));UnityEngine.Canvas.ForceUpdateCanvases();t.ResetTracing();
+ var p=new UnityEngine.EventSystems.PointerEventData(ev.GetComponent<UnityEngine.EventSystems.EventSystem>()){pointerId=-1,button=UnityEngine.EventSystems.PointerEventData.InputButton.Left};
+ System.Action<UnityEngine.Vector2> pos=v=>p.position=UnityEngine.RectTransformUtility.WorldToScreenPoint(null,g.rectTransform.TransformPoint(v));
+ pos(g.GetStart(0));t.OnPointerDown(p);
+ for(int i=1;i<=120;i++){pos(g.GetPointAt(0,i/120f));t.OnDrag(p);}
+ float stop=1f;float tolerance=(36f+8f)*g.rectTransform.rect.width/600f;
+ do{stop-=.005f;}while(UnityEngine.Vector2.Distance(g.GetPointAt(1,stop),g.GetEnd(1))<tolerance);
+ for(int i=1;i<=120;i++){pos(g.GetPointAt(1,i/120f*stop));t.OnDrag(p);}
+ pos(g.GetEnd(1));t.OnPointerUp(p);
+ typeof(WeDraw.Mode4.AlphabetTracingController).GetMethod("AdvanceStroke",f).Invoke(t,null);
+ bool pass=t.CurrentStroke==1&&t.StrokeProgress>=1f;
+ var result=(pass?"PASS":"FAIL")+": fast joined A diagonals; endpoint only on release; stroke="+t.CurrentStroke+" progress="+t.StrokeProgress+" (expected 1)";
+ System.IO.File.WriteAllText("ArtPreviews/Mode4Completion/joined-release.txt",result);return result;
+}finally{UnityEngine.Object.DestroyImmediate(root);UnityEngine.Object.DestroyImmediate(ev);}

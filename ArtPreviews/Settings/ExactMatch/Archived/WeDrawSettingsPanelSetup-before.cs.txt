@@ -1,0 +1,142 @@
+#if UNITY_EDITOR
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using TMPro;
+using UnityEditor;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
+using UnityEngine;
+using UnityEngine.UI;
+
+public static class WeDrawSettingsPanelSetup
+{
+    public const string Folder="Assets/Mode4/sprites/SettingsPanel/";
+    const string Evidence="ArtPreviews/Settings/Implementation/";
+    static readonly Vector2 Design=new Vector2(1672,941);
+
+    [MenuItem("Tools/WeDraw/Apply Approved Music Sound Settings Panel")]
+    public static void Menu() { Debug.Log(Build()); }
+
+    public static string Build()
+    {
+        var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        if(EditorApplication.isPlaying||scene.isDirty||scene.path!="Assets/Scenes/SampleScene2.unity")throw new InvalidOperationException("Open clean SampleScene2 in Edit Mode first.");
+        var roots=scene.GetRootGameObjects();
+        var panel=roots.SelectMany(r=>r.GetComponentsInChildren<RectTransform>(true)).Single(t=>t.name=="SettingOpenPanel");
+        var oldObjects=panel.GetComponentsInChildren<Transform>(true).Select(t=>t.gameObject).ToArray();
+        var allowed=new HashSet<ulong>();Action<UnityEngine.Object> track=o=>allowed.Add(GlobalObjectId.GetGlobalObjectIdSlow(o).targetObjectId);
+        var buttons=roots.SelectMany(r=>r.GetComponentsInChildren<Button>(true)).ToDictionary(b=>b,b=>EditorJsonUtility.ToJson(b));
+        var audio=roots.SelectMany(r=>r.GetComponentsInChildren<GameAudioMixer>(true)).Single();
+        var audioBefore=EditorJsonUtility.ToJson(audio);
+        var sources=roots.SelectMany(r=>r.GetComponentsInChildren<AudioSource>(true)).ToDictionary(s=>s,s=>EditorJsonUtility.ToJson(s));
+        var parts=ImportParts();var sky=ImportBackground();
+        var font=AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+        if(font==null)throw new Exception("Existing TMP font not found");
+        var headerMaterial=TextMaterial(font,"SettingsHeaderText",new Color(1,.78f,0),new Color(.65f,.24f,0),.12f);
+        var labelMaterial=TextMaterial(font,"SettingsLabelText",new Color(.065f,.025f,.54f),Color.clear,0);
+        var statusMaterial=TextMaterial(font,"SettingsStatusText",Color.white,new Color(.24f,.22f,.12f),.1f);
+        var close=panel.GetComponentsInChildren<Button>(true).Single(b=>b.name=="Close");
+        var closeEvents=EditorJsonUtility.ToJson(close);
+        var legacy=Child(panel,"LegacySettingsContent");Stretch(legacy);legacy.gameObject.SetActive(false);
+        foreach(var child in panel.Cast<Transform>().ToArray())
+        {
+            if(child==legacy||child==close.transform||child.name=="PremiumContent"||child.name=="SkyBackground")continue;
+            track(child);Undo.SetTransformParent(child,legacy,"Retain hidden legacy Settings controls");
+        }
+        Undo.RecordObject(panel,"Fit Settings viewport");track(panel);track(panel.gameObject);
+        panel.anchorMin=Vector2.zero;panel.anchorMax=Vector2.one;panel.offsetMin=Vector2.zero;panel.offsetMax=Vector2.zero;panel.localScale=Vector3.one;panel.localRotation=Quaternion.identity;
+        var surface=panel.GetComponent<Image>();Undo.RecordObject(surface,"Settings input shield");track(surface);
+        surface.sprite=null;surface.color=new Color(.37f,.68f,1,1);surface.raycastTarget=true;surface.type=Image.Type.Simple;surface.preserveAspect=false;
+        // Keep the existing nested Canvas/sorting and all callers targeting this same panel.
+        var backdrop=Picture(panel,"SkyBackground",sky);Stretch(backdrop.rectTransform);
+        var fill=backdrop.GetComponent<AspectRatioFitter>();if(fill==null)fill=Undo.AddComponent<AspectRatioFitter>(backdrop.gameObject);
+        fill.aspectMode=AspectRatioFitter.AspectMode.EnvelopeParent;fill.aspectRatio=sky.rect.width/sky.rect.height;
+        backdrop.transform.SetAsFirstSibling();legacy.SetAsFirstSibling();
+        var content=Child(panel,"PremiumContent");Stretch(content);
+        var fit=content.GetComponent<AspectRatioFitter>();if(fit==null)fit=Undo.AddComponent<AspectRatioFitter>(content.gameObject);
+        fit.aspectMode=AspectRatioFitter.AspectMode.FitInParent;fit.aspectRatio=16f/9f;
+        var frame=Picture(content,"PanelFrame",parts["PanelFrame"]);Place(frame.rectTransform,new Rect(248,168,1178,696),Design);
+        var heading=Picture(content,"TitlePlaque",parts["TitlePlaque"]);Place(heading.rectTransform,new Rect(505,89,666,206),Design);
+        var title=Label(content,"Title","SETTINGS",font,headerMaterial,136,TextAlignmentOptions.Center);Place(title.rectTransform,new Rect(528,123,620,120),Design);
+        var music=Row(content,"MusicRow","Music",parts["MusicMedallion"],parts,font,labelMaterial,statusMaterial,315);
+        var sound=Row(content,"SoundRow","Sound",parts["SoundMedallion"],parts,font,labelMaterial,statusMaterial,553);
+        track(close.transform);track(close.GetComponent<Image>());
+        Undo.SetTransformParent(close.transform,content,"Keep existing Settings close action");
+        var closeImage=close.GetComponent<Image>();Undo.RecordObject(closeImage,"Apply approved close art");closeImage.sprite=parts["Close"];closeImage.color=Color.white;closeImage.preserveAspect=true;closeImage.type=Image.Type.Simple;closeImage.raycastTarget=true;
+        Place((RectTransform)close.transform,new Rect(1253,137,145,145),Design);close.transform.localScale=Vector3.one;
+        var view=panel.GetComponent<SettingsPanelView>();if(view==null)view=Undo.AddComponent<SettingsPanelView>(panel.gameObject);
+        var data=new SerializedObject(view);data.FindProperty("audioMixer").objectReferenceValue=audio;
+        Bind(data.FindProperty("music"),music);Bind(data.FindProperty("sound"),sound);
+        foreach(var name in new[]{"buttonOn","buttonOff","speakerOn","speakerOff"})
+            data.FindProperty(name).objectReferenceValue=parts[char.ToUpperInvariant(name[0])+name.Substring(1)];
+        data.ApplyModifiedPropertiesWithoutUndo();
+        ConfigureAction(music.button,view.ToggleMusic);ConfigureAction(sound.button,view.ToggleSound);
+        panel.gameObject.SetActive(false);
+        foreach(var pair in buttons)if(EditorJsonUtility.ToJson(pair.Key)!=pair.Value)throw new Exception("Original Button callback/state changed: "+pair.Key.name);
+        if(EditorJsonUtility.ToJson(close)!=closeEvents)throw new Exception("Original close action changed");
+        if(EditorJsonUtility.ToJson(audio)!=audioBefore)throw new Exception("Audio backend changed");
+        foreach(var pair in sources)if(EditorJsonUtility.ToJson(pair.Key)!=pair.Value)throw new Exception("Existing sound source changed");
+        AssetDatabase.SaveAssets();EditorSceneManager.MarkSceneDirty(scene);if(!EditorSceneManager.SaveScene(scene))throw new Exception("Scene save failed");
+        Directory.CreateDirectory(Evidence);File.WriteAllText(Evidence+"authoring.json",Newtonsoft.Json.JsonConvert.SerializeObject(new{allowedOriginalBlocks=allowed,oldObjects=oldObjects.Select(g=>GlobalObjectId.GetGlobalObjectIdSlow(g).targetObjectId),buttonsUnchanged=buttons.Count,audioSourcesUnchanged=sources.Count,existingClosePreserved=true,sprites=parts.Select(p=>new{name=p.Key,rect=p.Value.rect.ToString()})},Newtonsoft.Json.Formatting.Indented));
+        return "Approved Settings saved: Music/Sound mixer controls, fitted16:9 content, preserved original close/callers, hidden legacy UI. No runtime UI construction.";
+    }
+
+    sealed class RowParts { public Button button;public Image background,speaker;public TMP_Text stateLabel; }
+    static RowParts Row(Transform content,string name,string label,Sprite icon,Dictionary<string,Sprite> sprites,TMP_FontAsset font,Material labelMat,Material stateMat,float top)
+    {
+        var row=Child(content,name);Place(row,new Rect(325,top,1020,213),Design);
+        var back=Picture(row,"RowBacking",sprites["RowBacking"]);Stretch(back.rectTransform);
+        var emblem=Picture(row,"Medallion",icon);Place(emblem.rectTransform,new Rect(32,25,166,166),new Vector2(1020,213));
+        var text=Label(row,"Label",label,font,labelMat,108,TextAlignmentOptions.MidlineLeft);Place(text.rectTransform,new Rect(215,22,420,170),new Vector2(1020,213));
+        var toggle=Picture(row,"AudioButton",sprites["ButtonOn"]);toggle.raycastTarget=true;Place(toggle.rectTransform,new Rect(675,39,313,139),new Vector2(1020,213));
+        var button=toggle.GetComponent<Button>();if(button==null)button=Undo.AddComponent<Button>(toggle.gameObject);button.targetGraphic=toggle;
+        var colors=button.colors;colors.normalColor=Color.white;colors.highlightedColor=Color.white;colors.selectedColor=Color.white;colors.pressedColor=new Color(.92f,.92f,.92f);colors.fadeDuration=.08f;button.colors=colors;
+        var speaker=Picture(toggle.transform,"Speaker",sprites["SpeakerOn"]);Place(speaker.rectTransform,new Rect(36,25,113,90),new Vector2(313,139));
+        var state=Label(toggle.transform,"State","ON",font,stateMat,92,TextAlignmentOptions.Center);state.enableAutoSizing=true;state.fontSizeMin=76;state.fontSizeMax=92;Place(state.rectTransform,new Rect(164.5f,20,140,100),new Vector2(313,139));
+        return new RowParts{button=button,background=toggle,speaker=speaker,stateLabel=state};
+    }
+    static void Bind(SerializedProperty property,RowParts row)
+    {property.FindPropertyRelative("button").objectReferenceValue=row.button;property.FindPropertyRelative("background").objectReferenceValue=row.background;property.FindPropertyRelative("speaker").objectReferenceValue=row.speaker;property.FindPropertyRelative("stateLabel").objectReferenceValue=row.stateLabel;}
+    static void ConfigureAction(Button button,UnityEngine.Events.UnityAction action)
+    {Undo.RecordObject(button,"Wire authored Settings audio control");for(int i=button.onClick.GetPersistentEventCount()-1;i>=0;i--)UnityEventTools.RemovePersistentListener(button.onClick,i);UnityEventTools.AddPersistentListener(button.onClick,action);}
+    static RectTransform Child(Transform parent,string name)
+    {var child=parent.Find(name);if(child==null){var go=new GameObject(name,typeof(RectTransform));Undo.RegisterCreatedObjectUndo(go,"Authored Settings UI");child=go.transform;child.SetParent(parent,false);}child.gameObject.layer=5;return (RectTransform)child;}
+    static Image Picture(Transform parent,string name,Sprite sprite)
+    {var rect=Child(parent,name);var image=rect.GetComponent<Image>();if(image==null)image=Undo.AddComponent<Image>(rect.gameObject);image.sprite=sprite;image.color=Color.white;image.raycastTarget=false;image.preserveAspect=true;image.type=Image.Type.Simple;return image;}
+    static TMP_Text Label(Transform parent,string name,string value,TMP_FontAsset font,Material material,float size,TextAlignmentOptions alignment)
+    {var rect=Child(parent,name);var text=rect.GetComponent<TextMeshProUGUI>();if(text==null)text=Undo.AddComponent<TextMeshProUGUI>(rect.gameObject);text.font=font;text.fontSharedMaterial=material;text.text=value;text.fontStyle=FontStyles.Bold;text.fontSize=size;text.color=Color.white;text.alignment=alignment;text.textWrappingMode=TextWrappingModes.NoWrap;text.overflowMode=TextOverflowModes.Overflow;text.raycastTarget=false;text.margin=Vector4.zero;return text;}
+    static void Stretch(RectTransform rect){rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=Vector2.zero;rect.offsetMax=Vector2.zero;rect.localScale=Vector3.one;rect.localRotation=Quaternion.identity;}
+    static void Place(RectTransform rect,Rect box,Vector2 parent)
+    {rect.anchorMin=new Vector2(box.x/parent.x,1-(box.y+box.height)/parent.y);rect.anchorMax=new Vector2((box.x+box.width)/parent.x,1-box.y/parent.y);rect.offsetMin=Vector2.zero;rect.offsetMax=Vector2.zero;rect.localScale=Vector3.one;rect.localRotation=Quaternion.identity;}
+    static Material TextMaterial(TMP_FontAsset font,string name,Color face,Color outline,float width)
+    {string path=Folder+name+".mat";var material=AssetDatabase.LoadAssetAtPath<Material>(path);if(material==null){material=new Material(font.material);AssetDatabase.CreateAsset(material,path);}material.SetColor("_FaceColor",face);material.SetFloat("_FaceDilate",.05f);material.SetColor("_OutlineColor",outline);material.SetFloat("_OutlineWidth",width);if(width>0){material.EnableKeyword("OUTLINE_ON");material.EnableKeyword("UNDERLAY_ON");material.SetColor("_UnderlayColor",new Color(.1f,.06f,.14f,.5f));material.SetFloat("_UnderlayOffsetY",-.5f);material.SetFloat("_UnderlaySoftness",.15f);}EditorUtility.SetDirty(material);return material;}
+
+    static Dictionary<string,Sprite> ImportParts()
+    {
+        string path=Folder+"SettingsParts-v1.png";AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+        var texture=new Texture2D(2,2);texture.LoadImage(File.ReadAllBytes(path));var pixels=texture.GetPixels32();
+        string[] names={"PanelFrame","TitlePlaque","RowBacking","MusicMedallion","SoundMedallion","Close","ButtonOn","ButtonOff","SpeakerOn","SpeakerOff"};
+        var boxes=new List<Rect>();
+        for(int i=0;i<8;i++)boxes.Add(new Rect(i%3*texture.width/3f,i/3*texture.height/3f,texture.width/3f,texture.height/3f));
+        boxes.Add(new Rect(texture.width*2f/3,texture.height*2f/3,texture.width/6f,texture.height/3f));boxes.Add(new Rect(texture.width*5f/6,texture.height*2f/3,texture.width/6f,texture.height/3f));
+        var bounds=boxes.Select(b=>AlphaBounds(b,texture.width,texture.height,pixels)).ToArray();UnityEngine.Object.DestroyImmediate(texture);
+        var importer=ConfigureImporter(path,SpriteImportMode.Multiple);var factories=new SpriteDataProviderFactories();factories.Init();var provider=factories.GetSpriteEditorDataProviderFromObject(importer);provider.InitSpriteEditorDataProvider();var old=provider.GetSpriteRects();
+        var slices=names.Select((n,i)=>new SpriteRect{name=n,rect=bounds[i],alignment=SpriteAlignment.Center,pivot=Vector2.one*.5f,spriteID=old.FirstOrDefault(r=>r.name==n)?.spriteID??GUID.Generate()}).ToArray();
+        provider.SetSpriteRects(slices);provider.GetDataProvider<ISpriteNameFileIdDataProvider>().SetNameFileIdPairs(slices.Select(s=>new SpriteNameFileIdPair(s.name,s.spriteID)));provider.Apply();importer.SaveAndReimport();
+        return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToDictionary(s=>s.name);
+    }
+    static Rect AlphaBounds(Rect cell,int width,int height,Color32[] pixels)
+    {
+        int left=Mathf.CeilToInt(cell.x),right=Mathf.FloorToInt(cell.xMax),bottom=height-Mathf.FloorToInt(cell.yMax),top=height-Mathf.CeilToInt(cell.y);
+        int minX=right,minY=top,maxX=left,maxY=bottom;
+        for(int y=bottom;y<top;y++)for(int x=left;x<right;x++)if(pixels[y*width+x].a>=220){minX=Math.Min(minX,x);minY=Math.Min(minY,y);maxX=Math.Max(maxX,x);maxY=Math.Max(maxY,y);}
+        if(maxX<=minX||maxY<=minY)throw new Exception("Empty sprite cell");minX=Math.Max(left,minX-6);minY=Math.Max(bottom,minY-6);maxX=Math.Min(right-1,maxX+6);maxY=Math.Min(top-1,maxY+6);return new Rect(minX,minY,maxX-minX+1,maxY-minY+1);
+    }
+    static Sprite ImportBackground(){var importer=ConfigureImporter(Folder+"SettingsBackground-v1.png",SpriteImportMode.Single);return AssetDatabase.LoadAssetAtPath<Sprite>(importer.assetPath);}
+    static TextureImporter ConfigureImporter(string path,SpriteImportMode mode)
+    {AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);var i=(TextureImporter)AssetImporter.GetAtPath(path);i.textureType=TextureImporterType.Sprite;i.spriteImportMode=mode;i.spritePixelsPerUnit=100;i.mipmapEnabled=false;i.npotScale=TextureImporterNPOTScale.None;i.maxTextureSize=2048;i.textureCompression=TextureImporterCompression.Uncompressed;i.alphaSource=TextureImporterAlphaSource.FromInput;i.alphaIsTransparency=true;i.wrapMode=TextureWrapMode.Clamp;i.filterMode=FilterMode.Bilinear;i.isReadable=false;var settings=new TextureImporterSettings();i.ReadTextureSettings(settings);settings.spriteMeshType=SpriteMeshType.FullRect;i.SetTextureSettings(settings);i.SaveAndReimport();return i;}
+}
+#endif

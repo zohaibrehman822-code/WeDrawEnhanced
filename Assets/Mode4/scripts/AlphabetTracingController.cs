@@ -93,7 +93,8 @@ namespace WeDraw.Mode4
             displayedProgress = Mathf.Clamp(next, displayedProgress, progress);
             traceGraphic.SetProgress(strokeIndex, displayedProgress);
 
-            if (progress >= 1f && displayedProgress >= 0.999f)
+            // Validated input completes the stroke; visual damping must not gate completion.
+            if (progress >= 1f)
             {
                 AdvanceStroke();
                 return;
@@ -285,7 +286,16 @@ namespace WeDraw.Mode4
         public void OnPointerUp(PointerEventData eventData)
         {
             if (screenMotion != null && screenMotion.isActiveAndEnabled) screenMotion.NotifyInteraction();
-            if (activePointer == eventData.pointerId) ReleasePointer();
+            if (activePointer != eventData.pointerId) return;
+            // A release frame can contain the endpoint without a final OnDrag event.
+            // Validate it before dropping the pointer so a finished stroke cannot remain incomplete.
+            if (!presentationBlocked && !demonstrating && !complete && !awaitingLift &&
+                TryGetPosition(eventData, out Vector2 position))
+            {
+                if (progress >= 1f) pendingPositions.Enqueue(position);
+                else TracePosition(position);
+            }
+            ReleasePointer();
         }
 
         void ReleasePointer()

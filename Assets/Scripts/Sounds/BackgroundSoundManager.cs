@@ -7,6 +7,8 @@ public class BackgroundSoundManager : MonoBehaviour
     public AudioSource drawingModeAudioSource;
     public AudioSource imageFillModeAudioSource;
     public AudioSource paintModeAudioSource;
+    [Header("Mixer backend (existing UI remains Music only)")]
+    [SerializeField] GameAudioMixer audioMixer;
 
     [Header("Volume Control")]
     public Slider volumeSlider;
@@ -22,7 +24,7 @@ public class BackgroundSoundManager : MonoBehaviour
         if (bgAudioSource == null)
             bgAudioSource = GetComponent<AudioSource>();
 
-        if (volumeSlider != null)
+        if (audioMixer == null && volumeSlider != null)
             SetAllVolumes(volumeSlider.value);
 
         UpdateMuteUI();
@@ -30,13 +32,33 @@ public class BackgroundSoundManager : MonoBehaviour
 
     void OnEnable()
     {
-        StartBGSound();
+        if (audioMixer != null)
+        {
+            audioMixer.SettingsChanged += UpdateMuteUI;
+            UpdateMuteUI();
+        }
+        if (audioMixer == null || audioMixer.IsInitialized) StartBGSound();
     }
 
     void Start()
     {
+        if (audioMixer != null)
+        {
+            audioMixer.Initialize();
+            UpdateMuteUI();
+            StartBGSound();
+        }
         if (volumeSlider != null)
             volumeSlider.onValueChanged.AddListener(SetAllVolumes);
+    }
+
+    void OnDisable()
+    {
+        if (audioMixer != null) audioMixer.SettingsChanged -= UpdateMuteUI;
+    }
+    void OnDestroy()
+    {
+        if (volumeSlider != null) volumeSlider.onValueChanged.RemoveListener(SetAllVolumes);
     }
 
     /* =========================
@@ -44,6 +66,12 @@ public class BackgroundSoundManager : MonoBehaviour
        ========================= */
     public void SetAllVolumes(float volume)
     {
+        if (audioMixer != null)
+        {
+            audioMixer.SetMusicVolume(volume);
+            if (volume > 0f) audioMixer.UnmuteMusic();
+            return;
+        }
         if (bgAudioSource != null)
             bgAudioSource.volume = volume;
 
@@ -68,6 +96,7 @@ public class BackgroundSoundManager : MonoBehaviour
        ========================= */
     public void Mute()
     {
+        if (audioMixer != null) { audioMixer.MuteMusic(); return; }
         SetAllVolumes(0f);
 
         if (volumeSlider != null)
@@ -76,6 +105,7 @@ public class BackgroundSoundManager : MonoBehaviour
 
     public void Unmute()
     {
+        if (audioMixer != null) { audioMixer.UnmuteMusic(); return; }
         float restoreVolume = lastVolume > 0.01f ? lastVolume : 1f;
 
         SetAllVolumes(restoreVolume);
@@ -89,7 +119,9 @@ public class BackgroundSoundManager : MonoBehaviour
        ========================= */
     void UpdateMuteUI()
     {
-        bool isMuted = bgAudioSource == null || bgAudioSource.volume <= 0.01f;
+        bool isMuted = audioMixer != null ? audioMixer.MusicSilent : bgAudioSource == null || bgAudioSource.volume <= 0.01f;
+        if (audioMixer != null && volumeSlider != null)
+            volumeSlider.SetValueWithoutNotify(isMuted ? 0f : audioMixer.MusicVolume);
 
         // Show MUTE button only when sound is OFF
         if (muteButton != null)
