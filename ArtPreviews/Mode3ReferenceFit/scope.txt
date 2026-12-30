@@ -1,0 +1,1 @@
+40 existing reference RectTransform blocks only; no new/deleted blocks. Unity serialization outside scope excluded. 200 bounds/aspect checks passed. Original artwork, drawing surfaces, callbacks, lesson data preserved.

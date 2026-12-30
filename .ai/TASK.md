@@ -1,8 +1,22 @@
 # Active Task
-Status: COMPLETE — A-Z final verification
+Status: COMPLETE - replaced with a more animated cartoon bubble sound
 
-User requested every alphabet tested once after reward lifecycle fix. All26 real scene lessons PASS: actual frame-by-frame pointer Down/Drag/Up and natural Update, one exact Trace Complete log per letter, reward visible alpha1 and interactable. Presentation disabled/re-enabled before each trace to exercise actual Inactive-state bug. Opening tutorial skipped via ResetTracing after entrance; correct lifts at stroke transitions. No forced progress, Update invocation or tween completion.
+Objective: cute bubble pop on button press except brush/colour selectors; Sound mixer control.
 
-Evidence: ArtPreviews/Mode4Completion/OffsetRegression/all-alphabets-final.txt and archived AllAlphabetsFinalTest.cs.txt. First harness attempt missed required lift on A; corrected harness and restarted whole26 sweep, final run passed. No further production edits needed this turn; shared fixes cover all alphabet lessons.
+Files:
+- Assets/Mode4/Audio/BubbleButtonPop.wav: new cartoon bwip-bloop/pop,96044 bytes,0.5 seconds;original GUID preserved.
+- Assets/Scripts/Sounds/ButtonPressSound.cs: left pointer press and Submit; inactive/noninteractable controls ignored.
+- Assets/Scripts/Sounds/Editor/WeDrawButtonSoundSetup.cs: idempotent authoring,actual pen/palette exclusions,correct ClipPath.
+- SampleScene2:286 buttons share SoundManager/Button Sound source;Gameplay SFX,volume0.65,2D,no autoplay/loop.93 brush/colour selectors excluded.
 
-Compile passed; Console errors0. Background override restored false. User Play left running with completed Z reward. No scene or data edits, unrelated HeaderDrawing importer change preserved. No physical-device test. Next: await user feedback.
+Verification:
+- WAV duration0.5s,peak-5.91dBFS,RMS-20.21dBFS,quiet tail0.3s; not silent.
+- Imported clip assigned;286 components and mixer route verified;reload persistence checked.
+-514 unrelated serializer blocks restored;existing callbacks preserved;Splash/Edit Mode restored.
+- No task compile errors;pre-existing SearchDatabase empty-JSON exception remains.
+- Acoustic listening unavailable;no physical-device/full game-flow test.
+
+Evidence ArtPreviews/ButtonBubble;backup Temp/restore/ButtonBubble.
+Next: user can test button sound and Sound mute in game.
+
+Latest replacement: original take backed up ArtPreviews/ButtonBubble/Source/OriginalButtonPop.wav;new source/continuation ArtPreviews/ButtonBubble/CartoonV2. Forced import and identical file hash verified; no scene/code/routing changes.

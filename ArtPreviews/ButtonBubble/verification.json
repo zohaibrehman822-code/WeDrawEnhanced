@@ -1,0 +1,12 @@
+{
+  "unrelatedSerializerBlocksRestored": 514,
+  "wired": 286,
+  "excluded": 93,
+  "clipAssigned": true,
+  "clipPath": "Assets/Mode4/Audio/BubbleButtonPop.wav",
+  "durationSeconds": 0.5,
+  "peakDbfs": -5.91,
+  "rmsDbfs": -20.21,
+  "variant": "CartoonV2",
+  "sha256": "b6d3ce9860aa96c19f11d691e50cdec721e298be23d24f373acc33927b1b374d"
+}
