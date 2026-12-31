@@ -19,7 +19,16 @@ public sealed class LevelCompleteEntry : MonoBehaviour
     public RectTransform Paper => paper;
     public bool CanOpen => isActiveAndEnabled && !blocked && !panel.IsOpen && motion.IsReady && interaction.interactable && Artwork != null && Artwork.texture != null;
     void Update() { if (next.interactable != CanOpen) next.interactable = CanOpen; }
-    public void Open() { if (CanOpen) panel.Show(this); }
+    public void Open()
+    {
+        if (!CanOpen) return;
+        if (fill != null && !fill.IsPictureFullyFilled)
+        {
+            SelectPicture();
+            return;
+        }
+        panel.Show(this);
+    }
     public void PrepareArtwork()
     {
         // Upload the latest stroke/fill without resetting, saving or rebuilding the player's artwork.

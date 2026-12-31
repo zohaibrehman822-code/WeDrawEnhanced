@@ -1,22 +1,22 @@
 # Active Task
-Status: COMPLETE - replaced with a more animated cartoon bubble sound
+Status: COMPLETE - Mode2 Next completion routing
 
-Objective: cute bubble pop on button press except brush/colour selectors; Sound mixer control.
+Objective: Next opens animated Complete only when the entire picture including BG is filled; otherwise returns to picture selection.
 
 Files:
-- Assets/Mode4/Audio/BubbleButtonPop.wav: new cartoon bwip-bloop/pop,96044 bytes,0.5 seconds;original GUID preserved.
-- Assets/Scripts/Sounds/ButtonPressSound.cs: left pointer press and Submit; inactive/noninteractable controls ignored.
-- Assets/Scripts/Sounds/Editor/WeDrawButtonSoundSetup.cs: idempotent authoring,actual pen/palette exclusions,correct ClipPath.
-- SampleScene2:286 buttons share SoundManager/Button Sound source;Gameplay SFX,volume0.65,2D,no autoplay/loop.93 brush/colour selectors excluded.
+- Assets/Scripts/WeDrawColoring/ColoringSurface.cs: all colorable cells need nonzero alpha including BG; ink excluded.
+- Assets/Scripts/ImageFill/ImageFillManager.cs: current coverage API and conservative legacy fallback.
+- Assets/Scripts/UI/LevelCompleteEntry.cs: Fill-specific gate and original selection navigation.
+- Assets/Scripts/UI/LevelCompletePanel.cs: confetti null guards.
+- Assets/Scenes/SampleScene2.unity: missing stripped-prefab confetti component repaired;11 added lines,all original blocks unchanged.
 
 Verification:
-- WAV duration0.5s,peak-5.91dBFS,RMS-20.21dBFS,quiet tail0.3s; not silent.
-- Imported clip assigned;286 components and mixer route verified;reload persistence checked.
--514 unrelated serializer blocks restored;existing callbacks preserved;Splash/Edit Mode restored.
-- No task compile errors;pre-existing SearchDatabase empty-JSON exception remains.
-- Acoustic listening unavailable;no physical-device/full game-flow test.
+- 272 coverage/persistence checks across40 pictures;63 existing save files unchanged.
+- 46 isolated Play checks using real Next callback/animations: blank/missing BG/erased/cleared returns to selection; complete/Undo opens Complete. Replay,preview,duplicate taps and panel Next preserved;paused-time animations pass.
+- Scripts compile;confetti persisted after reload;QA scene removed;Splash/Edit Mode restored.
+- Existing unrelated importer edits preserved. No layout/anchoring/picture/callback changes.
+- Pre-existing Console empty-JSON and URP global-settings errors remain;no task compile errors.
+- No physical-device/full manual artwork test.
 
-Evidence ArtPreviews/ButtonBubble;backup Temp/restore/ButtonBubble.
-Next: user can test button sound and Sound mute in game.
-
-Latest replacement: original take backed up ArtPreviews/ButtonBubble/Source/OriginalButtonPop.wav;new source/continuation ArtPreviews/ButtonBubble/CartoonV2. Forced import and identical file hash verified; no scene/code/routing changes.
+Evidence: Temp/FillNext/play-verification.json,coverage-verification.json,scene-scope.json (ephemeral).
+Next: user can exercise Mode2 fill and Next in game.

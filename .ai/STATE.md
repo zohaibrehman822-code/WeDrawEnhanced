@@ -2,7 +2,7 @@
 
 Memory initialized: YES
 Active project: M:/FunsolUnity/WeDrawEnhanced
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 ## Current goal / resume
 - COMPLETE: user requested a different, more animated/cartoon bubble press sound. New springy bwip-bloop/pop generated and replaced Assets/Mode4/Audio/BubbleButtonPop.wav in place (96044 bytes,0.5s,peak-5.91dBFS,RMS-20.21dBFS,0.3s quiet tail). Same GUID so286 existing button routes remain. Original take backed up ArtPreviews/ButtonBubble/Source/OriginalButtonPop.wav;new original/continuation in ArtPreviews/ButtonBubble/CartoonV2. Native forced import verified;Splash/Edit Mode retained;no scene edits.

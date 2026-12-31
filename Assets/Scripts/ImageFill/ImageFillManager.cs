@@ -96,6 +96,25 @@ public class ImageFillManager : MonoBehaviour
 
     private HashSet<PolygonCollider2D> filledColliders = new HashSet<PolygonCollider2D>();
 
+    public bool IsPictureFullyFilled
+    {
+        get
+        {
+            if (UsesColoringEngine)
+                return ColoringBridge.Surface != null && ColoringBridge.Surface.IsFullyFilledIncludingBackground;
+            if (drawingArea == null || drawingTexture == null || regionColliders == null ||
+                regionPixelIndices == null || regionPixelIndices.Length != regionColliders.Length) return false;
+            bool hasRegion = false;
+            for (int i = 0; i < regionColliders.Length; i++)
+            {
+                if (regionColliders[i] == null || regionPixelIndices[i].Length == 0) continue;
+                hasRegion = true;
+                if (!filledColliders.Contains(regionColliders[i])) return false;
+            }
+            return hasRegion;
+        }
+    }
+
 
     // =========================================================================
     // PRIVATE – UNDO

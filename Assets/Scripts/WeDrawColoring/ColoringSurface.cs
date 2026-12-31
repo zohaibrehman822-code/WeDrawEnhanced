@@ -202,6 +202,23 @@ namespace WeDraw.Coloring
             return false;
         }
 
+        // Next in tap-fill mode requires every colorable area, including the background.
+        // Check coverage, not opacity: the softer media are intentionally translucent.
+        public bool IsFullyFilledIncludingBackground
+        {
+            get
+            {
+                var regions = picture.Cells;
+                int background = picture.backgroundRegion;
+                if (!fillMode || background <= 0 || background > regions.Length || regions[background - 1].Length == 0)
+                    return false;
+                foreach (var region in regions)
+                    foreach (int index in region)
+                        if (pixels[index].a == 0) return false;
+                return true;
+            }
+        }
+
         public void Undo()
         {
             EndStroke(); FinishRipple();

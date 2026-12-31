@@ -86,7 +86,7 @@ public sealed class LevelCompletePanel : MonoBehaviour
         gameObject.SetActive(true); panelGroup.alpha = 1; panelGroup.blocksRaycasts = true; panelGroup.interactable = false;
         // Fit the live artwork at its authored rest pose before animating the outer slot uniformly.
         artwork.Display(owner); cardGroup.alpha = 0;
-        confetti.Stop(true); confetti.Play();
+        if (confetti != null) { confetti.Stop(true); confetti.Play(); }
         if (!animate) { Ready(); return; }
         card.localScale = restScale * openingScale;
         card.anchoredPosition = restPosition + Vector2.down * openingRise;
@@ -124,7 +124,8 @@ public sealed class LevelCompletePanel : MonoBehaviour
     {
         if (phase != Phase.Ready || (selecting && source == null)) return;
         Kill(); phase = selecting ? Phase.Selecting : Phase.Returning;
-        panelGroup.interactable = false; confetti.Stop(true);
+        panelGroup.interactable = false;
+        if (confetti != null) confetti.Stop(true);
         if (!animate) { FinishExit(); return; }
         transition = DOTween.Sequence().SetAutoKill(true).SetUpdate(true).SetId(this);
         if (clickFeedback && button != null)
