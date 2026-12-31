@@ -1,22 +1,17 @@
 # Active Task
-Status: COMPLETE - Mode2 Next completion routing
+Status: COMPLETE - Paint Next appeared unresponsive
 
-Objective: Next opens animated Complete only when the entire picture including BG is filled; otherwise returns to picture selection.
+Root cause: Complete panel was opening but hidden behind Paint canvas. Nested completion Canvas had stored sortingOrder200 with overrideSorting disabled,inheriting parent100;Paint root Canvas was later at100.
 
-Files:
-- Assets/Scripts/WeDrawColoring/ColoringSurface.cs: all colorable cells need nonzero alpha including BG; ink excluded.
-- Assets/Scripts/ImageFill/ImageFillManager.cs: current coverage API and conservative legacy fallback.
-- Assets/Scripts/UI/LevelCompleteEntry.cs: Fill-specific gate and original selection navigation.
-- Assets/Scripts/UI/LevelCompletePanel.cs: confetti null guards.
-- Assets/Scenes/SampleScene2.unity: missing stripped-prefab confetti component repaired;11 added lines,all original blocks unchanged.
+Fix: Assets/Scenes/SampleScene2.unity, Canvas1948350585 m_OverrideSorting changed0 to1. Existing order200 retained. One scene line only;all unrelated serializer churn removed. No gameplay/UI placement/callback changes.
 
 Verification:
-- 272 coverage/persistence checks across40 pictures;63 existing save files unchanged.
-- 46 isolated Play checks using real Next callback/animations: blank/missing BG/erased/cleared returns to selection; complete/Undo opens Complete. Replay,preview,duplicate taps and panel Next preserved;paused-time animations pass.
-- Scripts compile;confetti persisted after reload;QA scene removed;Splash/Edit Mode restored.
-- Existing unrelated importer edits preserved. No layout/anchoring/picture/callback changes.
-- Pre-existing Console empty-JSON and URP global-settings errors remain;no task compile errors.
-- No physical-device/full manual artwork test.
+- Original Paint callback and real pointer-event dispatch open shared panel.
+- Normal original Apple selection route reproduced hidden open panel.
+- Live sorting override made it visible;user explicitly confirmed.
+- Saved serialized true/order200 persisted after clean native reload.
+- Prior 70 isolated button checks/1704 coverage checks remain valid for logic,but cloned same-canvas QA missed cross-root layering.
+- Original DrawingImage7 preference/runtime background setting restored;Splash/Edit Mode restored.
+- Existing unrelated empty-JSON/ReferenceFill manager editor messages remain.
 
-Evidence: Temp/FillNext/play-verification.json,coverage-verification.json,scene-scope.json (ephemeral).
-Next: user can exercise Mode2 fill and Next in game.
+Next: user can retry original Paint Next. Keep completion sorting override enabled.

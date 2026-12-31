@@ -53,6 +53,19 @@ public class DrawingManager : MonoBehaviour
 
     private RawImage drawingArea;
     public RawImage CurrentArtwork => UsesColoringEngine ? (ColoringBridge.ActiveInput != null ? ColoringBridge.ActiveInput.ink : null) : drawingArea;
+    public bool HasVisibleDrawing
+    {
+        get
+        {
+            if (UsesColoringEngine)
+                return ColoringBridge.Surface != null && ColoringBridge.Surface.HasVisibleInk;
+            if (drawingArea == null || drawingPixels == null || boundaryMaskCache == null ||
+                boundaryMaskCache.Length != drawingPixels.Length) return false;
+            for (int i = 0; i < drawingPixels.Length; i++)
+                if (boundaryMaskCache[i] && drawingPixels[i].a > 0 && drawingPixels[i] != Color.white) return true;
+            return false;
+        }
+    }
     private PolygonCollider2D drawingBoundaryCollider;
     private Texture2D drawingTexture;
     private RectTransform drawingRect;

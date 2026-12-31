@@ -22,7 +22,7 @@ public sealed class LevelCompleteEntry : MonoBehaviour
     public void Open()
     {
         if (!CanOpen) return;
-        if (fill != null && !fill.IsPictureFullyFilled)
+        if ((paint != null && !paint.HasVisibleDrawing) || (fill != null && !fill.IsPictureFullyFilled))
         {
             SelectPicture();
             return;

@@ -202,6 +202,17 @@ namespace WeDraw.Coloring
             return false;
         }
 
+        public bool HasVisibleInk
+        {
+            get
+            {
+                foreach (var region in picture.Cells)
+                    foreach (int index in region)
+                        if (pixels[index].a > 0) return true;
+                return false;
+            }
+        }
+
         // Next in tap-fill mode requires every colorable area, including the background.
         // Check coverage, not opacity: the softer media are intentionally translucent.
         public bool IsFullyFilledIncludingBackground
