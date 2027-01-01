@@ -1,17 +1,20 @@
 # Active Task
-Status: COMPLETE - Paint Next appeared unresponsive
+Status: COMPLETE - Mode2 saved coloring thumbnails
 
-Root cause: Complete panel was opening but hidden behind Paint canvas. Nested completion Canvas had stored sortingOrder200 with overrideSorting disabled,inheriting parent100;Paint root Canvas was later at100.
+User confirmed latest saved coloring previews; untouched pictures retain original. Scope only2nd mode;Modes1/3 excluded.
 
-Fix: Assets/Scenes/SampleScene2.unity, Canvas1948350585 m_OverrideSorting changed0 to1. Existing order200 retained. One scene line only;all unrelated serializer churn removed. No gameplay/UI placement/callback changes.
+Files:
+- Assets/Scripts/WeDrawColoring/SavedColoringThumbnail.cs (+meta): scene-bound picture/ink/outline;load existing ColorFill store including queued in-memory saves. Blank/Clear fallback;texture release/reload on disable/refresh. No save writes or runtime UI creation.
+- Assets/Scenes/SampleScene2.unity:40 ImageFillModeMainPanel cards. WhitePaper rounded mask within tile opening;SavedInk RawImage/ColoringBoardMesh;original outline uses board ApprovedInk material. Proportional anchors,preserved aspect,decorations non-raycastable.
 
 Verification:
-- Original Paint callback and real pointer-event dispatch open shared panel.
-- Normal original Apple selection route reproduced hidden open panel.
-- Live sorting override made it visible;user explicitly confirmed.
-- Saved serialized true/order200 persisted after clean native reload.
-- Prior 70 isolated button checks/1704 coverage checks remain valid for logic,but cloned same-canvas QA missed cross-root layering.
-- Original DrawingImage7 preference/runtime background setting restored;Splash/Edit Mode restored.
-- Existing unrelated empty-JSON/ReferenceFill manager editor messages remain.
+- 237 runtime checks including current cached save,blank/clear/white ink/lifecycle;66 existing saves unchanged.
+- 1004 layout/click checks across40 cards at2560x1440,1920x1080,2048x1536,2400x1080;40 visible tile center raycasts passed.
+- Actual2560 fruit colored/BG thumbnails and animal/sheep outline-material fix visually reviewed.
+- Wide offscreen harness keeps existing parent layout/header cropping;tests establish thumbnail fit,not a redesigned whole-screen layout.
+- Saved clean reload confirms40 components + ApprovedInk materials. Source scope240 original blocks/280 new;all outside blocks independently unchanged. Buttons/callbacks and Modes1/3 unchanged.
+- Scripts compile;runtime background setting restored;Splash/Edit Mode restored. No physical-device test.
+- Pre-existing ReferenceFill manager / URP / empty-JSON editor errors remain.
 
-Next: user can retry original Paint Next. Keep completion sorting override enabled.
+Evidence/QA: Temp/FillThumbnails (ephemeral); backup Temp/restore/FillThumbnails.
+Next: user can color a Mode2 picture and return to selection to see updated thumbnail.
